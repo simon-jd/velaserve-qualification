@@ -1,0 +1,57 @@
+{
+  "schema": "qualification.workload/v1",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "image": "vllm/vllm-openai@sha256:61fc8a896b0a4fbbbdc063bc4b0dbc25ce98e02b5050c24aeb7830ac02039b14",
+  "evidence_kind": "gpu_model",
+  "sampling": {
+    "temperature": 0,
+    "seed": 17,
+    "ignore_eos": true
+  },
+  "slo": {
+    "ttft_ms": 250,
+    "tpot_ms": 30,
+    "e2e_ms": 10000
+  },
+  "repetitions": 3,
+  "requests_per_cell": 48,
+  "closed_concurrency": [
+    1,
+    4,
+    16
+  ],
+  "open_rates_rps": [
+    2,
+    8,
+    32
+  ],
+  "cache_conditions": [
+    "cold_start",
+    "warm"
+  ],
+  "cold_definition": "reset_prefix_cache immediately before each cell; later intra-cell reuse is measured, not called cold",
+  "warm_definition": "pre-execute each workload prompt with one output token before the cell",
+  "requests": [
+    {
+      "id": "short-32",
+      "prompt": "Explain why an inference server must cancel work when its client disconnects.",
+      "max_tokens": 32
+    },
+    {
+      "id": "short-128",
+      "prompt": "Give a detailed ordered procedure for diagnosing a slow streaming model response.",
+      "max_tokens": 128
+    },
+    {
+      "id": "shared-a",
+      "prompt": "A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming.  Explain the cancellation path.",
+      "max_tokens": 32
+    },
+    {
+      "id": "shared-b",
+      "prompt": "A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming. A service has bounded admission, per-request deadlines, prefix caching and streaming.  Explain queue saturation.",
+      "max_tokens": 128
+    }
+  ]
+}

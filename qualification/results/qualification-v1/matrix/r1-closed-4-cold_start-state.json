@@ -1,0 +1,1395 @@
+[
+  {
+    "active": 0,
+    "queued": 0,
+    "admitted": 0,
+    "terminal_records": 1063,
+    "monotonic": 36819.514101385
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1063,
+    "monotonic": 36819.564668977
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1063,
+    "monotonic": 36819.615308967
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1063,
+    "monotonic": 36819.666462316
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1063,
+    "monotonic": 36819.717061192
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1065,
+    "monotonic": 36819.767649585
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1065,
+    "monotonic": 36819.81834681
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1065,
+    "monotonic": 36819.869133832
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1065,
+    "monotonic": 36819.919800375
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1065,
+    "monotonic": 36819.970443035
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1065,
+    "monotonic": 36820.021083021
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1066,
+    "monotonic": 36820.071743796
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1066,
+    "monotonic": 36820.122353406
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1066,
+    "monotonic": 36820.172939325
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1066,
+    "monotonic": 36820.223782298
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1067,
+    "monotonic": 36820.274381021
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1067,
+    "monotonic": 36820.325059537
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1067,
+    "monotonic": 36820.375612802
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1067,
+    "monotonic": 36820.426227188
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1069,
+    "monotonic": 36820.476948835
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1069,
+    "monotonic": 36820.527610366
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1069,
+    "monotonic": 36820.578291291
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1069,
+    "monotonic": 36820.628962119
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1071,
+    "monotonic": 36820.6795364
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1071,
+    "monotonic": 36820.73036197
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1071,
+    "monotonic": 36820.781172465
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1071,
+    "monotonic": 36820.831844125
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1071,
+    "monotonic": 36820.882508725
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1072,
+    "monotonic": 36820.933183289
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1072,
+    "monotonic": 36820.983851133
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1072,
+    "monotonic": 36821.034522673
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1072,
+    "monotonic": 36821.085199418
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1072,
+    "monotonic": 36821.135902618
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1072,
+    "monotonic": 36821.186522801
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1072,
+    "monotonic": 36821.237241185
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1074,
+    "monotonic": 36821.287955972
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1074,
+    "monotonic": 36821.338780481
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1074,
+    "monotonic": 36821.389566679
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1074,
+    "monotonic": 36821.440316415
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1074,
+    "monotonic": 36821.49119343
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1074,
+    "monotonic": 36821.541800635
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1075,
+    "monotonic": 36821.59286479
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1075,
+    "monotonic": 36821.643707138
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1076,
+    "monotonic": 36821.69452009
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1076,
+    "monotonic": 36821.745302002
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1076,
+    "monotonic": 36821.796072196
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1076,
+    "monotonic": 36821.846712904
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1076,
+    "monotonic": 36821.897387266
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1076,
+    "monotonic": 36821.948267772
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1076,
+    "monotonic": 36821.999019029
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1076,
+    "monotonic": 36822.049552114
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1076,
+    "monotonic": 36822.100404759
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1077,
+    "monotonic": 36822.151164947
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1077,
+    "monotonic": 36822.20194013
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1078,
+    "monotonic": 36822.252670259
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1078,
+    "monotonic": 36822.305691783
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1078,
+    "monotonic": 36822.357979033
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1078,
+    "monotonic": 36822.409100118
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1078,
+    "monotonic": 36822.459880514
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1078,
+    "monotonic": 36822.510611625
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1078,
+    "monotonic": 36822.561375558
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1078,
+    "monotonic": 36822.611985669
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1078,
+    "monotonic": 36822.664282462
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1078,
+    "monotonic": 36822.714921564
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1078,
+    "monotonic": 36822.765610399
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1079,
+    "monotonic": 36822.816302014
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1079,
+    "monotonic": 36822.867077458
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1079,
+    "monotonic": 36822.917796335
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1079,
+    "monotonic": 36822.968508126
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1079,
+    "monotonic": 36823.019304947
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1080,
+    "monotonic": 36823.070056439
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1080,
+    "monotonic": 36823.120709467
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1080,
+    "monotonic": 36823.171368898
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1080,
+    "monotonic": 36823.22200886
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1081,
+    "monotonic": 36823.272977324
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1082,
+    "monotonic": 36823.323767974
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1082,
+    "monotonic": 36823.374512248
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1082,
+    "monotonic": 36823.425430087
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1082,
+    "monotonic": 36823.475978505
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1082,
+    "monotonic": 36823.526441563
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1082,
+    "monotonic": 36823.576962381
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1082,
+    "monotonic": 36823.627474175
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1082,
+    "monotonic": 36823.677969756
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1083,
+    "monotonic": 36823.728614033
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1084,
+    "monotonic": 36823.779228544
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1084,
+    "monotonic": 36823.829941444
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1084,
+    "monotonic": 36823.880712851
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1084,
+    "monotonic": 36823.931380967
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1084,
+    "monotonic": 36823.982137507
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1084,
+    "monotonic": 36824.032918947
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1084,
+    "monotonic": 36824.083739727
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1084,
+    "monotonic": 36824.134509526
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1086,
+    "monotonic": 36824.185191888
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1086,
+    "monotonic": 36824.23588983
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1086,
+    "monotonic": 36824.28661786
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1086,
+    "monotonic": 36824.337332545
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1086,
+    "monotonic": 36824.388007262
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1086,
+    "monotonic": 36824.438668813
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1086,
+    "monotonic": 36824.489405702
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1086,
+    "monotonic": 36824.540331511
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1087,
+    "monotonic": 36824.591061266
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1087,
+    "monotonic": 36824.641882954
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1087,
+    "monotonic": 36824.692697961
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1087,
+    "monotonic": 36824.743314188
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1087,
+    "monotonic": 36824.794018366
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1087,
+    "monotonic": 36824.844744337
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1088,
+    "monotonic": 36824.895558567
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1088,
+    "monotonic": 36824.946308423
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1088,
+    "monotonic": 36824.997130492
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1088,
+    "monotonic": 36825.047952501
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1088,
+    "monotonic": 36825.099084504
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1088,
+    "monotonic": 36825.150079025
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1090,
+    "monotonic": 36825.200738714
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1090,
+    "monotonic": 36825.251519869
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1090,
+    "monotonic": 36825.302676862
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1090,
+    "monotonic": 36825.353430189
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1090,
+    "monotonic": 36825.404218152
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1091,
+    "monotonic": 36825.454810904
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1091,
+    "monotonic": 36825.505641857
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1092,
+    "monotonic": 36825.556260843
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1092,
+    "monotonic": 36825.606945188
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1092,
+    "monotonic": 36825.657612388
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1092,
+    "monotonic": 36825.708295972
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1092,
+    "monotonic": 36825.759019797
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1092,
+    "monotonic": 36825.809755906
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1094,
+    "monotonic": 36825.860403837
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1094,
+    "monotonic": 36825.911073354
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1094,
+    "monotonic": 36825.962037036
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1094,
+    "monotonic": 36826.012948457
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1094,
+    "monotonic": 36826.063564971
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1094,
+    "monotonic": 36826.114233809
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1095,
+    "monotonic": 36826.164863214
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1095,
+    "monotonic": 36826.215620011
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1095,
+    "monotonic": 36826.266252161
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1096,
+    "monotonic": 36826.316941742
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1096,
+    "monotonic": 36826.367715681
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1096,
+    "monotonic": 36826.418523364
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1096,
+    "monotonic": 36826.469273209
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1096,
+    "monotonic": 36826.520071668
+  },
+  {
+    "active": 3,
+    "queued": 0,
+    "admitted": 3,
+    "terminal_records": 1097,
+    "monotonic": 36826.571237515
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1098,
+    "monotonic": 36826.622022934
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1098,
+    "monotonic": 36826.672958898
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1098,
+    "monotonic": 36826.723792868
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1098,
+    "monotonic": 36826.774521045
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1098,
+    "monotonic": 36826.825243004
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1098,
+    "monotonic": 36826.875974846
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1098,
+    "monotonic": 36826.926671835
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1099,
+    "monotonic": 36826.977509716
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1100,
+    "monotonic": 36827.02830205
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1100,
+    "monotonic": 36827.079013628
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1100,
+    "monotonic": 36827.129765733
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1100,
+    "monotonic": 36827.180655448
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1100,
+    "monotonic": 36827.231447004
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1100,
+    "monotonic": 36827.284592975
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1100,
+    "monotonic": 36827.337769178
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1100,
+    "monotonic": 36827.388491178
+  },
+  {
+    "active": 3,
+    "queued": 0,
+    "admitted": 3,
+    "terminal_records": 1102,
+    "monotonic": 36827.439123828
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1102,
+    "monotonic": 36827.489771646
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1102,
+    "monotonic": 36827.54050008
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1102,
+    "monotonic": 36827.591215284
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1102,
+    "monotonic": 36827.641904844
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1102,
+    "monotonic": 36827.6923839
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1103,
+    "monotonic": 36827.742866911
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1103,
+    "monotonic": 36827.793345611
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1104,
+    "monotonic": 36827.843838283
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1104,
+    "monotonic": 36827.894362188
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1104,
+    "monotonic": 36827.945009047
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1104,
+    "monotonic": 36827.995795728
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1104,
+    "monotonic": 36828.04634991
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1106,
+    "monotonic": 36828.097480459
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1106,
+    "monotonic": 36828.148106661
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1106,
+    "monotonic": 36828.198793482
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1106,
+    "monotonic": 36828.249574552
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1106,
+    "monotonic": 36828.3003901
+  },
+  {
+    "active": 4,
+    "queued": 0,
+    "admitted": 4,
+    "terminal_records": 1106,
+    "monotonic": 36828.351039136
+  },
+  {
+    "active": 3,
+    "queued": 0,
+    "admitted": 3,
+    "terminal_records": 1108,
+    "monotonic": 36828.40171031
+  },
+  {
+    "active": 3,
+    "queued": 0,
+    "admitted": 3,
+    "terminal_records": 1108,
+    "monotonic": 36828.452361603
+  },
+  {
+    "active": 3,
+    "queued": 0,
+    "admitted": 3,
+    "terminal_records": 1108,
+    "monotonic": 36828.502901337
+  },
+  {
+    "active": 3,
+    "queued": 0,
+    "admitted": 3,
+    "terminal_records": 1108,
+    "monotonic": 36828.553545317
+  },
+  {
+    "active": 3,
+    "queued": 0,
+    "admitted": 3,
+    "terminal_records": 1108,
+    "monotonic": 36828.604031441
+  },
+  {
+    "active": 3,
+    "queued": 0,
+    "admitted": 3,
+    "terminal_records": 1108,
+    "monotonic": 36828.654591622
+  },
+  {
+    "active": 3,
+    "queued": 0,
+    "admitted": 3,
+    "terminal_records": 1108,
+    "monotonic": 36828.705135052
+  },
+  {
+    "active": 2,
+    "queued": 0,
+    "admitted": 2,
+    "terminal_records": 1109,
+    "monotonic": 36828.75587416
+  },
+  {
+    "active": 2,
+    "queued": 0,
+    "admitted": 2,
+    "terminal_records": 1109,
+    "monotonic": 36828.806552977
+  },
+  {
+    "active": 2,
+    "queued": 0,
+    "admitted": 2,
+    "terminal_records": 1109,
+    "monotonic": 36828.85725415
+  },
+  {
+    "active": 2,
+    "queued": 0,
+    "admitted": 2,
+    "terminal_records": 1109,
+    "monotonic": 36828.907960123
+  },
+  {
+    "active": 2,
+    "queued": 0,
+    "admitted": 2,
+    "terminal_records": 1109,
+    "monotonic": 36828.958619873
+  },
+  {
+    "active": 2,
+    "queued": 0,
+    "admitted": 2,
+    "terminal_records": 1109,
+    "monotonic": 36829.009390953
+  },
+  {
+    "active": 2,
+    "queued": 0,
+    "admitted": 2,
+    "terminal_records": 1109,
+    "monotonic": 36829.060183498
+  },
+  {
+    "active": 2,
+    "queued": 0,
+    "admitted": 2,
+    "terminal_records": 1109,
+    "monotonic": 36829.110902743
+  },
+  {
+    "active": 2,
+    "queued": 0,
+    "admitted": 2,
+    "terminal_records": 1109,
+    "monotonic": 36829.161646688
+  },
+  {
+    "active": 2,
+    "queued": 0,
+    "admitted": 2,
+    "terminal_records": 1109,
+    "monotonic": 36829.212237487
+  },
+  {
+    "active": 2,
+    "queued": 0,
+    "admitted": 2,
+    "terminal_records": 1109,
+    "monotonic": 36829.262810305
+  },
+  {
+    "active": 1,
+    "queued": 0,
+    "admitted": 1,
+    "terminal_records": 1110,
+    "monotonic": 36829.313453981
+  },
+  {
+    "active": 1,
+    "queued": 0,
+    "admitted": 1,
+    "terminal_records": 1110,
+    "monotonic": 36829.364177644
+  },
+  {
+    "active": 1,
+    "queued": 0,
+    "admitted": 1,
+    "terminal_records": 1110,
+    "monotonic": 36829.414901954
+  },
+  {
+    "active": 1,
+    "queued": 0,
+    "admitted": 1,
+    "terminal_records": 1110,
+    "monotonic": 36829.465547035
+  },
+  {
+    "active": 1,
+    "queued": 0,
+    "admitted": 1,
+    "terminal_records": 1110,
+    "monotonic": 36829.516212816
+  },
+  {
+    "active": 1,
+    "queued": 0,
+    "admitted": 1,
+    "terminal_records": 1110,
+    "monotonic": 36829.56682762
+  }
+]

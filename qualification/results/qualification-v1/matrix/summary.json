@@ -1,0 +1,1802 @@
+[
+  {
+    "cell": "r0-closed-1-cold_start",
+    "mode": "closed",
+    "pressure": 1,
+    "cache": "cold_start",
+    "repetition": 0,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18016.0,
+    "prefix_hit_fraction": 0.9406850459482038,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 31.519923567997466,
+    "goodput_rps": 1.5228463323031323,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.6566650743332806,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 17.731341999024153,
+      "p95": 39.17420300422236,
+      "p99": 96.63998799805995,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 7.564648936993505,
+      "p95": 10.9142181811296,
+      "p99": 11.795396826735983,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 363.4664609999163,
+      "p95": 1389.2255309983739,
+      "p99": 1515.1055549940793,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 30.493805509002414,
+    "observed_dispatch_rps": 1.541296640923502
+  },
+  {
+    "cell": "r0-closed-1-warm",
+    "mode": "closed",
+    "pressure": 1,
+    "cache": "warm",
+    "repetition": 0,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18816.0,
+    "prefix_hit_fraction": 0.9824561403508771,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 26.668753213001764,
+    "goodput_rps": 1.79985916914176,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.5555990252708701,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 16.52777300478192,
+      "p95": 34.610157999850344,
+      "p99": 43.67511700547766,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 5.8406292903988115,
+      "p95": 12.033873773977957,
+      "p99": 13.443636548594617,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 450.7611930021085,
+      "p95": 1242.9897639958654,
+      "p99": 1443.1665440060897,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 25.788943407998886,
+    "observed_dispatch_rps": 1.8224864530674079
+  },
+  {
+    "cell": "r0-closed-4-cold_start",
+    "mode": "closed",
+    "pressure": 4,
+    "cache": "cold_start",
+    "repetition": 0,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18016.0,
+    "prefix_hit_fraction": 0.9406850459482038,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 8.042282973998226,
+    "goodput_rps": 5.9684544992000905,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.16754756195829637,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 20.219721998728346,
+      "p95": 36.58317000372335,
+      "p99": 46.23121100303251,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 7.557272047238007,
+      "p95": 11.399200580678054,
+      "p99": 13.452414612871625,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 437.1409930026857,
+      "p95": 1184.8782200031565,
+      "p99": 1229.1055839959881,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 7.257922679003968,
+    "observed_dispatch_rps": 6.47568210336046
+  },
+  {
+    "cell": "r0-closed-4-warm",
+    "mode": "closed",
+    "pressure": 4,
+    "cache": "warm",
+    "repetition": 0,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18816.0,
+    "prefix_hit_fraction": 0.9824561403508771,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 7.253474696997728,
+    "goodput_rps": 6.617518086864988,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.15111405618745266,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 19.036538004002068,
+      "p95": 41.359722999914084,
+      "p99": 72.42573300027288,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 6.154997724415019,
+      "p95": 9.289843645209688,
+      "p99": 9.931652838619605,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 348.86327200365486,
+      "p95": 1068.988453997008,
+      "p99": 1075.470589006727,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 6.306108705997758,
+    "observed_dispatch_rps": 7.453090676235594
+  },
+  {
+    "cell": "r0-closed-16-cold_start",
+    "mode": "closed",
+    "pressure": 16,
+    "cache": "cold_start",
+    "repetition": 0,
+    "prefix_query_tokens": 4788.0,
+    "prefix_hit_tokens": 3904.0,
+    "prefix_hit_fraction": 0.8153717627401837,
+    "attempted": 48,
+    "completed": 12,
+    "good": 7,
+    "rejected": 36,
+    "cancelled": 0,
+    "failed": 36,
+    "wall_seconds_including_drain": 1.7840243899991037,
+    "goodput_rps": 3.923713173004051,
+    "completion_rate": 0.25,
+    "rejection_rate": 0.75,
+    "input_tokens": 4788,
+    "output_tokens": 960,
+    "single_gpu_allocation_seconds_per_good_request": 0.2548606271427291,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 231.70466000010492,
+      "p95": 1012.0515269954922,
+      "p99": 1012.0515269954922,
+      "n": 12
+    },
+    "tpot_ms": {
+      "p50": 6.028231419247365,
+      "p95": 6.094519251968536,
+      "p99": 6.094519251968536,
+      "n": 12
+    },
+    "elapsed_ms": {
+      "p50": 989.0479509995203,
+      "p95": 1779.5375479981885,
+      "p99": 1779.5375479981885,
+      "n": 12
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 0.012418411999533419,
+    "observed_dispatch_rps": 3784.702907406025
+  },
+  {
+    "cell": "r0-closed-16-warm",
+    "mode": "closed",
+    "pressure": 16,
+    "cache": "warm",
+    "repetition": 0,
+    "prefix_query_tokens": 3366.0,
+    "prefix_hit_tokens": 3264.0,
+    "prefix_hit_fraction": 0.9696969696969697,
+    "attempted": 48,
+    "completed": 12,
+    "good": 4,
+    "rejected": 36,
+    "cancelled": 0,
+    "failed": 36,
+    "wall_seconds_including_drain": 1.9601396420039237,
+    "goodput_rps": 2.0406709370515315,
+    "completion_rate": 0.25,
+    "rejection_rate": 0.75,
+    "input_tokens": 3366,
+    "output_tokens": 960,
+    "single_gpu_allocation_seconds_per_good_request": 0.4900349105009809,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 257.46850799623644,
+      "p95": 1047.4900519984658,
+      "p99": 1047.4900519984658,
+      "n": 12
+    },
+    "tpot_ms": {
+      "p50": 6.1266836850637185,
+      "p95": 7.2791882905162755,
+      "p99": 7.2791882905162755,
+      "n": 12
+    },
+    "elapsed_ms": {
+      "p50": 1020.566744999087,
+      "p95": 1956.300382000336,
+      "p99": 1956.300382000336,
+      "n": 12
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 0.01181998699757969,
+    "observed_dispatch_rps": 3976.3157108061046
+  },
+  {
+    "cell": "r0-open-2-cold_start",
+    "mode": "open",
+    "pressure": 2,
+    "cache": "cold_start",
+    "repetition": 0,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18016.0,
+    "prefix_hit_fraction": 0.9406850459482038,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 25.65975143000105,
+    "goodput_rps": 1.8706338652945413,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.5345781547916886,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 30.4605370038189,
+      "p95": 107.68652700062376,
+      "p99": 117.16306400194298,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 9.667065346454946,
+      "p95": 16.587897173211978,
+      "p99": 19.588709838694008,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 667.529676000413,
+      "p95": 1649.8130100007984,
+      "p99": 2156.1067340007867,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.13644100545207039,
+      "p95": 3.085274001932703,
+      "p99": 6.138018005003687,
+      "n": 48
+    },
+    "dispatch_span_seconds": 23.499913608997304,
+    "observed_dispatch_rps": 2.0000073524527906
+  },
+  {
+    "cell": "r0-open-2-warm",
+    "mode": "open",
+    "pressure": 2,
+    "cache": "warm",
+    "repetition": 0,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18816.0,
+    "prefix_hit_fraction": 0.9824561403508771,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 25.034869891998824,
+    "goodput_rps": 1.9173257223653821,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.5215597894166422,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 39.62479900656035,
+      "p95": 59.85812099970644,
+      "p99": 75.48059800319606,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 11.382709935611684,
+      "p95": 18.721772548169906,
+      "p99": 19.80345767749954,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 683.2003119998262,
+      "p95": 2081.5693990007276,
+      "p99": 2432.031750002352,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.15561300097033381,
+      "p95": 1.5678779964218847,
+      "p99": 6.290566001553088,
+      "n": 48
+    },
+    "dispatch_span_seconds": 23.49498974299786,
+    "observed_dispatch_rps": 2.000426495781181
+  },
+  {
+    "cell": "r0-open-8-cold_start",
+    "mode": "open",
+    "pressure": 8,
+    "cache": "cold_start",
+    "repetition": 0,
+    "prefix_query_tokens": 15119.0,
+    "prefix_hit_tokens": 14064.0,
+    "prefix_hit_fraction": 0.9302202526622131,
+    "attempted": 48,
+    "completed": 37,
+    "good": 8,
+    "rejected": 11,
+    "cancelled": 0,
+    "failed": 11,
+    "wall_seconds_including_drain": 8.368405706998601,
+    "goodput_rps": 0.9559765957940473,
+    "completion_rate": 0.7708333333333334,
+    "rejection_rate": 0.22916666666666666,
+    "input_tokens": 15119,
+    "output_tokens": 2912,
+    "single_gpu_allocation_seconds_per_good_request": 1.0460507133748251,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 1116.6927340018447,
+      "p95": 1839.8154210008215,
+      "p99": 1985.1854119988275,
+      "n": 37
+    },
+    "tpot_ms": {
+      "p50": 9.617291740141809,
+      "p95": 15.684988903353036,
+      "p99": 15.991885257995643,
+      "n": 37
+    },
+    "elapsed_ms": {
+      "p50": 1850.6063809982152,
+      "p95": 3016.809264998301,
+      "p99": 3021.4132940018317,
+      "n": 37
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.18762800027616322,
+      "p95": 3.186214999004733,
+      "p99": 7.143922004615888,
+      "n": 48
+    },
+    "dispatch_span_seconds": 5.87460789099714,
+    "observed_dispatch_rps": 8.000533971301758
+  },
+  {
+    "cell": "r0-open-8-warm",
+    "mode": "open",
+    "pressure": 8,
+    "cache": "warm",
+    "repetition": 0,
+    "prefix_query_tokens": 16889.0,
+    "prefix_hit_tokens": 16560.0,
+    "prefix_hit_fraction": 0.9805198650008882,
+    "attempted": 48,
+    "completed": 45,
+    "good": 7,
+    "rejected": 3,
+    "cancelled": 0,
+    "failed": 3,
+    "wall_seconds_including_drain": 8.197770085003867,
+    "goodput_rps": 0.8538907443629163,
+    "completion_rate": 0.9375,
+    "rejection_rate": 0.0625,
+    "input_tokens": 16889,
+    "output_tokens": 3552,
+    "single_gpu_allocation_seconds_per_good_request": 1.1711100121434097,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 673.1060160018387,
+      "p95": 1561.4726299972972,
+      "p99": 1620.203989004949,
+      "n": 45
+    },
+    "tpot_ms": {
+      "p50": 7.585100133859325,
+      "p95": 11.885366677162219,
+      "p99": 13.991110870847479,
+      "n": 45
+    },
+    "elapsed_ms": {
+      "p50": 1412.5212959988858,
+      "p95": 2487.277977001213,
+      "p99": 2613.8519250016543,
+      "n": 45
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.15899199934210628,
+      "p95": 0.6452200032072142,
+      "p99": 2.853858000889886,
+      "n": 48
+    },
+    "dispatch_span_seconds": 5.8745402170025045,
+    "observed_dispatch_rps": 8.000626136487979
+  },
+  {
+    "cell": "r0-open-32-cold_start",
+    "mode": "open",
+    "pressure": 32,
+    "cache": "cold_start",
+    "repetition": 0,
+    "prefix_query_tokens": 8692.0,
+    "prefix_hit_tokens": 7760.0,
+    "prefix_hit_fraction": 0.892774965485504,
+    "attempted": 48,
+    "completed": 20,
+    "good": 5,
+    "rejected": 28,
+    "cancelled": 0,
+    "failed": 28,
+    "wall_seconds_including_drain": 3.9572108290012693,
+    "goodput_rps": 1.2635162027144033,
+    "completion_rate": 0.4166666666666667,
+    "rejection_rate": 0.5833333333333334,
+    "input_tokens": 8692,
+    "output_tokens": 1504,
+    "single_gpu_allocation_seconds_per_good_request": 0.7914421658002538,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 902.657642000122,
+      "p95": 1499.6537389961304,
+      "p99": 1512.7190839994,
+      "n": 20
+    },
+    "tpot_ms": {
+      "p50": 8.26048081102286,
+      "p95": 11.543157645181994,
+      "p99": 11.773294548366986,
+      "n": 20
+    },
+    "elapsed_ms": {
+      "p50": 1514.7151359997224,
+      "p95": 2530.4564149992075,
+      "p99": 2612.601608001569,
+      "n": 20
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.15964100020937622,
+      "p95": 0.6273859980865382,
+      "p99": 0.8961350031313486,
+      "n": 48
+    },
+    "dispatch_span_seconds": 1.468288833006227,
+    "observed_dispatch_rps": 32.01005070900834
+  },
+  {
+    "cell": "r0-open-32-warm",
+    "mode": "open",
+    "pressure": 32,
+    "cache": "warm",
+    "repetition": 0,
+    "prefix_query_tokens": 6471.0,
+    "prefix_hit_tokens": 6336.0,
+    "prefix_hit_fraction": 0.9791376912378303,
+    "attempted": 48,
+    "completed": 18,
+    "good": 4,
+    "rejected": 30,
+    "cancelled": 0,
+    "failed": 30,
+    "wall_seconds_including_drain": 3.4330378200029372,
+    "goodput_rps": 1.1651488301974424,
+    "completion_rate": 0.375,
+    "rejection_rate": 0.625,
+    "input_tokens": 6471,
+    "output_tokens": 1440,
+    "single_gpu_allocation_seconds_per_good_request": 0.8582594550007343,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 968.1716189952567,
+      "p95": 1482.8010259952862,
+      "p99": 1482.8010259952862,
+      "n": 18
+    },
+    "tpot_ms": {
+      "p50": 8.18156748385762,
+      "p95": 10.989774806441874,
+      "p99": 10.989774806441874,
+      "n": 18
+    },
+    "elapsed_ms": {
+      "p50": 1347.9460829985328,
+      "p95": 2246.6180280025583,
+      "p99": 2246.6180280025583,
+      "n": 18
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.1591079999343492,
+      "p95": 0.3228150017093867,
+      "p99": 1.101031004509423,
+      "n": 48
+    },
+    "dispatch_span_seconds": 1.468370157002937,
+    "observed_dispatch_rps": 32.008277869070035
+  },
+  {
+    "cell": "r1-open-32-warm",
+    "mode": "open",
+    "pressure": 32,
+    "cache": "warm",
+    "repetition": 1,
+    "prefix_query_tokens": 7892.0,
+    "prefix_hit_tokens": 7776.0,
+    "prefix_hit_fraction": 0.9853015712113533,
+    "attempted": 48,
+    "completed": 18,
+    "good": 4,
+    "rejected": 30,
+    "cancelled": 0,
+    "failed": 30,
+    "wall_seconds_including_drain": 3.4450670599981095,
+    "goodput_rps": 1.1610804464288702,
+    "completion_rate": 0.375,
+    "rejection_rate": 0.625,
+    "input_tokens": 7892,
+    "output_tokens": 1536,
+    "single_gpu_allocation_seconds_per_good_request": 0.8612667649995274,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 1036.910959999659,
+      "p95": 1384.4783090025885,
+      "p99": 1384.4783090025885,
+      "n": 18
+    },
+    "tpot_ms": {
+      "p50": 6.209114267730051,
+      "p95": 18.330076838713964,
+      "p99": 18.330076838713964,
+      "n": 18
+    },
+    "elapsed_ms": {
+      "p50": 1486.1033820052398,
+      "p95": 2171.093405006104,
+      "p99": 2171.093405006104,
+      "n": 18
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.15825100126676261,
+      "p95": 1.0614060010993853,
+      "p99": 3.6013450007885695,
+      "n": 48
+    },
+    "dispatch_span_seconds": 1.4682778880014666,
+    "observed_dispatch_rps": 32.01028932198498
+  },
+  {
+    "cell": "r1-open-32-cold_start",
+    "mode": "open",
+    "pressure": 32,
+    "cache": "cold_start",
+    "repetition": 1,
+    "prefix_query_tokens": 6470.0,
+    "prefix_hit_tokens": 5536.0,
+    "prefix_hit_fraction": 0.8556414219474497,
+    "attempted": 48,
+    "completed": 18,
+    "good": 4,
+    "rejected": 30,
+    "cancelled": 0,
+    "failed": 30,
+    "wall_seconds_including_drain": 3.6673586440010695,
+    "goodput_rps": 1.0907032522011593,
+    "completion_rate": 0.375,
+    "rejection_rate": 0.625,
+    "input_tokens": 6470,
+    "output_tokens": 1536,
+    "single_gpu_allocation_seconds_per_good_request": 0.9168396610002674,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 1106.1406210064888,
+      "p95": 1804.8352260011598,
+      "p99": 1804.8352260011598,
+      "n": 18
+    },
+    "tpot_ms": {
+      "p50": 8.65071935435495,
+      "p95": 13.302319387167376,
+      "p99": 13.302319387167376,
+      "n": 18
+    },
+    "elapsed_ms": {
+      "p50": 1661.0755120054819,
+      "p95": 2533.8166559959063,
+      "p99": 2533.8166559959063,
+      "n": 18
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.17134399968199432,
+      "p95": 0.3269010048825294,
+      "p99": 0.6580690023838542,
+      "n": 48
+    },
+    "dispatch_span_seconds": 1.4682632749972981,
+    "observed_dispatch_rps": 32.01060790687316
+  },
+  {
+    "cell": "r1-open-8-warm",
+    "mode": "open",
+    "pressure": 8,
+    "cache": "warm",
+    "repetition": 1,
+    "prefix_query_tokens": 16802.0,
+    "prefix_hit_tokens": 16496.0,
+    "prefix_hit_fraction": 0.981787882394953,
+    "attempted": 48,
+    "completed": 43,
+    "good": 13,
+    "rejected": 5,
+    "cancelled": 0,
+    "failed": 5,
+    "wall_seconds_including_drain": 7.562555322998378,
+    "goodput_rps": 1.7189956892567633,
+    "completion_rate": 0.8958333333333334,
+    "rejection_rate": 0.10416666666666667,
+    "input_tokens": 16802,
+    "output_tokens": 3392,
+    "single_gpu_allocation_seconds_per_good_request": 0.5817350248460291,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 913.7513969981228,
+      "p95": 1313.9016260029166,
+      "p99": 1404.5682290015975,
+      "n": 43
+    },
+    "tpot_ms": {
+      "p50": 7.37385896753685,
+      "p95": 11.5976741889906,
+      "p99": 17.361408257960235,
+      "n": 43
+    },
+    "elapsed_ms": {
+      "p50": 1351.9523209979525,
+      "p95": 2202.544334002596,
+      "p99": 2316.190687000926,
+      "n": 43
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.16576099733356386,
+      "p95": 0.6444949976867065,
+      "p99": 2.1002790017519146,
+      "n": 48
+    },
+    "dispatch_span_seconds": 5.874592063999444,
+    "observed_dispatch_rps": 8.000555525893356
+  },
+  {
+    "cell": "r1-open-8-cold_start",
+    "mode": "open",
+    "pressure": 8,
+    "cache": "cold_start",
+    "repetition": 1,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18016.0,
+    "prefix_hit_fraction": 0.9406850459482038,
+    "attempted": 48,
+    "completed": 48,
+    "good": 37,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 7.485049586997775,
+    "goodput_rps": 4.943187025009484,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.20229863748642635,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 96.73465900414158,
+      "p95": 748.3380940029747,
+      "p99": 834.5155529968906,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 6.277490511784554,
+      "p95": 10.186399929120029,
+      "p99": 11.24536596762482,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 845.9245110061602,
+      "p95": 1605.4982999994536,
+      "p99": 1622.83990499418,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.14216999989002943,
+      "p95": 0.49884199688676745,
+      "p99": 4.1484300018055364,
+      "n": 48
+    },
+    "dispatch_span_seconds": 5.873243900001398,
+    "observed_dispatch_rps": 8.002392000098755
+  },
+  {
+    "cell": "r1-open-2-warm",
+    "mode": "open",
+    "pressure": 2,
+    "cache": "warm",
+    "repetition": 1,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18816.0,
+    "prefix_hit_fraction": 0.9824561403508771,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 24.206927273000474,
+    "goodput_rps": 1.982903466378298,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.5043109848541766,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 21.06227799959015,
+      "p95": 51.034889998845756,
+      "p99": 52.0259580007405,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 6.967089929139905,
+      "p95": 11.751527032174636,
+      "p99": 16.916624354874536,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 576.5142430027481,
+      "p95": 1212.2410340016359,
+      "p99": 1735.638509002456,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.15177000022958964,
+      "p95": 0.2920709957834333,
+      "p99": 0.6491009989986196,
+      "n": 48
+    },
+    "dispatch_span_seconds": 23.499537253999733,
+    "observed_dispatch_rps": 2.000039383413832
+  },
+  {
+    "cell": "r1-open-2-cold_start",
+    "mode": "open",
+    "pressure": 2,
+    "cache": "cold_start",
+    "repetition": 1,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18016.0,
+    "prefix_hit_fraction": 0.9406850459482038,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 25.036713456000143,
+    "goodput_rps": 1.9171845411881174,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.521598197000003,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 20.873676003247965,
+      "p95": 50.162425002781674,
+      "p99": 55.48316500062356,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 6.989421129072716,
+      "p95": 13.537722516048234,
+      "p99": 16.040878257978964,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 552.9460190009559,
+      "p95": 1446.221901998797,
+      "p99": 1768.641843998921,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.15072800306370482,
+      "p95": 0.3295090064057149,
+      "p99": 0.6322750050458126,
+      "n": 48
+    },
+    "dispatch_span_seconds": 23.49969723400136,
+    "observed_dispatch_rps": 2.0000257676510147
+  },
+  {
+    "cell": "r1-closed-16-warm",
+    "mode": "closed",
+    "pressure": 16,
+    "cache": "warm",
+    "repetition": 1,
+    "prefix_query_tokens": 4077.0,
+    "prefix_hit_tokens": 3984.0,
+    "prefix_hit_fraction": 0.9771891096394407,
+    "attempted": 48,
+    "completed": 12,
+    "good": 4,
+    "rejected": 36,
+    "cancelled": 0,
+    "failed": 36,
+    "wall_seconds_including_drain": 2.4798081000044476,
+    "goodput_rps": 1.6130280403523265,
+    "completion_rate": 0.25,
+    "rejection_rate": 0.75,
+    "input_tokens": 4077,
+    "output_tokens": 960,
+    "single_gpu_allocation_seconds_per_good_request": 0.6199520250011119,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 291.7816480039619,
+      "p95": 1416.8081669995445,
+      "p99": 1416.8081669995445,
+      "n": 12
+    },
+    "tpot_ms": {
+      "p50": 8.315298417317278,
+      "p95": 10.627805193390456,
+      "p99": 10.627805193390456,
+      "n": 12
+    },
+    "elapsed_ms": {
+      "p50": 1124.7520430042641,
+      "p95": 2476.1785990049248,
+      "p99": 2476.1785990049248,
+      "n": 12
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 0.010974416996759828,
+    "observed_dispatch_rps": 4282.6876374277235
+  },
+  {
+    "cell": "r1-closed-16-cold_start",
+    "mode": "closed",
+    "pressure": 16,
+    "cache": "cold_start",
+    "repetition": 1,
+    "prefix_query_tokens": 4788.0,
+    "prefix_hit_tokens": 3904.0,
+    "prefix_hit_fraction": 0.8153717627401837,
+    "attempted": 48,
+    "completed": 12,
+    "good": 4,
+    "rejected": 36,
+    "cancelled": 0,
+    "failed": 36,
+    "wall_seconds_including_drain": 2.9355936700012535,
+    "goodput_rps": 1.3625863963653704,
+    "completion_rate": 0.25,
+    "rejection_rate": 0.75,
+    "input_tokens": 4788,
+    "output_tokens": 960,
+    "single_gpu_allocation_seconds_per_good_request": 0.7338984175003134,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 454.20547800313216,
+      "p95": 2003.6674949951703,
+      "p99": 2003.6674949951703,
+      "n": 12
+    },
+    "tpot_ms": {
+      "p50": 11.95667840156101,
+      "p95": 13.40448751603441,
+      "p99": 13.40448751603441,
+      "n": 12
+    },
+    "elapsed_ms": {
+      "p50": 1616.415053998935,
+      "p95": 2931.6436880035326,
+      "p99": 2931.6436880035326,
+      "n": 12
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 0.011196141997061204,
+    "observed_dispatch_rps": 4197.8745904023635
+  },
+  {
+    "cell": "r1-closed-4-warm",
+    "mode": "closed",
+    "pressure": 4,
+    "cache": "warm",
+    "repetition": 1,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18816.0,
+    "prefix_hit_fraction": 0.9824561403508771,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 10.219804113999999,
+    "goodput_rps": 4.696763212344288,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.2129125857083333,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 23.75152800232172,
+      "p95": 50.42387700086692,
+      "p99": 63.97808099427493,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 9.495139440948302,
+      "p95": 14.269838419427435,
+      "p99": 21.515074322627285,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 731.2472129997332,
+      "p95": 1625.4656780001824,
+      "p99": 1789.5523490005871,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 9.23419802600256,
+    "observed_dispatch_rps": 5.089776055013418
+  },
+  {
+    "cell": "r1-closed-4-cold_start",
+    "mode": "closed",
+    "pressure": 4,
+    "cache": "cold_start",
+    "repetition": 1,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18016.0,
+    "prefix_hit_fraction": 0.9406850459482038,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 10.093717341995216,
+    "goodput_rps": 4.755433342708592,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.21028577795823367,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 22.44475499901455,
+      "p95": 52.337013999931514,
+      "p99": 60.448091993748676,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 8.859569204714072,
+      "p95": 13.996540346479879,
+      "p99": 17.29364432263068,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 572.2280909976689,
+      "p95": 1632.5766440058942,
+      "p99": 1803.5322559953784,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 8.857735076002427,
+    "observed_dispatch_rps": 5.306096829124349
+  },
+  {
+    "cell": "r1-closed-1-warm",
+    "mode": "closed",
+    "pressure": 1,
+    "cache": "warm",
+    "repetition": 1,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18816.0,
+    "prefix_hit_fraction": 0.9824561403508771,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 39.72303084700252,
+    "goodput_rps": 1.2083670096795258,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.8275631426458858,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 24.27022899792064,
+      "p95": 43.443917005788535,
+      "p99": 47.41978200036101,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 9.970582064500288,
+      "p95": 14.316130419413845,
+      "p99": 14.636426096624364,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 483.4908519987948,
+      "p95": 1696.242271005758,
+      "p99": 1743.0930510017788,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 38.44096965600329,
+    "observed_dispatch_rps": 1.2226538617675076
+  },
+  {
+    "cell": "r1-closed-1-cold_start",
+    "mode": "closed",
+    "pressure": 1,
+    "cache": "cold_start",
+    "repetition": 1,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18016.0,
+    "prefix_hit_fraction": 0.9406850459482038,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 46.382895912000095,
+    "goodput_rps": 1.0348642329506108,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.966310331500002,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 27.68278299481608,
+      "p95": 46.521267999196425,
+      "p99": 116.75961600121809,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 11.369524377982103,
+      "p95": 14.530259645674615,
+      "p99": 16.65097770972117,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 552.0654579959228,
+      "p95": 1872.8177590019186,
+      "p99": 1922.443741997995,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 44.68997376500192,
+    "observed_dispatch_rps": 1.051690033365093
+  },
+  {
+    "cell": "r2-closed-1-cold_start",
+    "mode": "closed",
+    "pressure": 1,
+    "cache": "cold_start",
+    "repetition": 2,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18016.0,
+    "prefix_hit_fraction": 0.9406850459482038,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 40.372839675997966,
+    "goodput_rps": 1.188918103983071,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.841100826583291,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 25.046687995200045,
+      "p95": 44.31272399961017,
+      "p99": 64.34927800000878,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 10.32965506460788,
+      "p95": 14.197922795316604,
+      "p99": 16.006099709615697,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 520.0457659957465,
+      "p95": 1605.003807002504,
+      "p99": 1962.36551200127,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 38.95932265800366,
+    "observed_dispatch_rps": 1.2063864768024783
+  },
+  {
+    "cell": "r2-closed-1-warm",
+    "mode": "closed",
+    "pressure": 1,
+    "cache": "warm",
+    "repetition": 2,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18816.0,
+    "prefix_hit_fraction": 0.9824561403508771,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 42.889199327000824,
+    "goodput_rps": 1.1191628837375307,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.8935249859791838,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 25.294441998994444,
+      "p95": 47.798530002182815,
+      "p99": 94.12260999670252,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 10.944500258060984,
+      "p95": 13.793232244133259,
+      "p99": 18.314855612838837,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 615.8161929997732,
+      "p95": 1688.1034649995854,
+      "p99": 1819.733518997964,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 41.45549682700221,
+    "observed_dispatch_rps": 1.1337459106119399
+  },
+  {
+    "cell": "r2-closed-4-cold_start",
+    "mode": "closed",
+    "pressure": 4,
+    "cache": "cold_start",
+    "repetition": 2,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18016.0,
+    "prefix_hit_fraction": 0.9406850459482038,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 11.489887609997822,
+    "goodput_rps": 4.177586555175112,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.2393726585416213,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 32.278666003549006,
+      "p95": 51.76826299430104,
+      "p99": 58.11969399655936,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 10.30231563780708,
+      "p95": 16.50504467749758,
+      "p99": 18.155057032286535,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 595.2529800051707,
+      "p95": 1605.579677001515,
+      "p99": 1804.2630050040316,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 10.050699683997664,
+    "observed_dispatch_rps": 4.6762913506242345
+  },
+  {
+    "cell": "r2-closed-4-warm",
+    "mode": "closed",
+    "pressure": 4,
+    "cache": "warm",
+    "repetition": 2,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18816.0,
+    "prefix_hit_fraction": 0.9824561403508771,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 11.322962120000739,
+    "goodput_rps": 4.239173415162575,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.23589504416668206,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 31.002600000647362,
+      "p95": 49.83427400293294,
+      "p99": 50.380091000988614,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 10.51855783871067,
+      "p95": 13.397963212559635,
+      "p99": 17.498596096805656,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 589.4955600015237,
+      "p95": 1643.1561680001323,
+      "p99": 1750.6900240041432,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 9.960138415000984,
+    "observed_dispatch_rps": 4.7188099242891255
+  },
+  {
+    "cell": "r2-closed-16-cold_start",
+    "mode": "closed",
+    "pressure": 16,
+    "cache": "cold_start",
+    "repetition": 2,
+    "prefix_query_tokens": 4788.0,
+    "prefix_hit_tokens": 3904.0,
+    "prefix_hit_fraction": 0.8153717627401837,
+    "attempted": 48,
+    "completed": 12,
+    "good": 4,
+    "rejected": 36,
+    "cancelled": 0,
+    "failed": 36,
+    "wall_seconds_including_drain": 3.312671350002347,
+    "goodput_rps": 1.2074847086769311,
+    "completion_rate": 0.25,
+    "rejection_rate": 0.75,
+    "input_tokens": 4788,
+    "output_tokens": 960,
+    "single_gpu_allocation_seconds_per_good_request": 0.8281678375005868,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 586.6273020001245,
+      "p95": 2051.4578619986423,
+      "p99": 2051.4578619986423,
+      "n": 12
+    },
+    "tpot_ms": {
+      "p50": 11.347779118138325,
+      "p95": 16.000859354643318,
+      "p99": 16.000859354643318,
+      "n": 12
+    },
+    "elapsed_ms": {
+      "p50": 1614.822532996186,
+      "p95": 3307.443872996373,
+      "p99": 3307.443872996373,
+      "n": 12
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 0.014383527995960321,
+    "observed_dispatch_rps": 3267.626691671206
+  },
+  {
+    "cell": "r2-closed-16-warm",
+    "mode": "closed",
+    "pressure": 16,
+    "cache": "warm",
+    "repetition": 2,
+    "prefix_query_tokens": 4788.0,
+    "prefix_hit_tokens": 4704.0,
+    "prefix_hit_fraction": 0.9824561403508771,
+    "attempted": 48,
+    "completed": 12,
+    "good": 4,
+    "rejected": 36,
+    "cancelled": 0,
+    "failed": 36,
+    "wall_seconds_including_drain": 3.0966475759996683,
+    "goodput_rps": 1.2917194810935853,
+    "completion_rate": 0.25,
+    "rejection_rate": 0.75,
+    "input_tokens": 4788,
+    "output_tokens": 960,
+    "single_gpu_allocation_seconds_per_good_request": 0.7741618939999171,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 336.26343499781797,
+      "p95": 1786.3767070011818,
+      "p99": 1786.3767070011818,
+      "n": 12
+    },
+    "tpot_ms": {
+      "p50": 10.326935677144284,
+      "p95": 16.31276687088933,
+      "p99": 16.31276687088933,
+      "n": 12
+    },
+    "elapsed_ms": {
+      "p50": 1344.1831019954407,
+      "p95": 3091.8901190016186,
+      "p99": 3091.8901190016186,
+      "n": 12
+    },
+    "scheduler_lag_ms": {
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "n": 48
+    },
+    "dispatch_span_seconds": 0.010539620998315513,
+    "observed_dispatch_rps": 4459.363387688394
+  },
+  {
+    "cell": "r2-open-2-cold_start",
+    "mode": "open",
+    "pressure": 2,
+    "cache": "cold_start",
+    "repetition": 2,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18016.0,
+    "prefix_hit_fraction": 0.9406850459482038,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 25.101171144000546,
+    "goodput_rps": 1.9122613731699338,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.5229410655000114,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 32.62783000536729,
+      "p95": 63.90452699997695,
+      "p99": 86.64293200126849,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 11.180695580532625,
+      "p95": 15.023986548429445,
+      "p99": 16.321633612894782,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 543.4508600010304,
+      "p95": 1767.3716930003138,
+      "p99": 1894.1266679976252,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.16418599989265203,
+      "p95": 0.5260659963823855,
+      "p99": 0.6577559979632497,
+      "n": 48
+    },
+    "dispatch_span_seconds": 23.49953929900221,
+    "observed_dispatch_rps": 2.0000392093642287
+  },
+  {
+    "cell": "r2-open-2-warm",
+    "mode": "open",
+    "pressure": 2,
+    "cache": "warm",
+    "repetition": 2,
+    "prefix_query_tokens": 19152.0,
+    "prefix_hit_tokens": 18816.0,
+    "prefix_hit_fraction": 0.9824561403508771,
+    "attempted": 48,
+    "completed": 48,
+    "good": 48,
+    "rejected": 0,
+    "cancelled": 0,
+    "failed": 0,
+    "wall_seconds_including_drain": 24.989048531999288,
+    "goodput_rps": 1.9208414413431725,
+    "completion_rate": 1.0,
+    "rejection_rate": 0.0,
+    "input_tokens": 19152,
+    "output_tokens": 3840,
+    "single_gpu_allocation_seconds_per_good_request": 0.5206051777499852,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 35.73443300410872,
+      "p95": 62.28225700033363,
+      "p99": 83.97924600285478,
+      "n": 48
+    },
+    "tpot_ms": {
+      "p50": 11.447215483771757,
+      "p95": 15.555590064679798,
+      "p99": 17.908959032220377,
+      "n": 48
+    },
+    "elapsed_ms": {
+      "p50": 591.0573420042056,
+      "p95": 1816.6118200024357,
+      "p99": 1900.5339840005036,
+      "n": 48
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.1850320040830411,
+      "p95": 0.5079070033389144,
+      "p99": 1.9895040022674948,
+      "n": 48
+    },
+    "dispatch_span_seconds": 23.499198786994384,
+    "observed_dispatch_rps": 2.0000681906658078
+  },
+  {
+    "cell": "r2-open-8-cold_start",
+    "mode": "open",
+    "pressure": 8,
+    "cache": "cold_start",
+    "repetition": 2,
+    "prefix_query_tokens": 14322.0,
+    "prefix_hit_tokens": 13280.0,
+    "prefix_hit_fraction": 0.9272447982125401,
+    "attempted": 48,
+    "completed": 35,
+    "good": 7,
+    "rejected": 13,
+    "cancelled": 0,
+    "failed": 13,
+    "wall_seconds_including_drain": 9.314562892999675,
+    "goodput_rps": 0.751511378516841,
+    "completion_rate": 0.7291666666666666,
+    "rejection_rate": 0.2708333333333333,
+    "input_tokens": 14322,
+    "output_tokens": 2656,
+    "single_gpu_allocation_seconds_per_good_request": 1.3306518418570963,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 1703.7710250006057,
+      "p95": 2119.36995099677,
+      "p99": 2129.851936995692,
+      "n": 35
+    },
+    "tpot_ms": {
+      "p50": 11.759183629907257,
+      "p95": 15.824216935500097,
+      "p99": 16.09190487098174,
+      "n": 35
+    },
+    "elapsed_ms": {
+      "p50": 2170.3424119987176,
+      "p95": 3450.478145001398,
+      "p99": 3463.4770899938303,
+      "n": 35
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.21456800459418446,
+      "p95": 0.4837540036533028,
+      "p99": 11.924372003704775,
+      "n": 48
+    },
+    "dispatch_span_seconds": 5.874316263005312,
+    "observed_dispatch_rps": 8.000931154488898
+  },
+  {
+    "cell": "r2-open-8-warm",
+    "mode": "open",
+    "pressure": 8,
+    "cache": "warm",
+    "repetition": 2,
+    "prefix_query_tokens": 14319.0,
+    "prefix_hit_tokens": 14080.0,
+    "prefix_hit_fraction": 0.9833088902856345,
+    "attempted": 48,
+    "completed": 35,
+    "good": 7,
+    "rejected": 13,
+    "cancelled": 0,
+    "failed": 13,
+    "wall_seconds_including_drain": 8.712359467994247,
+    "goodput_rps": 0.8034562882437557,
+    "completion_rate": 0.7291666666666666,
+    "rejection_rate": 0.2708333333333333,
+    "input_tokens": 14319,
+    "output_tokens": 2944,
+    "single_gpu_allocation_seconds_per_good_request": 1.2446227811420354,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 1181.4806339971256,
+      "p95": 2346.920969997882,
+      "p99": 2382.665981000173,
+      "n": 35
+    },
+    "tpot_ms": {
+      "p50": 10.495188456671734,
+      "p95": 12.946175967602269,
+      "p99": 14.594105032419096,
+      "n": 35
+    },
+    "elapsed_ms": {
+      "p50": 2104.7274629963795,
+      "p95": 3338.842110999394,
+      "p99": 3627.432123001199,
+      "n": 35
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.18859599367715418,
+      "p95": 0.3728319934452884,
+      "p99": 0.6737730000168085,
+      "n": 48
+    },
+    "dispatch_span_seconds": 5.874572285996692,
+    "observed_dispatch_rps": 8.000582461472918
+  },
+  {
+    "cell": "r2-open-32-cold_start",
+    "mode": "open",
+    "pressure": 32,
+    "cache": "cold_start",
+    "repetition": 2,
+    "prefix_query_tokens": 6427.0,
+    "prefix_hit_tokens": 5504.0,
+    "prefix_hit_fraction": 0.8563871168507857,
+    "attempted": 48,
+    "completed": 17,
+    "good": 5,
+    "rejected": 31,
+    "cancelled": 0,
+    "failed": 31,
+    "wall_seconds_including_drain": 4.674996032998024,
+    "goodput_rps": 1.0695196241254465,
+    "completion_rate": 0.3541666666666667,
+    "rejection_rate": 0.6458333333333334,
+    "input_tokens": 6427,
+    "output_tokens": 1408,
+    "single_gpu_allocation_seconds_per_good_request": 0.9349992065996048,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 1183.0318719948991,
+      "p95": 1890.2475360009703,
+      "p99": 1890.2475360009703,
+      "n": 17
+    },
+    "tpot_ms": {
+      "p50": 10.306484613054987,
+      "p95": 14.789945387277722,
+      "p99": 14.789945387277722,
+      "n": 17
+    },
+    "elapsed_ms": {
+      "p50": 1688.7940609958605,
+      "p95": 3321.5473239979474,
+      "p99": 3321.5473239979474,
+      "n": 17
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.16950000281212851,
+      "p95": 0.4958319987053983,
+      "p99": 0.7420010006171651,
+      "n": 48
+    },
+    "dispatch_span_seconds": 1.4684479530042154,
+    "observed_dispatch_rps": 32.00658212219598
+  },
+  {
+    "cell": "r2-open-32-warm",
+    "mode": "open",
+    "pressure": 32,
+    "cache": "warm",
+    "repetition": 2,
+    "prefix_query_tokens": 7094.0,
+    "prefix_hit_tokens": 6992.0,
+    "prefix_hit_fraction": 0.9856216521003665,
+    "attempted": 48,
+    "completed": 16,
+    "good": 4,
+    "rejected": 32,
+    "cancelled": 0,
+    "failed": 32,
+    "wall_seconds_including_drain": 4.348181661000126,
+    "goodput_rps": 0.9199247666851066,
+    "completion_rate": 0.3333333333333333,
+    "rejection_rate": 0.6666666666666666,
+    "input_tokens": 7094,
+    "output_tokens": 1376,
+    "single_gpu_allocation_seconds_per_good_request": 1.0870454152500315,
+    "cost_note": "whole-GPU elapsed allocation proxy on shared desktop; not device kernel time or dollar cost",
+    "ttft_ms": {
+      "p50": 1143.232212998555,
+      "p95": 2245.0884740028414,
+      "p99": 2245.0884740028414,
+      "n": 16
+    },
+    "tpot_ms": {
+      "p50": 10.690883125990215,
+      "p95": 16.364922935486724,
+      "p99": 16.364922935486724,
+      "n": 16
+    },
+    "elapsed_ms": {
+      "p50": 1937.9187049999018,
+      "p95": 3428.1846770027187,
+      "p99": 3428.1846770027187,
+      "n": 16
+    },
+    "scheduler_lag_ms": {
+      "p50": 0.21506800112547353,
+      "p95": 0.8325470043928362,
+      "p99": 1.5012670046417043,
+      "n": 48
+    },
+    "dispatch_span_seconds": 1.4674257839942584,
+    "observed_dispatch_rps": 32.02887703940188
+  }
+]

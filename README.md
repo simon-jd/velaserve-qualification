@@ -7,9 +7,16 @@ at `07ecd335afb61f4c711b143b672f9ec7aeaed9eb`, reusing its SSE parser and preser
 its tests and history. The original fan-out Z0 study is a separate, still-unrun
 experiment; see [the source README](docs/velaserve-source-readme.md).
 
-**Status: implementation and real RTX 4090 qualification in progress.**
-Normal GPU streaming/nonstreaming and engine block release have been observed.
-Full fault and load acceptance is not yet complete. B–E are independent projects.
+**Local v1 qualification passed on a real RTX 4090.**
+The [sealed report](qualification/results/qualification-v1/REPORT.md) contains
+36 load cells / 1,728 attempts (1,286 completed, 442 rejected, 996 within the
+frozen SLO), ten final GPU fault cases, full Go race tests, source/model/image
+hashes, and independent client–gateway–engine joins. The verifier also rejected
+a deliberately removed request. B–E are independent projects still in progress.
+
+The matrix is bound to measured commit `72e350e`; the subsequent deadline-race
+fix has a separate complete GPU fault rerun. Read the version distinction and
+shared-desktop limitations in the report before quoting performance numbers.
 
 The new code lives in `internal/qualification`, `cmd/qualgateway`, and
 `qualification/`. The narrow v1 API is `/v1/chat/completions`, one text sequence,
@@ -17,7 +24,7 @@ one fixed model, explicit `max_tokens` in 1–2048, streamed or nonstreamed.
 
 - At most four active backend requests and eight queued requests. Excess
   admission returns 429. Queue waiting is bounded but is not strict FIFO.
-- Ten-second total deadline includes queueing. There is exactly one backend
+- Ten-second generation deadline includes queueing; terminal error notification has a separate bounded 250 ms grace. There is exactly one backend
   attempt, with no retry. Partial output errors produce an SSE error without DONE.
 - Request bodies are capped at 256 KiB, events at 64 KiB, response streams at
   8 MiB, and accepted TCP send buffers request a 16 KiB OS limit. The OS can

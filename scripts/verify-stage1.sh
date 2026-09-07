@@ -41,8 +41,10 @@ for path in \
   .github/workflows/ci.yml; do
   require_file "$path"
 done
-contains_fixed README.md "gate status: NOT RUN ON REAL GPU"
-contains_fixed README.md "paired-p95 bootstrap"
+# The qualification fork preserves the original Z0 scope in its own document;
+# the repository root now describes the independent single-instance study.
+contains_fixed docs/velaserve-source-readme.md "gate status: NOT RUN ON REAL GPU"
+contains_fixed docs/velaserve-source-readme.md "paired-p95 bootstrap"
 contains_fixed docs/gate-status.md "No production placement or source-pressure coordination code exists"
 contains_fixed docs/performance-report.md "awaiting real-GPU Z0"
 contains_fixed docs/cloud-handoff.md "cloud-preflight-binding.json"

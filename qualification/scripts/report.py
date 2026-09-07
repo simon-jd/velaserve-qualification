@@ -7,7 +7,7 @@ import json
 import math
 import pathlib
 import statistics
-from measure import summarize, quantile
+from measure import summarize, quantile, metric
 
 
 def read_rows(path):
@@ -23,10 +23,12 @@ def verify(evidence):
     assert provenance["container_image_id"] == manifest["image"].split("@",1)[1]
     assert provenance["model_revision"] == manifest["model_revision"]
     assert provenance["evidence_kind"] == "gpu_model" and provenance["observer_enabled"]
+    final_runtime=json.loads((evidence/"runtime-end.json").read_text())
+    assert all(provenance[k]==v for k,v in final_runtime.items()), "matrix runtime identity changed"
     for file, digest in provenance["files_sha256"].items():
         if file == "bin/qualgateway":  # Not distributed; its digest remains recorded.
             continue
-        snapshot = evidence/"measured-source"/file
+        snapshot = evidence/"measured-source"/(file+".txt")
         assert hashlib.sha256(snapshot.read_bytes()).hexdigest() == digest, f"measured source changed: {file}"
     gateway = collections.defaultdict(list)
     for row in read_rows(evidence/"gateway.jsonl"):
@@ -34,9 +36,14 @@ def verify(evidence):
     engine = [r for r in read_rows(evidence/"engine.jsonl") if r["event"] == "request_freed"]
     def match(rid):
         return [r for r in engine if r["request_id"].startswith("chatcmpl-"+rid+"-")]
-    faults = json.loads((evidence/"v3-faults.json").read_text())
+    tag="v4" if (evidence/"final-revalidation.json").exists() else "v3"
+    if tag=="v4":
+        revalidation=json.loads((evidence/"final-revalidation.json").read_text())
+        for file,sha in revalidation["files_sha256"].items():
+            assert hashlib.sha256((evidence/"final-source"/(file+".txt")).read_bytes()).hexdigest()==sha
+    faults = json.loads((evidence/(tag+"-faults.json")).read_text())
     names = {"normal-False", "normal-True", "before-2", "before-5", "before-10", "cancel-event-4", "cancel-event-31", "slow-reader", "pause", "kill"}
-    assert {r["case"].removeprefix("v3-fault-") for r in faults} == names
+    assert {r["case"].removeprefix(tag+"-fault-") for r in faults} == names
     for case in faults:
         assert case["passed"] and len(gateway[case["case"]]) == 1
         assert case["gateway"] == gateway[case["case"]][0], "embedded gateway evidence disagrees with raw log"
@@ -48,7 +55,7 @@ def verify(evidence):
             assert match(case["case"]) == [case["engine"]], "engine record missing or duplicated"
             assert not case["engine"]["request_present_after"]
             assert case["engine"]["prompt_tokens"] > 0
-        suffix = case["case"].removeprefix("v3-fault-")
+        suffix = case["case"].removeprefix(tag+"-fault-")
         if suffix.startswith("before-"):
             assert case["gateway"]["ttft_ms"] is None and case["engine"]["output_tokens"] == 0
             assert case["engine"]["status"] == "FINISHED_ABORTED"
@@ -63,6 +70,8 @@ def verify(evidence):
         if suffix == "kill":
             assert case["gateway"]["terminal"] == "backend_protocol_error"
             assert case["client"]["terminal"] == "stream_error" and case["recovery"]["terminal"] == "completed"
+            restored=match(case["recovery"]["request_id"])
+            assert len(restored)==1 and restored[0]["after"]==idle
     summaries = json.loads((matrix/"summary.json").read_text())
     expected_cells = {f"r{r}-{mode}-{p}-{cache}" for r in range(manifest["repetitions"])
                       for mode, pressures in (("closed", manifest["closed_concurrency"]), ("open", manifest["open_rates_rps"]))
@@ -80,6 +89,12 @@ def verify(evidence):
         assert observed_span <= cell["wall_seconds_including_drain"] <= observed_span+.5, "invalid goodput denominator"
         samples = json.loads((matrix/(cell["cell"]+"-state.json")).read_text())
         assert samples and all("monitor_error" not in s and 0<=s["active"]<=4 and 0<=s["queued"]<=8 and s["admitted"]<=12 for s in samples)
+        before=(matrix/(cell["cell"]+"-before.prom")).read_text()
+        after=(matrix/(cell["cell"]+"-after.prom")).read_text()
+        for field,name in (("prefix_query_tokens","vllm:prefix_cache_queries_total"),("prefix_hit_tokens","vllm:prefix_cache_hits_total")):
+            assert name+"{" in before and name+"{" in after, "missing backend cache metric"
+            assert cell[field]==metric(after,name)-metric(before,name)
+        assert 0<=cell["prefix_hit_tokens"]<=cell["prefix_query_tokens"]
         if cell["mode"] == "open":
             assert abs(cell["observed_dispatch_rps"]/cell["pressure"]-1)<.05, "offered pressure was not delivered"
             assert cell["scheduler_lag_ms"]["p95"] < max(20,100/cell["pressure"]), "sender lag invalidates open-loop pressure"
@@ -114,6 +129,11 @@ def write_report(evidence, manifest, summaries, rows, faults):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    provenance=json.loads((evidence/"provenance-matrix.json").read_text())
+    version_note=f"The matrix measures source `{provenance['source_commit'][:7]}`, retained in `measured-source/`."
+    if (evidence/"final-revalidation.json").exists():
+        later=json.loads((evidence/"final-revalidation.json").read_text())
+        version_note+=f" The later `{later['source_commit'][:7]}` change removes a competing response-header deadline timer; it passed 100 repeated CPU regressions and a separate complete GPU fault revalidation, retained under `v4-*` and `final-source/`. Performance numbers are not relabelled as measurements of the later binary."
     grouped = collections.defaultdict(list)
     for cell in summaries:
         grouped[cell["mode"],cell["pressure"],cell["cache"]].append(cell)
@@ -132,6 +152,7 @@ def write_report(evidence, manifest, summaries, rows, faults):
     fig.savefig(evidence/"slo-goodput.svg")
     lines = ["# Real GPU qualification report", "", "Scope: one RTX 4090 shared with a desktop, Qwen2.5-0.5B-Instruct FP16, eager vLLM 0.28.0, one instance. This is synthetic qualification, not a production SLA or a throughput ceiling.", "",
              f"Verified {len(rows):,} measured attempts across {len(summaries)} cells; three repetitions of each pressure/cache condition. Independent client/gateway/engine joins passed. All ten final lifecycle fault cases passed. Earlier failed attempts remain in this directory.", "",
+             version_note, "",
              "![SLO goodput](slo-goodput.png)", "",
              "| Mode | Pressure | Initial cache | Completion % | Rejection % | Mean SLO goodput /s | TTFT p95 ms | Mean TPOT p95 ms |", "|---|---:|---|---:|---:|---:|---:|---:|"]
     for (mode,pressure,cache), cells in sorted(grouped.items()):
@@ -150,6 +171,7 @@ def write_report(evidence, manifest, summaries, rows, faults):
               "## Regressions found", "", "1. A socket write timeout also cancels Go's incoming request context. Classification initially reported user cancellation; a real zero-reader TCP regression now requires `slow_consumer`.",
               "2. The expired generation deadline initially prevented the final SSE error from reaching the client. The gateway now permits a separate ≤250 ms terminal-notification grace after backend cancellation; the GPU pause test requires the actual deadline error event.",
               "3. Fixed 2 ms cancellation could happen before the backend admitted the request. The before-token test now uses native keep-pause and waits for the actual backend ID; measured gateway and engine records prove its phase.", "",
+              "4. GitHub CI exposed a response-header timer racing the request context deadline, producing `backend_unavailable` instead of `deadline`. The redundant header timer was removed; 100 repeated cases passed without relaxing the assertion.", "",
               "## Limits and reproduction", "", "The GPU and CPUs were shared with other desktop/container work. Telemetry is retained; performance is descriptive for this environment. Read-only scheduler hooks and request logging are enabled and their overhead remains in measurements. The cache allocation can differ after a process restart; the measured matrix uses one observed engine lifetime.", "",
               "Whole-GPU elapsed allocation seconds per good request is a conservative allocation proxy; it is not measured kernel time, attributable GPU energy, or a dollar cost. No live price conversion is made. Full generated content, token usage, input hashes, exact workload, source/model/image hashes and client/gateway/engine records are retained.", "",
               "Run `python3 qualification/scripts/report.py --evidence qualification/results/qualification-v1 --verify-only` to rejoin and recompute the evidence. This does not rerun the hardware workload. See `qualification/RUNBOOK.md` for fresh execution. The original multi-replica VelaServe Z0 gate remains unrun.", ""]

@@ -1,0 +1,14 @@
+{
+  "source_commit": "34c01ec5e77ffb1b8c8a5b2dc2012dd1396c0306",
+  "binary_sha256": "dfcc3f879c0d453d6f16ebe07caffb6ed9d48a285eb198a93cff0e96d0365e70",
+  "files_sha256": {
+    "internal/qualification/gateway.go": "36e826dfb4ab382d89a026d1161242c89a2a40cfd85ca245b7cbd323af692152",
+    "internal/openai/sse.go": "6879df3afe930679b62f3e0a4bbdc332a7bc7056ed38940a2ddd3e5a1425cacf",
+    "cmd/qualgateway/main.go": "7a6ed52900b34a129b9b263f0647a8e452e83241529845a8a2055b7b83327c9a",
+    "qualification/scripts/faults.py": "ef801c805179c4944c9d231ee61c2a7fa288be787ab2264cc113cc4851b489b9",
+    "qualification/observer/sitecustomize.py": "b2936401eb99c5a307c455e89d9d01510c1af7c068d98b4e7617763527d7033e"
+  },
+  "phase": "final gateway fault revalidation",
+  "fault_tag": "v4",
+  "performance_note": "The full matrix measured 72e350e. This fix removes a redundant response-header timer; no new performance claim is made for this binary."
+}

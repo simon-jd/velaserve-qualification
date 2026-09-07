@@ -2,6 +2,12 @@
 
 This is the operator boundary. Repository code prepares images, manifests, calibrations, raw evidence, and fail-closed checks, but it never runs `terraform apply`, creates AWS resources, pushes images, or destroys infrastructure. The current public result remains **NOT RUN ON REAL GPU** until an operator completes this runbook.
 
+Successful preflight writes `.tools/cloud-preflight-binding.json`, binding the
+observed deployment and calibration identities. The `velaserve-gate compile`
+step re-verifies collected raw evidence before deriving a gate decision; the
+binding alone is not a positive GPU result. This inherited Z0 workflow is
+separate from the single-instance qualification in `qualification/RUNBOOK.md`.
+
 ## 1. Start from the frozen repository
 
 Use a clean commit and create an ignored local artifact directory:

@@ -1,0 +1,6 @@
+{
+  "mutation": "remove one real measured request from a complete raw cell",
+  "returncode": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"/home/postedism/Desktop/inference-systems/A-velaserve-qualification/qualification/scripts/report.py\", line 193, in <module>\n    main()\n    ~~~~^^\n  File \"/home/postedism/Desktop/inference-systems/A-velaserve-qualification/qualification/scripts/report.py\", line 186, in main\n    manifest,summaries,rows,faults=verify(args.evidence)\n                                   ~~~~~~^^^^^^^^^^^^^^^\n  File \"/home/postedism/Desktop/inference-systems/A-velaserve-qualification/qualification/scripts/report.py\", line 83, in verify\n    assert len(rows) == manifest[\"requests_per_cell\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "detected": true
+}

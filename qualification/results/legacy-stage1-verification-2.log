@@ -1,0 +1,328 @@
+verify-stage1: public artifact topology
+verify-stage1: pinned tools, formatting, vet, tests, and schemas
+helm=v3.21.4+g813176c
+kind=kind v0.32.0 go1.26.3 linux/amd64
+terraform=1.15.8
+go: downloading github.com/prometheus/client_golang v1.24.1
+go: downloading go.yaml.in/yaml/v3 v3.0.5
+go: downloading github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
+go: downloading github.com/oklog/ulid/v2 v2.1.2
+go: downloading go.opentelemetry.io/otel v1.46.0
+go: downloading go.opentelemetry.io/otel/sdk v1.46.0
+go: downloading pgregory.net/rapid v1.3.0
+go: downloading go.opentelemetry.io/otel/trace v1.46.0
+go: downloading golang.org/x/text v0.40.0
+go: downloading github.com/prometheus/common v0.70.1
+go: downloading github.com/cespare/xxhash/v2 v2.3.0
+go: downloading github.com/prometheus/procfs v0.21.1
+go: downloading google.golang.org/protobuf v1.36.11
+go: downloading github.com/beorn7/perks v1.0.1
+go: downloading github.com/prometheus/client_model v0.6.2
+go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+go: downloading golang.org/x/sys v0.47.0
+go: downloading go.opentelemetry.io/otel/metric v1.46.0
+go: downloading github.com/go-logr/logr v1.4.4
+go: downloading go.opentelemetry.io/auto/sdk v1.2.1
+go: downloading github.com/google/uuid v1.6.0
+go: downloading github.com/go-logr/stdr v1.2.2
+ok  	github.com/JDinSeattle/velaserve/benchmarks/analysis	0.024s
+?   	github.com/JDinSeattle/velaserve/cmd/artifact-record	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/clock-probe	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/condition-controller	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/condition-driver	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/crossover-calibrate	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/crossover-compile	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/envoy-normalize	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/epp-normalize	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/fanoutbench	[no test files]
+ok  	github.com/JDinSeattle/velaserve/cmd/load-calibration	0.004s
+?   	github.com/JDinSeattle/velaserve/cmd/oracle-calibration	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/oracle-replay	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/p2p-runtime-normalize	[no test files]
+ok  	github.com/JDinSeattle/velaserve/cmd/profile-freeze	0.119s
+?   	github.com/JDinSeattle/velaserve/cmd/qualgateway	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/schema-check	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/simfleet	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/source-pressure-compile	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/velaserve-gate	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/vllm-normalize	[no test files]
+ok  	github.com/JDinSeattle/velaserve/cmd/zeroprobe	0.011s
+ok  	github.com/JDinSeattle/velaserve/internal/artifacts	0.004s
+ok  	github.com/JDinSeattle/velaserve/internal/bench	0.014s
+ok  	github.com/JDinSeattle/velaserve/internal/clockbound	0.006s
+ok  	github.com/JDinSeattle/velaserve/internal/conditioncontroller	0.005s
+ok  	github.com/JDinSeattle/velaserve/internal/conditiondriver	0.110s
+ok  	github.com/JDinSeattle/velaserve/internal/evidence	0.009s
+?   	github.com/JDinSeattle/velaserve/internal/fanout/model	[no test files]
+ok  	github.com/JDinSeattle/velaserve/internal/fanout/planner	0.003s
+ok  	github.com/JDinSeattle/velaserve/internal/fanout/protocol	0.004s
+ok  	github.com/JDinSeattle/velaserve/internal/jsonl	0.004s
+ok  	github.com/JDinSeattle/velaserve/internal/metrics	0.006s
+ok  	github.com/JDinSeattle/velaserve/internal/openai	0.003s
+ok  	github.com/JDinSeattle/velaserve/internal/qualification	0.446s
+ok  	github.com/JDinSeattle/velaserve/internal/schemacheck	0.023s
+ok  	github.com/JDinSeattle/velaserve/internal/simfleet	0.071s
+ok  	github.com/JDinSeattle/velaserve/internal/trace	0.006s
+?   	github.com/JDinSeattle/velaserve/research/crossover	[no test files]
+ok  	github.com/JDinSeattle/velaserve/research/gate-compiler	0.028s
+ok  	github.com/JDinSeattle/velaserve/research/gate-decision	0.005s
+ok  	github.com/JDinSeattle/velaserve/research/oracle-replay	0.896s
+ok  	github.com/JDinSeattle/velaserve/research/placement-recorder	0.010s
+ok  	github.com/JDinSeattle/velaserve/research/zeroprobe	0.705s
+ok  	github.com/JDinSeattle/velaserve/tests/integration	5.754s
+ok  	github.com/JDinSeattle/velaserve/tests/property	0.008s
+ok  	github.com/JDinSeattle/velaserve/tests/static	0.009s
+ok  	github.com/JDinSeattle/velaserve/benchmarks/analysis	1.172s
+?   	github.com/JDinSeattle/velaserve/cmd/artifact-record	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/clock-probe	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/condition-controller	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/condition-driver	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/crossover-calibrate	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/crossover-compile	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/envoy-normalize	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/epp-normalize	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/fanoutbench	[no test files]
+ok  	github.com/JDinSeattle/velaserve/cmd/load-calibration	1.013s
+?   	github.com/JDinSeattle/velaserve/cmd/oracle-calibration	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/oracle-replay	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/p2p-runtime-normalize	[no test files]
+ok  	github.com/JDinSeattle/velaserve/cmd/profile-freeze	1.533s
+?   	github.com/JDinSeattle/velaserve/cmd/qualgateway	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/schema-check	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/simfleet	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/source-pressure-compile	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/velaserve-gate	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/vllm-normalize	[no test files]
+ok  	github.com/JDinSeattle/velaserve/cmd/zeroprobe	1.032s
+ok  	github.com/JDinSeattle/velaserve/internal/artifacts	1.014s
+ok  	github.com/JDinSeattle/velaserve/internal/bench	1.038s
+ok  	github.com/JDinSeattle/velaserve/internal/clockbound	1.020s
+ok  	github.com/JDinSeattle/velaserve/internal/conditioncontroller	1.018s
+ok  	github.com/JDinSeattle/velaserve/internal/conditiondriver	1.122s
+ok  	github.com/JDinSeattle/velaserve/internal/evidence	1.019s
+?   	github.com/JDinSeattle/velaserve/internal/fanout/model	[no test files]
+ok  	github.com/JDinSeattle/velaserve/internal/fanout/planner	1.020s
+ok  	github.com/JDinSeattle/velaserve/internal/fanout/protocol	1.018s
+ok  	github.com/JDinSeattle/velaserve/internal/jsonl	1.025s
+ok  	github.com/JDinSeattle/velaserve/internal/metrics	1.019s
+ok  	github.com/JDinSeattle/velaserve/internal/openai	1.011s
+ok  	github.com/JDinSeattle/velaserve/internal/qualification	1.574s
+ok  	github.com/JDinSeattle/velaserve/internal/schemacheck	1.067s
+ok  	github.com/JDinSeattle/velaserve/internal/simfleet	1.087s
+ok  	github.com/JDinSeattle/velaserve/internal/trace	1.012s
+?   	github.com/JDinSeattle/velaserve/research/crossover	[no test files]
+ok  	github.com/JDinSeattle/velaserve/research/gate-compiler	1.081s
+ok  	github.com/JDinSeattle/velaserve/research/gate-decision	1.022s
+ok  	github.com/JDinSeattle/velaserve/research/oracle-replay	3.980s
+ok  	github.com/JDinSeattle/velaserve/research/placement-recorder	1.044s
+ok  	github.com/JDinSeattle/velaserve/research/zeroprobe	1.745s
+ok  	github.com/JDinSeattle/velaserve/tests/integration	16.187s
+ok  	github.com/JDinSeattle/velaserve/tests/property	1.043s
+ok  	github.com/JDinSeattle/velaserve/tests/static	1.019s
+schema-check: 4 valid fixtures accepted; 2 invalid fixture rejected
+ok  	github.com/JDinSeattle/velaserve/tests/integration	5.328s
+verify-stage1: observability and deployment rendering
+==> Linting /home/postedism/Desktop/inference-systems/A-velaserve-qualification/deploy/helm/velaserve
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+==> Linting /home/postedism/Desktop/inference-systems/A-velaserve-qualification/deploy/helm/velaserve
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+==> Linting /home/postedism/Desktop/inference-systems/A-velaserve-qualification/deploy/model-runtime
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+ok  	github.com/JDinSeattle/velaserve/tests/integration	0.078s
+stage-one Helm render verified for both frozen arms and the real-GPU condition path
+verify-stage1: Terraform formatting and validation
+[0m[1mInitializing modules...[0m
+Downloading registry.terraform.io/terraform-aws-modules/eks/aws 21.24.2 for eks...
+- eks in .terraform/modules/eks
+Downloading registry.terraform.io/terraform-aws-modules/eks/aws 21.24.2 for karpenter...
+- karpenter in .terraform/modules/karpenter/modules/karpenter
+Downloading registry.terraform.io/terraform-aws-modules/vpc/aws 6.6.1 for vpc...
+- vpc in .terraform/modules/vpc
+- eks.fargate_profile in .terraform/modules/eks/modules/fargate-profile
+Downloading registry.terraform.io/terraform-aws-modules/kms/aws 4.0.0 for eks.kms...
+- eks.kms in .terraform/modules/eks.kms
+- eks.self_managed_node_group in .terraform/modules/eks/modules/self-managed-node-group
+- eks.eks_managed_node_group in .terraform/modules/eks/modules/eks-managed-node-group
+- eks.self_managed_node_group.user_data in .terraform/modules/eks/modules/_user_data
+- eks.eks_managed_node_group.user_data in .terraform/modules/eks/modules/_user_data
+
+[0m[1mInitializing provider plugins...[0m
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Reusing previous version of hashicorp/helm from the dependency lock file
+- Reusing previous version of hashicorp/kubernetes from the dependency lock file
+- Reusing previous version of hashicorp/time from the dependency lock file
+- Reusing previous version of hashicorp/null from the dependency lock file
+- Reusing previous version of hashicorp/cloudinit from the dependency lock file
+- Reusing previous version of hashicorp/tls from the dependency lock file
+- Installing hashicorp/kubernetes v3.2.1...
+- Installed hashicorp/kubernetes v3.2.1 (signed by HashiCorp)
+- Installing hashicorp/time v0.13.1...
+- Installed hashicorp/time v0.13.1 (signed by HashiCorp)
+- Installing hashicorp/null v3.3.1...
+- Installed hashicorp/null v3.3.1 (signed by HashiCorp)
+- Installing hashicorp/cloudinit v2.4.0...
+- Installed hashicorp/cloudinit v2.4.0 (signed by HashiCorp)
+- Installing hashicorp/tls v4.2.1...
+- Installed hashicorp/tls v4.2.1 (signed by HashiCorp)
+- Installing hashicorp/aws v6.60.0...
+- Installed hashicorp/aws v6.60.0 (signed by HashiCorp)
+- Installing hashicorp/helm v3.2.0...
+- Installed hashicorp/helm v3.2.0 (signed by HashiCorp)
+
+Terraform has made some changes to the provider dependency selections recorded
+in the .terraform.lock.hcl file. Review those changes and commit them to your
+version control system if they represent changes you intended to make.
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+[0m[32m
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.[0m
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+verify-stage1: public-source safety audit
+grep: qualification/results/legacy-stage1-verification-2.log: input file is also the output
+grep: qualification/results/legacy-stage1-verification-2.log: input file is also the output
+security-audit: PASS
+verify-stage1: clean Kind Arm-B upstream SSE smoke
+helm=v3.21.4+g813176c
+kind=kind v0.32.0 go1.26.3 linux/amd64
+terraform=1.15.8
+Cloning into '/home/postedism/Desktop/inference-systems/A-velaserve-qualification/.tools/upstream/llm-d-router'...
+llm-d-router=ab723b898f8598ab6631e9848a4cf28accd9b9ea
+Cloning into '/home/postedism/Desktop/inference-systems/A-velaserve-qualification/.tools/upstream/llm-d'...
+llm-d=3243fcf1191348b55c7811267a98117f8b7a6910
+==> Linting /home/postedism/Desktop/inference-systems/A-velaserve-qualification/deploy/helm/velaserve
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+==> Linting /home/postedism/Desktop/inference-systems/A-velaserve-qualification/deploy/helm/velaserve
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+==> Linting /home/postedism/Desktop/inference-systems/A-velaserve-qualification/deploy/model-runtime
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+ok  	github.com/JDinSeattle/velaserve/tests/integration	0.076s
+stage-one Helm render verified for both frozen arms and the real-GPU condition path
+go: downloading sigs.k8s.io/controller-runtime v0.23.3
+go: downloading github.com/envoyproxy/go-control-plane/envoy v1.37.0
+go: downloading github.com/go-logr/logr v1.4.4
+go: downloading github.com/prometheus/client_golang v1.23.2
+go: downloading github.com/spf13/pflag v1.0.10
+go: downloading golang.org/x/sync v0.21.0
+go: downloading google.golang.org/grpc v1.82.1
+go: downloading k8s.io/apimachinery v0.35.8
+go: downloading k8s.io/client-go v0.35.8
+go: downloading k8s.io/utils v0.0.0-20260108192941-914a6e750570
+go: downloading google.golang.org/protobuf v1.36.12
+go: downloading sigs.k8s.io/gateway-api-inference-extension v1.5.0
+go: downloading go.opentelemetry.io/otel v1.44.0
+go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.44.0
+go: downloading go.opentelemetry.io/otel/exporters/stdout/stdouttrace v1.44.0
+go: downloading go.opentelemetry.io/otel/sdk v1.44.0
+go: downloading go.opentelemetry.io/otel/trace v1.44.0
+go: downloading github.com/prometheus/client_model v0.6.2
+go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.44.0
+go: downloading github.com/fsnotify/fsnotify v1.9.0
+go: downloading k8s.io/api v0.35.8
+go: downloading sigs.k8s.io/yaml v1.6.0
+go: downloading go.uber.org/zap v1.28.0
+go: downloading github.com/prometheus/common v0.67.5
+go: downloading k8s.io/component-base v0.35.8
+go: downloading github.com/google/cel-go v0.29.2
+go: downloading cloud.google.com/go/aiplatform v1.124.0
+go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20260526163538-3dc84a4a5aaa
+go: downloading github.com/hashicorp/golang-lru/v2 v2.0.7
+go: downloading github.com/jellydator/ttlcache/v3 v3.4.1
+go: downloading github.com/cespare/xxhash/v2 v2.3.0
+go: downloading github.com/llm-d/llm-d-kv-cache v0.9.0
+go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.68.0
+go: downloading github.com/google/uuid v1.6.0
+go: downloading github.com/dgraph-io/ristretto/v2 v2.4.2
+go: downloading github.com/dustin/go-humanize v1.0.1
+go: downloading github.com/fxamacker/cbor/v2 v2.9.3
+go: downloading github.com/redis/go-redis/v9 v9.20.1
+go: downloading github.com/beorn7/perks v1.0.1
+go: downloading github.com/prometheus/procfs v0.19.2
+go: downloading k8s.io/klog/v2 v2.140.0
+go: downloading gopkg.in/inf.v0 v0.9.1
+go: downloading sigs.k8s.io/randfill v1.0.0
+go: downloading k8s.io/kube-openapi v0.0.0-20260127142750-a19766b6e2d4
+go: downloading sigs.k8s.io/structured-merge-diff/v6 v6.3.3
+go: downloading golang.org/x/sys v0.46.0
+go: downloading github.com/evanphx/json-patch/v5 v5.9.11
+go: downloading github.com/go-logr/zapr v1.3.0
+go: downloading k8s.io/apiserver v0.35.8
+go: downloading github.com/vmihailenco/msgpack/v5 v5.4.1
+go: downloading google.golang.org/genproto v0.0.0-20260319201613-d00831a3d3e7
+go: downloading github.com/go-zeromq/zmq4 v0.17.0
+go: downloading go.opentelemetry.io/otel/metric v1.44.0
+go: downloading go.opentelemetry.io/proto/otlp v1.10.0
+go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20260526163538-3dc84a4a5aaa
+go: downloading golang.org/x/net v0.56.0
+go: downloading go.yaml.in/yaml/v2 v2.4.4
+go: downloading sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730
+go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+go: downloading go.uber.org/multierr v1.11.0
+go: downloading github.com/blang/semver/v4 v4.0.0
+go: downloading github.com/google/gnostic-models v0.7.0
+go: downloading github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2
+go: downloading github.com/envoyproxy/protoc-gen-validate v1.3.3
+go: downloading gomodules.xyz/jsonpatch/v2 v2.4.0
+go: downloading k8s.io/apiextensions-apiserver v0.35.8
+go: downloading cel.dev/expr v0.25.1
+go: downloading golang.org/x/time v0.15.0
+go: downloading github.com/go-logr/stdr v1.2.2
+go: downloading go.opentelemetry.io/auto/sdk v1.2.1
+go: downloading github.com/felixge/httpsnoop v1.0.4
+go: downloading github.com/cenkalti/backoff/v5 v5.0.3
+go: downloading github.com/x448/float16 v0.8.4
+go: downloading golang.org/x/term v0.44.0
+go: downloading golang.org/x/oauth2 v0.36.0
+go: downloading github.com/vmihailenco/tagparser/v2 v2.0.0
+go: downloading github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0
+go: downloading golang.org/x/text v0.39.0
+go: downloading github.com/json-iterator/go v1.1.12
+go: downloading go.yaml.in/yaml/v3 v3.0.4
+go: downloading github.com/antlr4-go/antlr/v4 v4.13.1
+go: downloading github.com/google/btree v1.1.3
+go: downloading github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2
+go: downloading github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
+go: downloading github.com/go-openapi/jsonreference v0.21.4
+go: downloading github.com/go-openapi/swag v0.25.4
+go: downloading gopkg.in/evanphx/json-patch.v4 v4.13.0
+go: downloading github.com/emicklei/go-restful/v3 v3.13.0
+go: downloading go.uber.org/atomic v1.11.0
+go: downloading cloud.google.com/go/longrunning v0.9.0
+go: downloading sigs.k8s.io/apiserver-network-proxy/konnectivity-client v0.31.2
+go: downloading github.com/spf13/cobra v1.10.2
+go: downloading golang.org/x/exp v0.0.0-20260218203240-3dfff04db8fa
+go: downloading github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee
+go: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd
+go: downloading github.com/go-openapi/jsonpointer v0.22.5
+go: downloading github.com/go-openapi/swag/jsonname v0.25.5
+go: downloading github.com/go-openapi/swag/cmdutils v0.25.4
+go: downloading github.com/go-openapi/swag/conv v0.26.0
+go: downloading github.com/go-openapi/swag/fileutils v0.25.4
+go: downloading github.com/go-openapi/swag/jsonutils v0.26.0
+go: downloading github.com/go-openapi/swag/loading v0.26.0
+go: downloading github.com/go-openapi/swag/mangling v0.25.4
+go: downloading github.com/go-openapi/swag/netutils v0.25.4
+go: downloading github.com/go-openapi/swag/stringutils v0.25.4
+go: downloading github.com/go-openapi/swag/typeutils v0.26.0
+go: downloading github.com/go-openapi/swag/yamlutils v0.26.0
+error obtaining VCS status: exit status 128
+	Use -buildvcs=false to disable VCS stamping.
+removed exact local cluster state for velaserve-z0

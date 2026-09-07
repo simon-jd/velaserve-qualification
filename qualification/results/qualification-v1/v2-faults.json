@@ -1,0 +1,1107 @@
+[
+  {
+    "case": "v2-fault-normal-False",
+    "client": {
+      "request_id": "v2-fault-normal-False",
+      "sent_monotonic": 36336.910130971,
+      "scheduled_monotonic": null,
+      "scheduler_lag_ms": 0,
+      "payload_sha256": "810be451b460fbe88b85077f907bf1fd8dcb12faaa6b3a054b0a577132f67af2",
+      "status": 200,
+      "terminal": "completed",
+      "events": [],
+      "usage": {
+        "prompt_tokens": 44,
+        "total_tokens": 60,
+        "completion_tokens": 16,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "header_ms": 127.33793899678858,
+      "response": {
+        "id": "chatcmpl-v2-fault-normal-False",
+        "object": "chat.completion",
+        "created": 1788751980,
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "An inference server is designed to process and analyze data in real-time, often for",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.28.0-ffc00717",
+        "usage": {
+          "prompt_tokens": 44,
+          "total_tokens": 60,
+          "completion_tokens": 16,
+          "prompt_tokens_details": null,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "elapsed_ms": 127.4525109984097
+    },
+    "gateway": {
+      "request_id": "v2-fault-normal-False",
+      "started_at": "2026-09-07T03:33:00.689059112Z",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "payload_sha256": "810be451b460fbe88b85077f907bf1fd8dcb12faaa6b3a054b0a577132f67af2",
+      "stream": false,
+      "requested_tokens": 16,
+      "temperature": 0,
+      "seed": 17,
+      "terminal": "completed",
+      "http_status": 200,
+      "attempts": 1,
+      "queue_ms": 0.016978,
+      "elapsed_ms": 125.582154,
+      "ttft_ms": null,
+      "semantic_events": 0,
+      "prompt_tokens": 44,
+      "output_tokens": 16,
+      "usage_observed": true,
+      "output_written": true
+    },
+    "engine": {
+      "event": "request_freed",
+      "request_id": "chatcmpl-v2-fault-normal-False-bd155bcf",
+      "status": "FINISHED_LENGTH_CAPPED",
+      "computed_tokens": 59,
+      "output_tokens": 16,
+      "request_present_after": false,
+      "before": {
+        "live_requests": 1,
+        "free_blocks": 24286,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "after": {
+        "live_requests": 0,
+        "free_blocks": 24290,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "schema": "qualification.engine/v1",
+      "wall_ns": 1788751980813353503,
+      "pid": 201,
+      "scheduler_sha256": "4b79ab760c3864af6838d555c01335deea3aac97c9be2be415fa0e5dab32f07e"
+    },
+    "idle": {
+      "live_requests": 0,
+      "free_blocks": 24290,
+      "usable_blocks": 24290,
+      "deferred_groups": 0
+    },
+    "passed": true
+  },
+  {
+    "case": "v2-fault-normal-True",
+    "client": {
+      "request_id": "v2-fault-normal-True",
+      "sent_monotonic": 36337.044592991,
+      "scheduled_monotonic": null,
+      "scheduler_lag_ms": 0,
+      "payload_sha256": "0dc75e813e86e1521593e012d5b4583bc9d9be29cbb2be4071a23cf9a8912191",
+      "status": 200,
+      "terminal": "completed",
+      "events": [
+        {
+          "elapsed_ms": 17.135590001998935,
+          "content": "An"
+        },
+        {
+          "elapsed_ms": 22.725840004568454,
+          "content": " inference"
+        },
+        {
+          "elapsed_ms": 28.733201004797593,
+          "content": " server"
+        },
+        {
+          "elapsed_ms": 34.94165200390853,
+          "content": " is"
+        },
+        {
+          "elapsed_ms": 41.26276999886613,
+          "content": " designed"
+        },
+        {
+          "elapsed_ms": 47.305621999839786,
+          "content": " to"
+        },
+        {
+          "elapsed_ms": 53.3873520034831,
+          "content": " process"
+        },
+        {
+          "elapsed_ms": 59.23535599868046,
+          "content": " and"
+        },
+        {
+          "elapsed_ms": 65.47818800027017,
+          "content": " analyze"
+        },
+        {
+          "elapsed_ms": 71.36898799944902,
+          "content": " data"
+        },
+        {
+          "elapsed_ms": 77.76939000177663,
+          "content": " in"
+        },
+        {
+          "elapsed_ms": 84.0516110038152,
+          "content": " real"
+        },
+        {
+          "elapsed_ms": 89.98902400344377,
+          "content": "-time"
+        },
+        {
+          "elapsed_ms": 95.99789100320777,
+          "content": ","
+        },
+        {
+          "elapsed_ms": 102.81547300110105,
+          "content": " often for"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 44,
+        "total_tokens": 60,
+        "completion_tokens": 16
+      },
+      "header_ms": 17.03960900340462,
+      "finish_reason": "length",
+      "done_ms": 102.91326500009745,
+      "elapsed_ms": 102.95005600346485,
+      "ttft_ms": 17.135590001998935,
+      "event_intervals_ms": [
+        5.590250002569519,
+        6.007361000229139,
+        6.208450999110937,
+        6.3211179949576035,
+        6.042852000973653,
+        6.081730003643315,
+        5.8480039951973595,
+        6.242832001589704,
+        5.890799999178853,
+        6.40040200232761,
+        6.282221002038568,
+        5.937412999628577,
+        6.008866999763995,
+        6.817581997893285
+      ],
+      "tpot_ms": 5.711992199940141
+    },
+    "gateway": {
+      "request_id": "v2-fault-normal-True",
+      "started_at": "2026-09-07T03:33:00.82209006Z",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "payload_sha256": "0dc75e813e86e1521593e012d5b4583bc9d9be29cbb2be4071a23cf9a8912191",
+      "stream": true,
+      "requested_tokens": 16,
+      "temperature": 0,
+      "seed": 17,
+      "terminal": "completed",
+      "http_status": 200,
+      "attempts": 1,
+      "queue_ms": 0.007775,
+      "elapsed_ms": 102.648271,
+      "ttft_ms": 16.767345,
+      "semantic_events": 15,
+      "prompt_tokens": 44,
+      "output_tokens": 16,
+      "usage_observed": true,
+      "output_written": true
+    },
+    "engine": {
+      "event": "request_freed",
+      "request_id": "chatcmpl-v2-fault-normal-True-9eee76cc",
+      "status": "FINISHED_LENGTH_CAPPED",
+      "computed_tokens": 59,
+      "output_tokens": 16,
+      "request_present_after": false,
+      "before": {
+        "live_requests": 1,
+        "free_blocks": 24286,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "after": {
+        "live_requests": 0,
+        "free_blocks": 24290,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "schema": "qualification.engine/v1",
+      "wall_ns": 1788751980923516200,
+      "pid": 201,
+      "scheduler_sha256": "4b79ab760c3864af6838d555c01335deea3aac97c9be2be415fa0e5dab32f07e"
+    },
+    "idle": {
+      "live_requests": 0,
+      "free_blocks": 24290,
+      "usable_blocks": 24290,
+      "deferred_groups": 0
+    },
+    "passed": true
+  },
+  {
+    "case": "v2-fault-before-2",
+    "delay_ms": 2,
+    "gateway": {
+      "request_id": "v2-fault-before-2",
+      "started_at": "2026-09-07T03:33:00.953502055Z",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "payload_sha256": "67aac1749e6294e97b490dd7e48da3be62b69194b4f1f363658b09d5806fe86b",
+      "stream": true,
+      "requested_tokens": 512,
+      "temperature": 0,
+      "seed": 17,
+      "terminal": "client_cancelled",
+      "error": "read OpenAI stream: context canceled",
+      "http_status": 502,
+      "attempts": 1,
+      "queue_ms": 0.019528,
+      "elapsed_ms": 17.657796,
+      "ttft_ms": null,
+      "semantic_events": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usage_observed": false,
+      "output_written": false
+    },
+    "engine": {
+      "event": "request_freed",
+      "request_id": "chatcmpl-v2-fault-before-2-8df42854",
+      "status": "FINISHED_ABORTED",
+      "computed_tokens": 0,
+      "output_tokens": 0,
+      "request_present_after": false,
+      "before": {
+        "live_requests": 1,
+        "free_blocks": 24290,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "after": {
+        "live_requests": 0,
+        "free_blocks": 24290,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "schema": "qualification.engine/v1",
+      "wall_ns": 1788751980971906456,
+      "pid": 201,
+      "scheduler_sha256": "4b79ab760c3864af6838d555c01335deea3aac97c9be2be415fa0e5dab32f07e"
+    },
+    "idle": {
+      "live_requests": 0,
+      "free_blocks": 24290,
+      "usable_blocks": 24290,
+      "deferred_groups": 0
+    },
+    "passed": true
+  },
+  {
+    "case": "v2-fault-before-5",
+    "delay_ms": 5,
+    "gateway": {
+      "request_id": "v2-fault-before-5",
+      "started_at": "2026-09-07T03:33:01.005530089Z",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "payload_sha256": "67aac1749e6294e97b490dd7e48da3be62b69194b4f1f363658b09d5806fe86b",
+      "stream": true,
+      "requested_tokens": 512,
+      "temperature": 0,
+      "seed": 17,
+      "terminal": "client_cancelled",
+      "error": "read OpenAI stream: context canceled",
+      "http_status": 502,
+      "attempts": 1,
+      "queue_ms": 0.01444,
+      "elapsed_ms": 24.500595,
+      "ttft_ms": null,
+      "semantic_events": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usage_observed": false,
+      "output_written": false
+    },
+    "engine": {
+      "event": "request_freed",
+      "request_id": "chatcmpl-v2-fault-before-5-9f6baaa1",
+      "status": "FINISHED_ABORTED",
+      "computed_tokens": 2048,
+      "output_tokens": 0,
+      "request_present_after": false,
+      "before": {
+        "live_requests": 1,
+        "free_blocks": 24162,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "after": {
+        "live_requests": 0,
+        "free_blocks": 24290,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "schema": "qualification.engine/v1",
+      "wall_ns": 1788751981047125292,
+      "pid": 201,
+      "scheduler_sha256": "4b79ab760c3864af6838d555c01335deea3aac97c9be2be415fa0e5dab32f07e"
+    },
+    "idle": {
+      "live_requests": 0,
+      "free_blocks": 24290,
+      "usable_blocks": 24290,
+      "deferred_groups": 0
+    },
+    "passed": true
+  },
+  {
+    "case": "v2-fault-before-10",
+    "delay_ms": 10,
+    "gateway": {
+      "request_id": "v2-fault-before-10",
+      "started_at": "2026-09-07T03:33:01.114133404Z",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "payload_sha256": "67aac1749e6294e97b490dd7e48da3be62b69194b4f1f363658b09d5806fe86b",
+      "stream": true,
+      "requested_tokens": 512,
+      "temperature": 0,
+      "seed": 17,
+      "terminal": "client_cancelled",
+      "error": "read OpenAI stream: context canceled",
+      "http_status": 502,
+      "attempts": 1,
+      "queue_ms": 0.014561,
+      "elapsed_ms": 26.061883,
+      "ttft_ms": null,
+      "semantic_events": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usage_observed": false,
+      "output_written": false
+    },
+    "engine": {
+      "event": "request_freed",
+      "request_id": "chatcmpl-v2-fault-before-10-9747623f",
+      "status": "FINISHED_ABORTED",
+      "computed_tokens": 0,
+      "output_tokens": 0,
+      "request_present_after": false,
+      "before": {
+        "live_requests": 1,
+        "free_blocks": 24290,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "after": {
+        "live_requests": 0,
+        "free_blocks": 24290,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "schema": "qualification.engine/v1",
+      "wall_ns": 1788751981140919117,
+      "pid": 201,
+      "scheduler_sha256": "4b79ab760c3864af6838d555c01335deea3aac97c9be2be415fa0e5dab32f07e"
+    },
+    "idle": {
+      "live_requests": 0,
+      "free_blocks": 24290,
+      "usable_blocks": 24290,
+      "deferred_groups": 0
+    },
+    "passed": true
+  },
+  {
+    "case": "v2-fault-cancel-event-4",
+    "client": {
+      "request_id": "v2-fault-cancel-event-4",
+      "sent_monotonic": 36337.366077846,
+      "scheduled_monotonic": null,
+      "scheduler_lag_ms": 0,
+      "payload_sha256": "d32765f0cdc078768092e384ee861e31118989df365c04fb0b2c377977ebbf25",
+      "status": 200,
+      "terminal": "client_cancelled",
+      "events": [
+        {
+          "elapsed_ms": 17.42932099296013,
+          "content": "Di"
+        },
+        {
+          "elapsed_ms": 23.312889999942854,
+          "content": "agn"
+        },
+        {
+          "elapsed_ms": 29.26862299500499,
+          "content": "osing"
+        },
+        {
+          "elapsed_ms": 35.357433996978216,
+          "content": " a"
+        }
+      ],
+      "usage": null,
+      "header_ms": 17.342543993436266,
+      "elapsed_ms": 35.41891999338986,
+      "ttft_ms": 17.42932099296013,
+      "event_intervals_ms": [
+        5.883569006982725,
+        5.955732995062135,
+        6.088811001973227
+      ]
+    },
+    "gateway": {
+      "request_id": "v2-fault-cancel-event-4",
+      "started_at": "2026-09-07T03:33:01.143624751Z",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "payload_sha256": "d32765f0cdc078768092e384ee861e31118989df365c04fb0b2c377977ebbf25",
+      "stream": true,
+      "requested_tokens": 512,
+      "temperature": 0,
+      "seed": 17,
+      "terminal": "client_cancelled",
+      "error": "read OpenAI stream: context canceled",
+      "http_status": 200,
+      "attempts": 1,
+      "queue_ms": 0.012074,
+      "elapsed_ms": 35.380355,
+      "ttft_ms": 17.023234,
+      "semantic_events": 4,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usage_observed": false,
+      "output_written": true
+    },
+    "engine": {
+      "event": "request_freed",
+      "request_id": "chatcmpl-v2-fault-cancel-event-4-8e2f767c",
+      "status": "FINISHED_ABORTED",
+      "computed_tokens": 48,
+      "output_tokens": 4,
+      "request_present_after": false,
+      "before": {
+        "live_requests": 1,
+        "free_blocks": 24287,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "after": {
+        "live_requests": 0,
+        "free_blocks": 24290,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "schema": "qualification.engine/v1",
+      "wall_ns": 1788751981185517887,
+      "pid": 201,
+      "scheduler_sha256": "4b79ab760c3864af6838d555c01335deea3aac97c9be2be415fa0e5dab32f07e"
+    },
+    "idle": {
+      "live_requests": 0,
+      "free_blocks": 24290,
+      "usable_blocks": 24290,
+      "deferred_groups": 0
+    },
+    "passed": true,
+    "note": "near-final client closure can race normal engine completion; retain both observations"
+  },
+  {
+    "case": "v2-fault-cancel-event-31",
+    "client": {
+      "request_id": "v2-fault-cancel-event-31",
+      "sent_monotonic": 36337.453102983,
+      "scheduled_monotonic": null,
+      "scheduler_lag_ms": 0,
+      "payload_sha256": "582ebd730fe59d2376bf9c06b75fe2119932836b2ce8edac5c3f2e7f60c6d492",
+      "status": 200,
+      "terminal": "client_cancelled",
+      "events": [
+        {
+          "elapsed_ms": 17.840336993685924,
+          "content": "Di"
+        },
+        {
+          "elapsed_ms": 23.536243999842554,
+          "content": "agn"
+        },
+        {
+          "elapsed_ms": 30.05206599482335,
+          "content": "osing"
+        },
+        {
+          "elapsed_ms": 36.640873993746936,
+          "content": " a"
+        },
+        {
+          "elapsed_ms": 42.58970899536507,
+          "content": " slow"
+        },
+        {
+          "elapsed_ms": 48.86672899738187,
+          "content": " streaming"
+        },
+        {
+          "elapsed_ms": 54.97035499865888,
+          "content": " model"
+        },
+        {
+          "elapsed_ms": 61.24815999646671,
+          "content": " response"
+        },
+        {
+          "elapsed_ms": 67.36286699742777,
+          "content": " can"
+        },
+        {
+          "elapsed_ms": 73.41775099484948,
+          "content": " be"
+        },
+        {
+          "elapsed_ms": 79.42879899928812,
+          "content": " challenging"
+        },
+        {
+          "elapsed_ms": 85.49811899865745,
+          "content": ","
+        },
+        {
+          "elapsed_ms": 91.80655299860518,
+          "content": " but"
+        },
+        {
+          "elapsed_ms": 98.17490299610654,
+          "content": " following"
+        },
+        {
+          "elapsed_ms": 104.11630999442423,
+          "content": " an"
+        },
+        {
+          "elapsed_ms": 110.10860099486308,
+          "content": " organized"
+        },
+        {
+          "elapsed_ms": 116.22614299994893,
+          "content": " and"
+        },
+        {
+          "elapsed_ms": 122.47322699840879,
+          "content": " systematic"
+        },
+        {
+          "elapsed_ms": 128.6344639956951,
+          "content": " approach"
+        },
+        {
+          "elapsed_ms": 134.74897499690996,
+          "content": " can"
+        },
+        {
+          "elapsed_ms": 141.1522589987726,
+          "content": " help"
+        },
+        {
+          "elapsed_ms": 147.59783899353351,
+          "content": " identify"
+        },
+        {
+          "elapsed_ms": 153.87063199887052,
+          "content": " the"
+        },
+        {
+          "elapsed_ms": 160.25450399320107,
+          "content": " root"
+        },
+        {
+          "elapsed_ms": 166.49800599407172,
+          "content": " cause"
+        },
+        {
+          "elapsed_ms": 172.67811999772675,
+          "content": " of"
+        },
+        {
+          "elapsed_ms": 178.626370994607,
+          "content": " the"
+        },
+        {
+          "elapsed_ms": 184.7073190001538,
+          "content": " issue"
+        },
+        {
+          "elapsed_ms": 190.8913679944817,
+          "content": "."
+        },
+        {
+          "elapsed_ms": 197.05347799754236,
+          "content": " Here"
+        },
+        {
+          "elapsed_ms": 203.37958699383307,
+          "content": " is a"
+        }
+      ],
+      "usage": null,
+      "header_ms": 17.763544994522817,
+      "finish_reason": "length",
+      "elapsed_ms": 203.47274799860315,
+      "ttft_ms": 17.840336993685924,
+      "event_intervals_ms": [
+        5.695907006156631,
+        6.515821994980797,
+        6.588807998923585,
+        5.948835001618136,
+        6.277020002016798,
+        6.103626001277007,
+        6.277804997807834,
+        6.114707000961062,
+        6.054883997421712,
+        6.011048004438635,
+        6.069319999369327,
+        6.308433999947738,
+        6.368349997501355,
+        5.941406998317689,
+        5.992291000438854,
+        6.117542005085852,
+        6.247083998459857,
+        6.1612369972863235,
+        6.114511001214851,
+        6.40328400186263,
+        6.445579994760919,
+        6.272793005337007,
+        6.383871994330548,
+        6.243502000870649,
+        6.180114003655035,
+        5.948250996880233,
+        6.080948005546816,
+        6.184048994327895,
+        6.162110003060661,
+        6.3261089962907135
+      ]
+    },
+    "gateway": {
+      "request_id": "v2-fault-cancel-event-31",
+      "started_at": "2026-09-07T03:33:01.23066381Z",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "payload_sha256": "582ebd730fe59d2376bf9c06b75fe2119932836b2ce8edac5c3f2e7f60c6d492",
+      "stream": true,
+      "requested_tokens": 32,
+      "temperature": 0,
+      "seed": 17,
+      "terminal": "completed",
+      "http_status": 200,
+      "attempts": 1,
+      "queue_ms": 0.012352,
+      "elapsed_ms": 203.156939,
+      "ttft_ms": 17.426416,
+      "semantic_events": 31,
+      "prompt_tokens": 43,
+      "output_tokens": 32,
+      "usage_observed": true,
+      "output_written": true
+    },
+    "engine": {
+      "event": "request_freed",
+      "request_id": "chatcmpl-v2-fault-cancel-event-31-81fb7063",
+      "status": "FINISHED_LENGTH_CAPPED",
+      "computed_tokens": 74,
+      "output_tokens": 32,
+      "request_present_after": false,
+      "before": {
+        "live_requests": 1,
+        "free_blocks": 24285,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "after": {
+        "live_requests": 0,
+        "free_blocks": 24290,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "schema": "qualification.engine/v1",
+      "wall_ns": 1788751981432763182,
+      "pid": 201,
+      "scheduler_sha256": "4b79ab760c3864af6838d555c01335deea3aac97c9be2be415fa0e5dab32f07e"
+    },
+    "idle": {
+      "live_requests": 0,
+      "free_blocks": 24290,
+      "usable_blocks": 24290,
+      "deferred_groups": 0
+    },
+    "passed": true,
+    "note": "near-final client closure can race normal engine completion; retain both observations"
+  },
+  {
+    "case": "v2-fault-slow-reader",
+    "gateway": {
+      "request_id": "v2-fault-slow-reader",
+      "started_at": "2026-09-07T03:33:01.435412846Z",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "payload_sha256": "2398f6f20b77d034cdbd9b961701abb570489406324080f6bd43a305cf6afc78",
+      "stream": true,
+      "requested_tokens": 1024,
+      "temperature": 0,
+      "seed": 17,
+      "terminal": "slow_consumer",
+      "error": "write tcp 127.0.0.1:18201->127.0.0.1:50816: i/o timeout",
+      "http_status": 200,
+      "attempts": 1,
+      "queue_ms": 0.013134,
+      "elapsed_ms": 630.890807,
+      "ttft_ms": 16.39519,
+      "semantic_events": 58,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usage_observed": false,
+      "output_written": true
+    },
+    "engine": {
+      "event": "request_freed",
+      "request_id": "chatcmpl-v2-fault-slow-reader-b96fe6c7",
+      "status": "FINISHED_ABORTED",
+      "computed_tokens": 139,
+      "output_tokens": 95,
+      "request_present_after": false,
+      "before": {
+        "live_requests": 1,
+        "free_blocks": 24281,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "after": {
+        "live_requests": 0,
+        "free_blocks": 24290,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "schema": "qualification.engine/v1",
+      "wall_ns": 1788751982076182514,
+      "pid": 201,
+      "scheduler_sha256": "4b79ab760c3864af6838d555c01335deea3aac97c9be2be415fa0e5dab32f07e"
+    },
+    "idle": {
+      "live_requests": 0,
+      "free_blocks": 24290,
+      "usable_blocks": 24290,
+      "deferred_groups": 0
+    },
+    "passed": true
+  },
+  {
+    "case": "v2-fault-pause",
+    "client": {
+      "request_id": "v2-fault-pause",
+      "sent_monotonic": 36338.3158006,
+      "scheduled_monotonic": null,
+      "scheduler_lag_ms": 0,
+      "payload_sha256": "2398f6f20b77d034cdbd9b961701abb570489406324080f6bd43a305cf6afc78",
+      "status": 200,
+      "terminal": "client_error",
+      "events": [
+        {
+          "elapsed_ms": 26.139118999708444,
+          "content": "Di"
+        },
+        {
+          "elapsed_ms": 31.001951996586286,
+          "content": "agn"
+        },
+        {
+          "elapsed_ms": 37.29842299799202,
+          "content": "osing"
+        },
+        {
+          "elapsed_ms": 44.24398899573134,
+          "content": " a"
+        },
+        {
+          "elapsed_ms": 77.61269199545495,
+          "content": " slow"
+        },
+        {
+          "elapsed_ms": 77.6526420013397,
+          "content": " streaming"
+        }
+      ],
+      "usage": null,
+      "header_ms": 26.07533899572445,
+      "error": "ValueError: EOF before DONE",
+      "elapsed_ms": 10009.8787800016,
+      "ttft_ms": 26.139118999708444,
+      "event_intervals_ms": [
+        4.862832996877842,
+        6.296471001405735,
+        6.9455659977393225,
+        33.36870299972361,
+        0.03995000588474795
+      ]
+    },
+    "gateway": {
+      "request_id": "v2-fault-pause",
+      "started_at": "2026-09-07T03:33:02.093365131Z",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "payload_sha256": "2398f6f20b77d034cdbd9b961701abb570489406324080f6bd43a305cf6afc78",
+      "stream": true,
+      "requested_tokens": 1024,
+      "temperature": 0,
+      "seed": 17,
+      "terminal": "deadline",
+      "error": "read OpenAI stream: context deadline exceeded",
+      "http_status": 200,
+      "attempts": 1,
+      "queue_ms": 0.011734,
+      "elapsed_ms": 10009.448373,
+      "ttft_ms": 24.274195,
+      "semantic_events": 6,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usage_observed": false,
+      "output_written": true
+    },
+    "engine": {
+      "event": "request_freed",
+      "request_id": "chatcmpl-v2-fault-pause-a8517e8e",
+      "status": "FINISHED_ABORTED",
+      "computed_tokens": 50,
+      "output_tokens": 6,
+      "request_present_after": false,
+      "before": {
+        "live_requests": 1,
+        "free_blocks": 24286,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "after": {
+        "live_requests": 0,
+        "free_blocks": 24290,
+        "usable_blocks": 24290,
+        "deferred_groups": 0
+      },
+      "schema": "qualification.engine/v1",
+      "wall_ns": 1788751992124247470,
+      "pid": 201,
+      "scheduler_sha256": "4b79ab760c3864af6838d555c01335deea3aac97c9be2be415fa0e5dab32f07e"
+    },
+    "idle": {
+      "live_requests": 0,
+      "free_blocks": 24290,
+      "usable_blocks": 24290,
+      "deferred_groups": 0
+    },
+    "passed": true
+  },
+  {
+    "case": "v2-fault-kill",
+    "client": {
+      "request_id": "v2-fault-kill",
+      "sent_monotonic": 36348.360605049,
+      "scheduled_monotonic": null,
+      "scheduler_lag_ms": 0,
+      "payload_sha256": "2398f6f20b77d034cdbd9b961701abb570489406324080f6bd43a305cf6afc78",
+      "status": 200,
+      "terminal": "stream_error",
+      "events": [
+        {
+          "elapsed_ms": 18.168565999076236,
+          "content": "Di"
+        },
+        {
+          "elapsed_ms": 24.75309900182765,
+          "content": "agn"
+        },
+        {
+          "elapsed_ms": 30.555420999007765,
+          "content": "osing"
+        },
+        {
+          "elapsed_ms": 37.86970000510337,
+          "content": " a"
+        },
+        {
+          "elapsed_ms": 684.2304230012815,
+          "content": " slow"
+        },
+        {
+          "elapsed_ms": 684.2729710042477,
+          "content": " streaming"
+        }
+      ],
+      "usage": null,
+      "header_ms": 18.087440003000665,
+      "error": {
+        "type": "backend_protocol_error",
+        "message": "upstream stream terminated"
+      },
+      "elapsed_ms": 684.3556890016771,
+      "ttft_ms": 18.168565999076236,
+      "event_intervals_ms": [
+        6.584533002751414,
+        5.802321997180115,
+        7.314279006095603,
+        646.3607229961781,
+        0.04254800296621397
+      ]
+    },
+    "gateway": {
+      "request_id": "v2-fault-kill",
+      "started_at": "2026-09-07T03:33:12.138164821Z",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "payload_sha256": "2398f6f20b77d034cdbd9b961701abb570489406324080f6bd43a305cf6afc78",
+      "stream": true,
+      "requested_tokens": 1024,
+      "temperature": 0,
+      "seed": 17,
+      "terminal": "backend_protocol_error",
+      "error": "read OpenAI stream: unexpected EOF",
+      "http_status": 200,
+      "attempts": 1,
+      "queue_ms": 0.01377,
+      "elapsed_ms": 69.937675,
+      "ttft_ms": 17.754339,
+      "semantic_events": 6,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usage_observed": false,
+      "output_written": true
+    },
+    "passed": true,
+    "recovery": {
+      "request_id": "v2-fault-recovered",
+      "sent_monotonic": 36374.522608886,
+      "scheduled_monotonic": null,
+      "scheduler_lag_ms": 0,
+      "payload_sha256": "abeae020cc95465bab255b0a1d1c861863adcdefa5b001aa3d9c2cd1c9122375",
+      "status": 200,
+      "terminal": "completed",
+      "events": [
+        {
+          "elapsed_ms": 29.748041997663677,
+          "content": "An"
+        },
+        {
+          "elapsed_ms": 34.903950996522326,
+          "content": " inference"
+        },
+        {
+          "elapsed_ms": 41.97247500269441,
+          "content": " server"
+        },
+        {
+          "elapsed_ms": 48.44237399811391,
+          "content": " is"
+        },
+        {
+          "elapsed_ms": 57.36572799651185,
+          "content": " designed"
+        },
+        {
+          "elapsed_ms": 74.43334099662025,
+          "content": " to"
+        },
+        {
+          "elapsed_ms": 91.56443199753994,
+          "content": " process"
+        },
+        {
+          "elapsed_ms": 107.97783300222363,
+          "content": " and"
+        },
+        {
+          "elapsed_ms": 114.9542589992052,
+          "content": " analyze"
+        },
+        {
+          "elapsed_ms": 122.05904599977657,
+          "content": " data"
+        },
+        {
+          "elapsed_ms": 128.89756500226213,
+          "content": " in"
+        },
+        {
+          "elapsed_ms": 135.35429100011243,
+          "content": " real"
+        },
+        {
+          "elapsed_ms": 142.83963500201935,
+          "content": "-time"
+        },
+        {
+          "elapsed_ms": 149.1801279989886,
+          "content": ","
+        },
+        {
+          "elapsed_ms": 155.80994299671147,
+          "content": " often"
+        },
+        {
+          "elapsed_ms": 156.11031300068134,
+          "content": " for"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 44,
+        "total_tokens": 60,
+        "completion_tokens": 16
+      },
+      "header_ms": 29.694621000089683,
+      "finish_reason": "length",
+      "done_ms": 156.17157600354403,
+      "elapsed_ms": 156.209068998578,
+      "ttft_ms": 29.748041997663677,
+      "event_intervals_ms": [
+        5.155908998858649,
+        7.068524006172083,
+        6.4698989954194985,
+        8.923353998397943,
+        17.067613000108395,
+        17.131091000919696,
+        16.413401004683692,
+        6.976425996981561,
+        7.104787000571378,
+        6.838519002485555,
+        6.456725997850299,
+        7.485344001906924,
+        6.34049299696926,
+        6.62981499772286,
+        0.30037000396987423
+      ],
+      "tpot_ms": 8.424151400201177
+    },
+    "recovery_seconds": 25.633944936998887,
+    "idle": {
+      "live_requests": 0,
+      "free_blocks": 25651,
+      "usable_blocks": 25651,
+      "deferred_groups": 0
+    },
+    "note": "Killed process has no terminal free callback. CUDA resources die with process; fresh engine returns to baseline."
+  }
+]

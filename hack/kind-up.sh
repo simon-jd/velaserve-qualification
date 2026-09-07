@@ -3,6 +3,9 @@ set -euo pipefail
 
 readonly REPOSITORY_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 readonly CLUSTER_NAME="velaserve-z0"
+export KUBECONFIG="${VELASERVE_KIND_KUBECONFIG:-${REPOSITORY_ROOT}/.tools/kind-kubeconfig}"
+readonly LOCAL_PORT="${VELASERVE_KIND_PORT:-18081}"
+[[ "$LOCAL_PORT" =~ ^[1-9][0-9]{0,4}$ ]] && (( LOCAL_PORT <= 65535 )) || { echo "invalid local port" >&2; exit 2; }
 readonly CONTEXT="kind-${CLUSTER_NAME}"
 readonly NAMESPACE="velaserve-z0"
 readonly ROUTER_COMMIT="ab723b898f8598ab6631e9848a4cf28accd9b9ea"
@@ -120,10 +123,10 @@ gateway_selector="$(jq -r '.items[0].spec.selector | to_entries | map("\(.key)=\
 kubectl --context "$CONTEXT" --namespace "$gateway_namespace" wait --timeout=5m --for=condition=Ready pod -l "$gateway_selector"
 
 port_forward_log="${REPOSITORY_ROOT}/.tools/kind-port-forward.log"
-nohup kubectl --context "$CONTEXT" --namespace "$gateway_namespace" port-forward "service/${gateway_service}" 18081:80 </dev/null >"$port_forward_log" 2>&1 &
+nohup kubectl --context "$CONTEXT" --namespace "$gateway_namespace" port-forward "service/${gateway_service}" "${LOCAL_PORT}:80" </dev/null >"$port_forward_log" 2>&1 &
 port_forward_pid=$!
 echo "$port_forward_pid" >"${REPOSITORY_ROOT}/.tools/kind-port-forward.pid"
-echo "http://127.0.0.1:18081/v1/chat/completions" >"${REPOSITORY_ROOT}/.tools/kind-endpoint"
+echo "http://127.0.0.1:${LOCAL_PORT}/v1/chat/completions" >"${REPOSITORY_ROOT}/.tools/kind-endpoint"
 
 port_forward_ready=0
 for attempt in $(seq 1 30); do
@@ -132,7 +135,7 @@ for attempt in $(seq 1 30); do
     echo "Envoy Gateway port-forward exited before becoming ready" >&2
     exit 1
   fi
-  if grep -Fq 'Forwarding from 127.0.0.1:18081' "$port_forward_log"; then
+  if grep -Fq "Forwarding from 127.0.0.1:${LOCAL_PORT}" "$port_forward_log"; then
     port_forward_ready=1
     break
   fi
@@ -144,13 +147,13 @@ for attempt in $(seq 1 30); do
   if curl --fail --silent --show-error \
     -H 'content-type: application/json' \
     --data '{"model":"velaserve-simulator","messages":[{"role":"user","content":"kind smoke"}],"max_tokens":8,"stream":true,"stream_options":{"include_usage":true}}' \
-    http://127.0.0.1:18081/v1/chat/completions | grep -q 'data: \[DONE\]'; then
+    http://127.0.0.1:${LOCAL_PORT}/v1/chat/completions | grep -q 'data: \[DONE\]'; then
     env \
       GOCACHE="${REPOSITORY_ROOT}/.cache/go-build" \
       GOMODCACHE="${REPOSITORY_ROOT}/.cache/go-mod" \
       go test ./tests/integration -run TestKindUpstreamSSE -count=1
     kubectl --context "$CONTEXT" --namespace "$NAMESPACE" logs deployment/velaserve-epp --all-containers --tail=-1 | grep -Fq 'VELASERVE_EPP_RECORD ' || { echo "pinned EPP observer produced no scheduling record" >&2; exit 1; }
-    echo "Kind smoke passed through Envoy Gateway: http://127.0.0.1:18081/v1/chat/completions ($arm)"
+    echo "Kind smoke passed through Envoy Gateway: http://127.0.0.1:${LOCAL_PORT}/v1/chat/completions ($arm)"
     exit 0
   fi
   sleep 2

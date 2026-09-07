@@ -48,7 +48,7 @@ def main():
            "qualification/observer/sitecustomize.py","internal/qualification/gateway.go","internal/openai/sse.go","cmd/qualgateway/main.go","bin/qualgateway"]
     for name in files:
         if name.startswith("bin/"):continue
-        target=p/"measured-source"/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(name,target)
+        target=p/"measured-source"/(name+".txt");target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(name,target)
     model=args.hf_cache/"hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots"/manifest["model_revision"]
     state={**runtime,"collected_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"evidence_kind":"gpu_model",
            "source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),

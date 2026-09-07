@@ -1,0 +1,280 @@
+verify-stage1: public artifact topology
+verify-stage1: pinned tools, formatting, vet, tests, and schemas
+helm=v3.21.4+g813176c
+kind=kind v0.32.0 go1.26.3 linux/amd64
+terraform=1.15.8
+ok  	github.com/JDinSeattle/velaserve/benchmarks/analysis	0.032s
+?   	github.com/JDinSeattle/velaserve/cmd/artifact-record	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/clock-probe	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/condition-controller	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/condition-driver	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/crossover-calibrate	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/crossover-compile	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/envoy-normalize	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/epp-normalize	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/fanoutbench	[no test files]
+ok  	github.com/JDinSeattle/velaserve/cmd/load-calibration	0.003s
+?   	github.com/JDinSeattle/velaserve/cmd/oracle-calibration	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/oracle-replay	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/p2p-runtime-normalize	[no test files]
+ok  	github.com/JDinSeattle/velaserve/cmd/profile-freeze	0.119s
+?   	github.com/JDinSeattle/velaserve/cmd/qualgateway	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/schema-check	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/simfleet	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/source-pressure-compile	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/velaserve-gate	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/vllm-normalize	[no test files]
+ok  	github.com/JDinSeattle/velaserve/cmd/zeroprobe	0.006s
+ok  	github.com/JDinSeattle/velaserve/internal/artifacts	0.004s
+ok  	github.com/JDinSeattle/velaserve/internal/bench	0.010s
+ok  	github.com/JDinSeattle/velaserve/internal/clockbound	0.007s
+ok  	github.com/JDinSeattle/velaserve/internal/conditioncontroller	0.004s
+ok  	github.com/JDinSeattle/velaserve/internal/conditiondriver	0.108s
+ok  	github.com/JDinSeattle/velaserve/internal/evidence	0.003s
+?   	github.com/JDinSeattle/velaserve/internal/fanout/model	[no test files]
+ok  	github.com/JDinSeattle/velaserve/internal/fanout/planner	0.004s
+ok  	github.com/JDinSeattle/velaserve/internal/fanout/protocol	0.004s
+ok  	github.com/JDinSeattle/velaserve/internal/jsonl	0.004s
+ok  	github.com/JDinSeattle/velaserve/internal/metrics	0.006s
+ok  	github.com/JDinSeattle/velaserve/internal/openai	0.003s
+ok  	github.com/JDinSeattle/velaserve/internal/qualification	0.446s
+ok  	github.com/JDinSeattle/velaserve/internal/schemacheck	0.013s
+ok  	github.com/JDinSeattle/velaserve/internal/simfleet	0.072s
+ok  	github.com/JDinSeattle/velaserve/internal/trace	0.003s
+?   	github.com/JDinSeattle/velaserve/research/crossover	[no test files]
+ok  	github.com/JDinSeattle/velaserve/research/gate-compiler	0.022s
+ok  	github.com/JDinSeattle/velaserve/research/gate-decision	0.004s
+ok  	github.com/JDinSeattle/velaserve/research/oracle-replay	0.988s
+ok  	github.com/JDinSeattle/velaserve/research/placement-recorder	0.011s
+ok  	github.com/JDinSeattle/velaserve/research/zeroprobe	0.703s
+ok  	github.com/JDinSeattle/velaserve/tests/integration	5.190s
+ok  	github.com/JDinSeattle/velaserve/tests/property	0.007s
+ok  	github.com/JDinSeattle/velaserve/tests/static	0.004s
+ok  	github.com/JDinSeattle/velaserve/benchmarks/analysis	1.190s
+?   	github.com/JDinSeattle/velaserve/cmd/artifact-record	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/clock-probe	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/condition-controller	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/condition-driver	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/crossover-calibrate	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/crossover-compile	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/envoy-normalize	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/epp-normalize	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/fanoutbench	[no test files]
+ok  	github.com/JDinSeattle/velaserve/cmd/load-calibration	1.015s
+?   	github.com/JDinSeattle/velaserve/cmd/oracle-calibration	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/oracle-replay	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/p2p-runtime-normalize	[no test files]
+ok  	github.com/JDinSeattle/velaserve/cmd/profile-freeze	1.547s
+?   	github.com/JDinSeattle/velaserve/cmd/qualgateway	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/schema-check	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/simfleet	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/source-pressure-compile	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/velaserve-gate	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/vllm-normalize	[no test files]
+ok  	github.com/JDinSeattle/velaserve/cmd/zeroprobe	1.037s
+ok  	github.com/JDinSeattle/velaserve/internal/artifacts	1.023s
+ok  	github.com/JDinSeattle/velaserve/internal/bench	1.047s
+ok  	github.com/JDinSeattle/velaserve/internal/clockbound	1.022s
+ok  	github.com/JDinSeattle/velaserve/internal/conditioncontroller	1.020s
+ok  	github.com/JDinSeattle/velaserve/internal/conditiondriver	1.137s
+ok  	github.com/JDinSeattle/velaserve/internal/evidence	1.019s
+?   	github.com/JDinSeattle/velaserve/internal/fanout/model	[no test files]
+ok  	github.com/JDinSeattle/velaserve/internal/fanout/planner	1.030s
+ok  	github.com/JDinSeattle/velaserve/internal/fanout/protocol	1.015s
+ok  	github.com/JDinSeattle/velaserve/internal/jsonl	1.014s
+ok  	github.com/JDinSeattle/velaserve/internal/metrics	1.026s
+ok  	github.com/JDinSeattle/velaserve/internal/openai	1.013s
+ok  	github.com/JDinSeattle/velaserve/internal/qualification	1.591s
+ok  	github.com/JDinSeattle/velaserve/internal/schemacheck	1.062s
+ok  	github.com/JDinSeattle/velaserve/internal/simfleet	1.087s
+ok  	github.com/JDinSeattle/velaserve/internal/trace	1.016s
+?   	github.com/JDinSeattle/velaserve/research/crossover	[no test files]
+ok  	github.com/JDinSeattle/velaserve/research/gate-compiler	1.089s
+ok  	github.com/JDinSeattle/velaserve/research/gate-decision	1.025s
+ok  	github.com/JDinSeattle/velaserve/research/oracle-replay	4.031s
+ok  	github.com/JDinSeattle/velaserve/research/placement-recorder	1.050s
+ok  	github.com/JDinSeattle/velaserve/research/zeroprobe	1.765s
+ok  	github.com/JDinSeattle/velaserve/tests/integration	16.806s
+ok  	github.com/JDinSeattle/velaserve/tests/property	1.053s
+ok  	github.com/JDinSeattle/velaserve/tests/static	1.017s
+schema-check: 4 valid fixtures accepted; 2 invalid fixture rejected
+ok  	github.com/JDinSeattle/velaserve/tests/integration	4.912s
+verify-stage1: observability and deployment rendering
+==> Linting /home/postedism/Desktop/inference-systems/A-velaserve-qualification/deploy/helm/velaserve
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+==> Linting /home/postedism/Desktop/inference-systems/A-velaserve-qualification/deploy/helm/velaserve
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+==> Linting /home/postedism/Desktop/inference-systems/A-velaserve-qualification/deploy/model-runtime
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+ok  	github.com/JDinSeattle/velaserve/tests/integration	0.088s
+stage-one Helm render verified for both frozen arms and the real-GPU condition path
+verify-stage1: Terraform formatting and validation
+[0m[1mInitializing modules...[0m
+
+[0m[1mInitializing provider plugins...[0m
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Reusing previous version of hashicorp/cloudinit from the dependency lock file
+- Reusing previous version of hashicorp/null from the dependency lock file
+- Reusing previous version of hashicorp/helm from the dependency lock file
+- Reusing previous version of hashicorp/kubernetes from the dependency lock file
+- Reusing previous version of hashicorp/time from the dependency lock file
+- Reusing previous version of hashicorp/tls from the dependency lock file
+- Using previously-installed hashicorp/helm v3.2.0
+- Using previously-installed hashicorp/kubernetes v3.2.1
+- Using previously-installed hashicorp/time v0.13.1
+- Using previously-installed hashicorp/tls v4.2.1
+- Using previously-installed hashicorp/aws v6.60.0
+- Using previously-installed hashicorp/cloudinit v2.4.0
+- Using previously-installed hashicorp/null v3.3.1
+
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+[0m[32m
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.[0m
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+verify-stage1: public-source safety audit
+grep: qualification/results/legacy-stage1-verification-3.log: input file is also the output
+grep: qualification/results/legacy-stage1-verification-3.log: input file is also the output
+security-audit: PASS
+verify-stage1: clean Kind Arm-B upstream SSE smoke
+helm=v3.21.4+g813176c
+kind=kind v0.32.0 go1.26.3 linux/amd64
+terraform=1.15.8
+llm-d-router=ab723b898f8598ab6631e9848a4cf28accd9b9ea
+llm-d=3243fcf1191348b55c7811267a98117f8b7a6910
+==> Linting /home/postedism/Desktop/inference-systems/A-velaserve-qualification/deploy/helm/velaserve
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+==> Linting /home/postedism/Desktop/inference-systems/A-velaserve-qualification/deploy/helm/velaserve
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+==> Linting /home/postedism/Desktop/inference-systems/A-velaserve-qualification/deploy/model-runtime
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+ok  	github.com/JDinSeattle/velaserve/tests/integration	0.083s
+stage-one Helm render verified for both frozen arms and the real-GPU condition path
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.velaserve
+#1 transferring dockerfile: 676B done
+#1 DONE 0.1s
+
+#2 [internal] load .dockerignore
+#2 transferring context:
+#2 transferring context: 2B done
+#2 DONE 0.1s
+
+#3 [internal] load build context
+#3 transferring context: 83.18MB 0.2s done
+#3 DONE 0.3s
+
+#4 [ 1/14] COPY simfleet /app/simfleet
+#4 DONE 0.0s
+
+#5 [ 2/14] COPY fanoutbench /app/fanoutbench
+#5 DONE 0.1s
+
+#6 [ 3/14] COPY zeroprobe /app/zeroprobe
+#6 DONE 0.1s
+
+#7 [ 4/14] COPY velaserve-gate /app/velaserve-gate
+#7 DONE 0.1s
+
+#8 [ 5/14] COPY oracle-replay /app/oracle-replay
+#8 DONE 0.1s
+
+#9 [ 6/14] COPY schema-check /app/schema-check
+#9 DONE 0.1s
+
+#10 [ 7/14] COPY condition-controller /app/condition-controller
+#10 DONE 0.2s
+
+#11 [ 8/14] COPY condition-driver /app/condition-driver
+#11 DONE 0.1s
+
+#12 [ 9/14] COPY clock-probe /app/clock-probe
+#12 DONE 0.1s
+
+#13 [10/14] COPY epp-normalize /app/epp-normalize
+#13 DONE 0.1s
+
+#14 [11/14] COPY envoy-normalize /app/envoy-normalize
+#14 DONE 0.1s
+
+#15 [12/14] COPY vllm-normalize /app/vllm-normalize
+#15 DONE 0.1s
+
+#16 [13/14] COPY p2p-runtime-normalize /app/p2p-runtime-normalize
+#16 DONE 0.1s
+
+#17 [14/14] COPY source-pressure-compile /app/source-pressure-compile
+#17 DONE 0.1s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 1.6s done
+#18 exporting manifest sha256:9aa32f37b4d8d6d3c64300bab14a57a11f8ba1429a51e0ed7f288bc5a3491a0e 0.1s done
+#18 exporting config sha256:18ea49774a582924125b3d95b818536f9b4c0c8a18e586bd8fb794c0f3707fc2 0.0s done
+#18 exporting attestation manifest sha256:3f8c7b470fc2d41d6c6b55b837fa59bf4238bb2729ca00942f136fa25242de24
+#18 exporting attestation manifest sha256:3f8c7b470fc2d41d6c6b55b837fa59bf4238bb2729ca00942f136fa25242de24 0.0s done
+#18 exporting manifest list sha256:aab779a5dd1e8a4a0ecd6ba24c20210884c3ac33b7898ed2dcc1364dd073579d 0.0s done
+#18 naming to docker.io/jdinseattle/velaserve:v0.1.0 done
+#18 unpacking to docker.io/jdinseattle/velaserve:v0.1.0
+#18 unpacking to docker.io/jdinseattle/velaserve:v0.1.0 0.7s done
+#18 DONE 2.5s
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.epp
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile.epp
+#1 transferring dockerfile: 140B done
+#1 DONE 0.0s
+
+#2 [internal] load .dockerignore
+#2 transferring context: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 72.96MB 0.2s done
+#3 DONE 0.2s
+
+#4 [1/1] COPY epp /app/epp
+#4 DONE 0.1s
+
+#5 exporting to image
+#5 exporting layers
+#5 exporting layers 2.2s done
+#5 exporting manifest sha256:39eae5b3e5b5e8fa56ff367ff2b4ddeeac8a34be1dd7e65dcea9f30226f6a5be 0.0s done
+#5 exporting config sha256:c80d0ea9b21272a645d61c7d852fe8bf0cef787deb2298352b52546c018e9f27 0.0s done
+#5 exporting attestation manifest sha256:64666639b99590bdae4d274a0cf31b139968e155382a33e896e3eba628d59410
+#5 exporting attestation manifest sha256:64666639b99590bdae4d274a0cf31b139968e155382a33e896e3eba628d59410 0.0s done
+#5 exporting manifest list sha256:d1e082b22b304f3aca326958c528e39cef41ebad04c65ff3747115245f28a7fe 0.0s done
+#5 naming to docker.io/library/velaserve-llm-d-router:git-ab723b898f8598ab6631e9848a4cf28accd9b9ea done
+#5 unpacking to docker.io/library/velaserve-llm-d-router:git-ab723b898f8598ab6631e9848a4cf28accd9b9ea
+#5 unpacking to docker.io/library/velaserve-llm-d-router:git-ab723b898f8598ab6631e9848a4cf28accd9b9ea 0.2s done
+#5 DONE 2.6s
+Creating cluster "velaserve-z0" ...
+ • Ensuring node image (kindest/node:v1.35.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.35.0) 🖼
+ • Preparing nodes 📦 📦 📦   ...
+ ✗ Preparing nodes 📦 📦 📦 
+Deleted nodes: ["velaserve-z0-worker2" "velaserve-z0-worker" "velaserve-z0-control-plane"]
+ERROR: failed to create cluster: could not find a log line that matches "Reached target .*Multi-User System.*|detected cgroup v1"
+removed exact local cluster state for velaserve-z0

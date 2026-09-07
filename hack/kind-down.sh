@@ -3,6 +3,7 @@ set -euo pipefail
 
 readonly REPOSITORY_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 readonly CLUSTER_NAME="velaserve-z0"
+export KUBECONFIG="${VELASERVE_KIND_KUBECONFIG:-${REPOSITORY_ROOT}/.tools/kind-kubeconfig}"
 readonly PID_FILE="${REPOSITORY_ROOT}/.tools/kind-port-forward.pid"
 readonly KIND="${REPOSITORY_ROOT}/.tools/bin/kind"
 

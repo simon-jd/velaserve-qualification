@@ -1,0 +1,106 @@
+[
+  {
+    "request_id": "r1-closed-1-warm-warm-0",
+    "sent_monotonic": 36829.614718603,
+    "scheduled_monotonic": null,
+    "scheduler_lag_ms": 0,
+    "payload_sha256": "e2b0e3e264c716cdda88375006afe0a4077cbe293994911d5b3bc517fda43d49",
+    "status": 200,
+    "terminal": "completed",
+    "events": [
+      {
+        "elapsed_ms": 19.69034899957478,
+        "content": "An"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 44,
+      "total_tokens": 45,
+      "completion_tokens": 1
+    },
+    "header_ms": 19.55427599750692,
+    "finish_reason": "length",
+    "done_ms": 19.723388999409508,
+    "elapsed_ms": 19.782668001425918,
+    "ttft_ms": 19.69034899957478,
+    "event_intervals_ms": []
+  },
+  {
+    "request_id": "r1-closed-1-warm-warm-1",
+    "sent_monotonic": 36829.634543102,
+    "scheduled_monotonic": null,
+    "scheduler_lag_ms": 0,
+    "payload_sha256": "05edfdd1200c975f4f06406a10959705954e3cadd67ee20429dce6282862fb7b",
+    "status": 200,
+    "terminal": "completed",
+    "events": [
+      {
+        "elapsed_ms": 17.723338001815137,
+        "content": "Di"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 43,
+      "total_tokens": 44,
+      "completion_tokens": 1
+    },
+    "header_ms": 17.66890900034923,
+    "finish_reason": "length",
+    "done_ms": 17.74514399585314,
+    "elapsed_ms": 17.772138999134768,
+    "ttft_ms": 17.723338001815137,
+    "event_intervals_ms": []
+  },
+  {
+    "request_id": "r1-closed-1-warm-warm-2",
+    "sent_monotonic": 36829.652336937,
+    "scheduled_monotonic": null,
+    "scheduler_lag_ms": 0,
+    "payload_sha256": "c534b7ab3933555c2bb94c651b23748243b0e0e193aefde0d5b4f1890a6df4ba",
+    "status": 200,
+    "terminal": "completed",
+    "events": [
+      {
+        "elapsed_ms": 14.03690800361801,
+        "content": "The"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 755,
+      "total_tokens": 756,
+      "completion_tokens": 1
+    },
+    "header_ms": 13.983471006213222,
+    "finish_reason": "length",
+    "done_ms": 14.058242006285582,
+    "elapsed_ms": 14.09041800070554,
+    "ttft_ms": 14.03690800361801,
+    "event_intervals_ms": []
+  },
+  {
+    "request_id": "r1-closed-1-warm-warm-3",
+    "sent_monotonic": 36829.666448939,
+    "scheduled_monotonic": null,
+    "scheduler_lag_ms": 0,
+    "payload_sha256": "af15a9bdd0725c67cb168ebaae8969dacc5c38bc41675dc856860aae7a36f39d",
+    "status": 200,
+    "terminal": "completed",
+    "events": [
+      {
+        "elapsed_ms": 12.21261199680157,
+        "content": "Queue"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 754,
+      "total_tokens": 755,
+      "completion_tokens": 1
+    },
+    "header_ms": 12.132876996474806,
+    "finish_reason": "length",
+    "done_ms": 12.25100599549478,
+    "elapsed_ms": 12.290712998947129,
+    "ttft_ms": 12.21261199680157,
+    "event_intervals_ms": []
+  }
+]

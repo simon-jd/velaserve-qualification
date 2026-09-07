@@ -1,0 +1,47 @@
+ok  	github.com/JDinSeattle/velaserve/benchmarks/analysis	1.361s
+?   	github.com/JDinSeattle/velaserve/cmd/artifact-record	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/clock-probe	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/condition-controller	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/condition-driver	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/crossover-calibrate	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/crossover-compile	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/envoy-normalize	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/epp-normalize	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/fanoutbench	[no test files]
+ok  	github.com/JDinSeattle/velaserve/cmd/load-calibration	1.017s
+?   	github.com/JDinSeattle/velaserve/cmd/oracle-calibration	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/oracle-replay	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/p2p-runtime-normalize	[no test files]
+ok  	github.com/JDinSeattle/velaserve/cmd/profile-freeze	1.608s
+?   	github.com/JDinSeattle/velaserve/cmd/qualgateway	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/schema-check	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/simfleet	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/source-pressure-compile	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/velaserve-gate	[no test files]
+?   	github.com/JDinSeattle/velaserve/cmd/vllm-normalize	[no test files]
+ok  	github.com/JDinSeattle/velaserve/cmd/zeroprobe	1.034s
+ok  	github.com/JDinSeattle/velaserve/internal/artifacts	1.020s
+ok  	github.com/JDinSeattle/velaserve/internal/bench	1.048s
+ok  	github.com/JDinSeattle/velaserve/internal/clockbound	1.020s
+ok  	github.com/JDinSeattle/velaserve/internal/conditioncontroller	1.015s
+ok  	github.com/JDinSeattle/velaserve/internal/conditiondriver	1.141s
+ok  	github.com/JDinSeattle/velaserve/internal/evidence	1.020s
+?   	github.com/JDinSeattle/velaserve/internal/fanout/model	[no test files]
+ok  	github.com/JDinSeattle/velaserve/internal/fanout/planner	1.016s
+ok  	github.com/JDinSeattle/velaserve/internal/fanout/protocol	1.024s
+ok  	github.com/JDinSeattle/velaserve/internal/jsonl	1.014s
+ok  	github.com/JDinSeattle/velaserve/internal/metrics	1.028s
+ok  	github.com/JDinSeattle/velaserve/internal/openai	1.013s
+ok  	github.com/JDinSeattle/velaserve/internal/qualification	1.619s
+ok  	github.com/JDinSeattle/velaserve/internal/schemacheck	1.066s
+ok  	github.com/JDinSeattle/velaserve/internal/simfleet	1.099s
+ok  	github.com/JDinSeattle/velaserve/internal/trace	1.014s
+?   	github.com/JDinSeattle/velaserve/research/crossover	[no test files]
+ok  	github.com/JDinSeattle/velaserve/research/gate-compiler	1.114s
+ok  	github.com/JDinSeattle/velaserve/research/gate-decision	1.047s
+ok  	github.com/JDinSeattle/velaserve/research/oracle-replay	4.301s
+ok  	github.com/JDinSeattle/velaserve/research/placement-recorder	1.052s
+ok  	github.com/JDinSeattle/velaserve/research/zeroprobe	1.782s
+ok  	github.com/JDinSeattle/velaserve/tests/integration	20.085s
+ok  	github.com/JDinSeattle/velaserve/tests/property	1.049s
+ok  	github.com/JDinSeattle/velaserve/tests/static	1.023s

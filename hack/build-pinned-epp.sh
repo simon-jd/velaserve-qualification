@@ -26,4 +26,4 @@ mkdir -p "$(dirname "$output")"
 env CGO_ENABLED=0 GOOS="$target_os" GOARCH="$target_arch" \
   GOCACHE="${REPOSITORY_ROOT}/.cache/upstream-go-build" \
   GOMODCACHE="${REPOSITORY_ROOT}/.cache/upstream-go-mod" \
-  go -C "$build_root" build -trimpath -ldflags="-s -w -X github.com/llm-d/llm-d-router/version.CommitSHA=${ROUTER_COMMIT}" -o "$output" ./cmd/epp
+  go -C "$build_root" build -buildvcs=false -trimpath -ldflags="-s -w -X github.com/llm-d/llm-d-router/version.CommitSHA=${ROUTER_COMMIT}" -o "$output" ./cmd/epp

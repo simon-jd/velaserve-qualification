@@ -1,0 +1,2 @@
+verify-stage1: public artifact topology
+verify-stage1: docs/cloud-handoff.md is missing required text: cloud-preflight-binding.json

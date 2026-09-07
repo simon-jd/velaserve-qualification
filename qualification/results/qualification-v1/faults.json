@@ -1,0 +1,274 @@
+[
+  {
+    "case": "fault-normal-False",
+    "client": {
+      "request_id": "fault-normal-False",
+      "sent_monotonic": 36097.878229382,
+      "scheduled_monotonic": null,
+      "scheduler_lag_ms": 0,
+      "payload_sha256": "810be451b460fbe88b85077f907bf1fd8dcb12faaa6b3a054b0a577132f67af2",
+      "status": 200,
+      "terminal": "completed",
+      "events": [],
+      "usage": {
+        "prompt_tokens": 44,
+        "total_tokens": 60,
+        "completion_tokens": 16,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "header_ms": 403.18885700253304,
+      "response": {
+        "id": "chatcmpl-fault-normal-False",
+        "object": "chat.completion",
+        "created": 1788751741,
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "An inference server is designed to process and analyze data in real-time, often for",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.28.0-ffc00717",
+        "usage": {
+          "prompt_tokens": 44,
+          "total_tokens": 60,
+          "completion_tokens": 16,
+          "prompt_tokens_details": null,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "ec_transfer_params": null,
+        "metrics": null
+      },
+      "elapsed_ms": 403.3199110053829
+    },
+    "gateway": {
+      "request_id": "fault-normal-False",
+      "started_at": "2026-09-07T03:29:01.657221985Z",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "payload_sha256": "810be451b460fbe88b85077f907bf1fd8dcb12faaa6b3a054b0a577132f67af2",
+      "stream": false,
+      "requested_tokens": 16,
+      "temperature": 0,
+      "seed": 17,
+      "terminal": "completed",
+      "http_status": 200,
+      "attempts": 1,
+      "queue_ms": 0.004761,
+      "elapsed_ms": 401.343692,
+      "ttft_ms": null,
+      "semantic_events": 0,
+      "prompt_tokens": 44,
+      "output_tokens": 16,
+      "usage_observed": true,
+      "output_written": true
+    },
+    "engine": {
+      "event": "request_freed",
+      "request_id": "chatcmpl-fault-normal-False-8b2022bb",
+      "status": "FINISHED_LENGTH_CAPPED",
+      "computed_tokens": 59,
+      "output_tokens": 16,
+      "request_present_after": false,
+      "before": {
+        "live_requests": 1,
+        "free_blocks": 23059,
+        "usable_blocks": 23063,
+        "deferred_groups": 0
+      },
+      "after": {
+        "live_requests": 0,
+        "free_blocks": 23063,
+        "usable_blocks": 23063,
+        "deferred_groups": 0
+      },
+      "schema": "qualification.engine/v1",
+      "wall_ns": 1788751742056535429,
+      "pid": 202,
+      "scheduler_sha256": "4b79ab760c3864af6838d555c01335deea3aac97c9be2be415fa0e5dab32f07e"
+    },
+    "idle": {
+      "live_requests": 0,
+      "free_blocks": 23063,
+      "usable_blocks": 23063,
+      "deferred_groups": 0
+    },
+    "passed": true
+  },
+  {
+    "case": "fault-normal-True",
+    "client": {
+      "request_id": "fault-normal-True",
+      "sent_monotonic": 36098.28726119,
+      "scheduled_monotonic": null,
+      "scheduler_lag_ms": 0,
+      "payload_sha256": "0dc75e813e86e1521593e012d5b4583bc9d9be29cbb2be4071a23cf9a8912191",
+      "status": 200,
+      "terminal": "completed",
+      "events": [
+        {
+          "elapsed_ms": 47.86105099628912,
+          "content": "An"
+        },
+        {
+          "elapsed_ms": 54.505043000972364,
+          "content": " inference"
+        },
+        {
+          "elapsed_ms": 61.66396399930818,
+          "content": " server"
+        },
+        {
+          "elapsed_ms": 68.89064199640416,
+          "content": " is"
+        },
+        {
+          "elapsed_ms": 75.62726299511269,
+          "content": " designed"
+        },
+        {
+          "elapsed_ms": 82.47342899994692,
+          "content": " to"
+        },
+        {
+          "elapsed_ms": 89.70082199812168,
+          "content": " process"
+        },
+        {
+          "elapsed_ms": 96.43517799850088,
+          "content": " and"
+        },
+        {
+          "elapsed_ms": 103.26933299802477,
+          "content": " analyze"
+        },
+        {
+          "elapsed_ms": 110.43586899904767,
+          "content": " data"
+        },
+        {
+          "elapsed_ms": 127.610937001009,
+          "content": " in"
+        },
+        {
+          "elapsed_ms": 143.21988500159932,
+          "content": " real"
+        },
+        {
+          "elapsed_ms": 154.90267000132008,
+          "content": "-time"
+        },
+        {
+          "elapsed_ms": 164.01446399686392,
+          "content": ","
+        },
+        {
+          "elapsed_ms": 180.16762899787864,
+          "content": " often"
+        },
+        {
+          "elapsed_ms": 180.55942499631783,
+          "content": " for"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 44,
+        "total_tokens": 60,
+        "completion_tokens": 16
+      },
+      "header_ms": 47.787707997485995,
+      "finish_reason": "length",
+      "done_ms": 180.620323997573,
+      "elapsed_ms": 180.6603980003274,
+      "ttft_ms": 47.86105099628912,
+      "event_intervals_ms": [
+        6.643992004683241,
+        7.158920998335816,
+        7.226677997095976,
+        6.736620998708531,
+        6.846166004834231,
+        7.227392998174764,
+        6.734356000379194,
+        6.834154999523889,
+        7.166536001022905,
+        17.175068001961336,
+        15.608948000590317,
+        11.682784999720752,
+        9.111793995543849,
+        16.153165001014713,
+        0.39179599843919277
+      ],
+      "tpot_ms": 8.84655826666858
+    },
+    "gateway": {
+      "request_id": "fault-normal-True",
+      "started_at": "2026-09-07T03:29:02.06477289Z",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "payload_sha256": "0dc75e813e86e1521593e012d5b4583bc9d9be29cbb2be4071a23cf9a8912191",
+      "stream": true,
+      "requested_tokens": 16,
+      "temperature": 0,
+      "seed": 17,
+      "terminal": "completed",
+      "http_status": 200,
+      "attempts": 1,
+      "queue_ms": 0.00928,
+      "elapsed_ms": 180.415293,
+      "ttft_ms": 47.542458,
+      "semantic_events": 16,
+      "prompt_tokens": 44,
+      "output_tokens": 16,
+      "usage_observed": true,
+      "output_written": true
+    },
+    "engine": {
+      "event": "request_freed",
+      "request_id": "chatcmpl-fault-normal-True-be795dc2",
+      "status": "FINISHED_LENGTH_CAPPED",
+      "computed_tokens": 59,
+      "output_tokens": 16,
+      "request_present_after": false,
+      "before": {
+        "live_requests": 1,
+        "free_blocks": 23059,
+        "usable_blocks": 23063,
+        "deferred_groups": 0
+      },
+      "after": {
+        "live_requests": 0,
+        "free_blocks": 23063,
+        "usable_blocks": 23063,
+        "deferred_groups": 0
+      },
+      "schema": "qualification.engine/v1",
+      "wall_ns": 1788751742244326508,
+      "pid": 202,
+      "scheduler_sha256": "4b79ab760c3864af6838d555c01335deea3aac97c9be2be415fa0e5dab32f07e"
+    },
+    "idle": {
+      "live_requests": 0,
+      "free_blocks": 23063,
+      "usable_blocks": 23063,
+      "deferred_groups": 0
+    },
+    "passed": true
+  }
+]

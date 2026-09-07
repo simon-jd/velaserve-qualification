@@ -1,0 +1,41 @@
+{
+  "collected_at": "2026-09-07T03:29:05.430723+00:00",
+  "evidence_kind": "gpu_model",
+  "source_base": "07ecd335afb61f4c711b143b672f9ec7aeaed9eb",
+  "source_dirty": true,
+  "files_sha256": {
+    "qualification/workloads/matrix-v1.json": "d9f5d6fbf6f26ea0e11af5bde3e877dd7b823dc56d1394f2150a67a4606dd104",
+    "qualification/scripts/measure.py": "dbd19a322f95ff690c5053702e0d238c065f3010b9cc460e931a593fb62419af",
+    "qualification/scripts/faults.py": "dadd1f3f19c612952c5a5ca66d2bf1a4e5400c1d4612eeef94cdbc30f7c40559",
+    "qualification/observer/sitecustomize.py": "e1015970bf84862ad6df8a1c21f5d2e47e29068d1bcadac8cdfd3db35338f34d",
+    "internal/qualification/gateway.go": "07270b784c0a8e1b4b85cf8a5b0260a22ac255250505a83c9519c34453910d5b",
+    "internal/openai/sse.go": "6879df3afe930679b62f3e0a4bbdc332a7bc7056ed38940a2ddd3e5a1425cacf",
+    "cmd/qualgateway/main.go": "7a6ed52900b34a129b9b263f0647a8e452e83241529845a8a2055b7b83327c9a",
+    "bin/qualgateway": "17458272c2e9730ee42ff9e51d05b22912dc65b4ddeda689772a51a13703d49c"
+  },
+  "container_image_id": "sha256:61fc8a896b0a4fbbbdc063bc4b0dbc25ce98e02b5050c24aeb7830ac02039b14",
+  "container_args": [
+    "serve",
+    "/models/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "--served-model-name",
+    "Qwen/Qwen2.5-0.5B-Instruct",
+    "--dtype",
+    "float16",
+    "--max-model-len",
+    "4096",
+    "--max-num-seqs",
+    "32",
+    "--gpu-memory-utilization",
+    "0.25",
+    "--enforce-eager",
+    "--enable-prefix-caching",
+    "--enable-request-id-headers",
+    "--enable-log-requests"
+  ],
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "gpu": "name, driver_version, memory.total [MiB], compute_cap\nNVIDIA GeForce RTX 4090, 595.84, 24564 MiB, 8.9\n",
+  "go": "go version go1.26.8 linux/amd64\n",
+  "python": "Python 3.14.4\n",
+  "observer_enabled": true,
+  "desktop_shared": true
+}
