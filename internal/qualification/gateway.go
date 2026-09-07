@@ -78,7 +78,9 @@ func New(cfg Config, record func(Record)) (*Gateway, error) {
 	}
 	transport := http.DefaultTransport.(*http.Transport).Clone()
 	transport.MaxIdleConnsPerHost = cfg.Active
-	transport.ResponseHeaderTimeout = cfg.Timeout
+	// The per-request context is the single deadline authority. A competing
+	// transport header timer can fire before ctx.Err becomes visible and
+	// misclassify an expired request as backend_unavailable.
 	return &Gateway{cfg: cfg, slots: make(chan struct{}, cfg.Active+cfg.Queued), workers: make(chan struct{}, cfg.Active), client: &http.Client{Transport: transport, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}, record: record}, nil
 }
 func (g *Gateway) State() State {
