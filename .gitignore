@@ -5,6 +5,9 @@
 bin/
 coverage/
 dist/
+__pycache__/
+*.pyc
+/qualgateway
 *.private.key
 *.tfstate
 *.tfstate.*

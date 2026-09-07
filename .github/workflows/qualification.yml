@@ -1,0 +1,21 @@
+name: qualification
+on:
+  push:
+    branches: [qualification]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  protocol-and-lifecycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      - run: go test -race -timeout 120s ./...
+      - run: python3 -m unittest discover -s qualification/scripts -v
+      - run: go build ./cmd/qualgateway
+# Hosted CI proves CPU protocol/logic only. GPU evidence is produced by the
+# explicit hardware suite and is never replaced by this job's green status.

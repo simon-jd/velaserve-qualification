@@ -1,113 +1,51 @@
-# VelaServe
+# VelaServe Real-Backend Qualification
 
-Fan-out-aware scheduling research for agentic vLLM serving, built as an evidence-gated extension path around the upstream llm-d Router.
+A Go streaming gateway and experiment suite that asks whether an actual vLLM
+request terminates, releases its KV blocks, and meets a predefined latency SLO
+under load and faults. This project extends the user's existing VelaServe source
+at `07ecd335afb61f4c711b143b672f9ec7aeaed9eb`, reusing its SSE parser and preserving
+its tests and history. The original fan-out Z0 study is a separate, still-unrun
+experiment; see [the source README](docs/velaserve-source-readme.md).
 
-> Does knowing the complete fan-out width `N` let a scheduler choose a better replica width `k` and reduce p95 all-of-N makespan or last-sibling TTFT by at least 10% over frozen upstream `load-aware + P2P` routing?
+**Status: implementation and real RTX 4090 qualification in progress.**
+Normal GPU streaming/nonstreaming and engine block release have been observed.
+Full fault and load acceptance is not yet complete. B–E are independent projects.
 
-**gate status: NOT RUN ON REAL GPU**
+The new code lives in `internal/qualification`, `cmd/qualgateway`, and
+`qualification/`. The narrow v1 API is `/v1/chat/completions`, one text sequence,
+one fixed model, explicit `max_tokens` in 1–2048, streamed or nonstreamed.
 
-No production placement or source-pressure mechanism has been implemented. Stage 1 freezes the question, upstream baselines, workload, evidence format, offline oracle, local simulator, recorder, statistics, Kubernetes harness, and operator-reviewed AWS handoff. A real-GPU Z0 result decides whether this project proceeds to placement coordination, narrows to source-pressure control, or stops with a negative result.
-
-## What exists now
-
-- A preregistered Z0-A/B/C experiment with immutable upstream Git SHAs and a fixed 10% practical-significance threshold.
-- A Go best-of-N streaming client that validates OpenAI-compatible SSE through semantic output and `[DONE]`, and records every child, including failures and cancellations.
-- An eight-endpoint deterministic simulator for pipeline calibration only. Simulator output is always `simulation_only` evidence.
-- A deterministic N-aware offline oracle that evaluates local hit, P2P pull, and recompute cost against the same endpoint snapshots as the upstream arms.
-- Envoy/EPP record correlation, repository-provided cache/load conditioning, condition-attested groups, strict model-runtime P2P transfer joins, append-only SHA-256 artifact ledgers, paired-p95 bootstrap confidence intervals, and a ledger-derived gate compiler.
-- Pinned Helm/Kind manifests that build and exercise the exact llm-d-router commit through Envoy Gateway and Gateway API Inference Extension.
-- Terraform for a dedicated EKS experiment environment, immutable ECR repositories, a versioned encrypted S3 evidence bucket, Karpenter prerequisites, and scale-to-zero GPU capacity. Repository scripts never apply or destroy Terraform.
-
-The local simulator proves protocol, correlation, artifact, and analysis plumbing. It does **not** establish GPU performance, a gate outcome, or a production speedup.
-
-## Stage-1 boundary
-
-| Present | Deliberately absent until a real-GPU gate passes |
-|---|---|
-| Frozen upstream Arm A and Arm B | Valkey or another coordination store |
-| Fan-out headers and benchmark client | Cross-EPP plan creation or slot claims |
-| Offline N-aware oracle | Production target override |
-| Simulation-only zeroing | Source budgets or dispatch waves |
-| Real-GPU deployment handoff | Any performance claim |
-
-Ordinary requests remain an upstream concern. VelaServe does not replace vLLM, llm-d Router, Envoy, Gateway API, Kubernetes discovery, KV indexing, or peer-to-peer KV transfer.
-
-## Reproduce locally
-
-Prerequisites are Go 1.26.6, Docker Engine, `kubectl`, `curl`, `jq`, and network access for the first pinned-tool/upstream fetch. The bootstrap script downloads checksum-verified Helm, Kind, and Terraform binaries into ignored `.tools/` state.
-
-Run the complete AWS-independent audit:
+- At most four active backend requests and eight queued requests. Excess
+  admission returns 429. Queue waiting is bounded but is not strict FIFO.
+- Ten-second total deadline includes queueing. There is exactly one backend
+  attempt, with no retry. Partial output errors produce an SSE error without DONE.
+- Request bodies are capped at 256 KiB, events at 64 KiB, response streams at
+  8 MiB, and accepted TCP send buffers request a 16 KiB OS limit. The OS can
+  adjust socket buffer sizes. Downstream write/flush has a 250 ms deadline.
+- Client disconnect cancels the outbound HTTP context. Actual engine `_free_blocks`
+  and deferred-free draining are observed by source-hash-checked wrappers.
+  Wrappers do not change scheduling, but their overhead remains in timings.
+- JSONL joins client, gateway and engine records by request ID. Unknown usage
+  on aborted requests must not be interpreted as zero generated tokens.
 
 ```bash
-bash scripts/verify-stage1.sh
+go test -race -timeout 120s ./...
+python3 -m unittest discover -s qualification/scripts -v
+go build -o bin/qualgateway ./cmd/qualgateway
 ```
 
-It runs formatting, vet, unit/property/integration/static tests, the race detector, JSON-schema fixtures, a verified simulation-only Z0 bundle, Grafana JSON validation, Helm rendering, Terraform validation, public-source safety checks, and a clean Kind Arm-B SSE smoke. It writes `.tools/verification.json`, including whether Docker/Kind actually ran. An explicit `VELASERVE_ALLOW_NO_DOCKER=1` waiver is available for environments with no Docker Engine; a waiver is never equivalent to a Kind pass.
+GPU experiments use vLLM 0.28.0, an immutable image digest, Qwen2.5-0.5B-Instruct
+revision `7ae557604adf67be50417f59c2c2f167def9a775`, FP16, eager execution, TP=1,
+a 4096-token context and 25% GPU memory allocation. They are a qualification of
+this configuration, not an optimized throughput ceiling. All traffic is synthetic
+and checked in. No API key or customer data is needed.
 
-For only the local upstream routing smoke:
+The frozen workload [matrix](qualification/workloads/matrix-v1.json) specifies
+TTFT ≤250 ms, estimated mean TPOT ≤30 ms and end-to-end ≤10 s, before looking at
+matrix results. Reports must keep failures, count drain time in goodput, distinguish
+actual sent rate from requested rate, and report prefix-hit token counters. An SSE
+content event can contain multiple tokens: event intervals are not called exact
+inter-token latency. TPOT uses server-reported token counts and is an estimate.
 
-```bash
-./hack/kind-up.sh arm-b
-./hack/kind-down.sh
-```
-
-The first command applies the small observational patch to the exact pinned llm-d Router source, creates an exact Kind cluster, installs the pinned Gateway components, deploys eight simulator endpoints, and verifies a complete fan-out SSE stream through the generated Envoy Gateway service plus an emitted EPP scheduling record. The second command deletes only the `velaserve-z0` Kind cluster and its generated port-forward state.
-
-## Run the real-GPU handoff
-
-The repository performs no AWS mutation on its own. The operator reviews the Terraform plan, applies infrastructure manually, deploys six to eight homogeneous vLLM replicas behind the declared `velaserve-model` service, pushes digest-addressed images, and then runs the guarded sequence:
-
-```text
-cloud-calibrate-crossover.sh -> cloud-freeze-profile.sh -> apply measured threshold
-  -> cloud-calibrate-load.sh -> oracle-calibration -> enable condition driver
-  -> cloud-preflight.sh -> condition-attested cloud-run-z0.sh
-  -> cloud-collect.sh -> cloud-cleanup.sh
-```
-
-The calibration helpers open their own per-Pod tunnels and derive the routing threshold, workload token regimes, load profiles, and oracle cost model from retained raw observations. Preflight then checks AWS identity, region, exact EKS cluster, GPU quota, the six-to-eight replica bound, one-GPU requests/limits, required vLLM cache/readback flags, restart-free homogeneous model pods, node/runtime/GPU-driver identity, model/controller revisions, exact image digests and pod-spec hashes, deployed route/router contracts, absence of model HPA, calibration bindings, transport, bucket, kubectl context, and endpoint reachability. Every real group requires a condition-driver receipt backed by exact cache-token and load readback. Collection re-runs preflight to prove start/end deployment identity, normalizes the raw observer streams, verifies the artifact ledger, and uploads to a unique S3 run prefix.
-
-Follow [the cloud handoff runbook](docs/cloud-handoff.md) rather than invoking these scripts from partial configuration.
-
-## Evidence and decision rules
-
-- Primary placement metric: p95 group makespan.
-- Source-pressure metric: p95 last-sibling TTFT.
-- Pairing key: repetition, width, prefix/output regime, arrival skew, load, cache state, transport, and source-count condition when applicable.
-- Inference: 10,000 deterministic paired bootstrap resamples; every resample recomputes both p95 values before calculating relative improvement, with a 95% percentile interval.
-- Placement branch: the lower confidence bound is at least 10% in two adjacent widths under a declared realistic regime.
-- Source-pressure branch: placement fails, while the independent source-pressure threshold passes.
-- Otherwise: publish the negative result and stop coordination work.
-
-Incomplete groups remain in raw evidence and make the bundle ineligible for a positive gate. Calibration parameters and estimated prefill GPU-seconds are labeled as derived values, never hardware counters.
-
-## Repository map
-
-| Path | Responsibility |
-|---|---|
-| `research/preregistration/` | Frozen hypotheses, matrix, exclusions, thresholds, and upstream pins |
-| `cmd/fanoutbench` | OpenAI-compatible best-of-N streaming workload |
-| `cmd/zeroprobe` | Run, ingest, analyze, and verify lifecycle |
-| `research/placement-recorder` | Envoy/EPP correlation into placement evidence |
-| `research/oracle-replay` | Offline N-aware replay against observed snapshots |
-| `research/gate-decision` | Paired analysis and signed decision artifact |
-| `research/gate-compiler` | Re-verifies raw real-GPU bundles and derives the only signable decision |
-| `internal/conditioncontroller`, `internal/conditiondriver` | Fail-closed attestation plus concrete cache/load conditioning for real workload state |
-| `internal/artifacts` | Append-only artifact hashing and verification |
-| `deploy/` | Helm, Gateway, observability, and Kind assets |
-| `infra/terraform/` | Review-first AWS/EKS experiment infrastructure |
-| `docs/` | Architecture, methodology, failures, gate status, and handoff |
-
-## Documentation
-
-- [Architecture](docs/architecture.md)
-- [State and evidence consistency](docs/state-consistency.md)
-- [Benchmark methodology](docs/benchmark-methodology.md)
-- [Failure analysis](docs/failure-analysis.md)
-- [Performance report](docs/performance-report.md)
-- [AWS cloud handoff](docs/cloud-handoff.md)
-- [Upstream version matrix](docs/upstream-version-matrix.md)
-- [Gate status](docs/gate-status.md)
-
-## License and security
-
-The code is available under the [MIT License](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md) for evidence-preserving changes and [SECURITY.md](SECURITY.md) for private vulnerability reporting guidance.
+[Acceptance and limitations](qualification/ACCEPTANCE.md) ·
+[Runtime evidence](qualification/results/) · [Original MIT license](LICENSE)

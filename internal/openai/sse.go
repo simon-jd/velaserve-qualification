@@ -23,6 +23,9 @@ type StreamOptions struct {
 	StartedAt     time.Time
 	Clock         Clock
 	MaxEventBytes int
+	// OnEvent receives each validated payload, including [DONE]. Returning an
+	// error stops reading immediately, so a proxy can propagate backpressure.
+	OnEvent func(payload []byte, semantic bool) error
 }
 
 type StreamResult struct {
@@ -82,6 +85,11 @@ func ReadStream(reader io.Reader, options StreamOptions) (StreamResult, error) {
 			result.Latency = nonNegativeDuration(eventAt.Sub(options.StartedAt))
 			result.CompletedAt = eventAt
 			result.Text = text.String()
+			if options.OnEvent != nil {
+				if err := options.OnEvent(payload, false); err != nil {
+					return false, err
+				}
+			}
 			return true, nil
 		}
 
@@ -132,6 +140,11 @@ func ReadStream(reader io.Reader, options StreamOptions) (StreamResult, error) {
 			firstTokenAt := eventAt
 			result.FirstTokenAt = &firstTokenAt
 			result.TTFT = nonNegativeDuration(eventAt.Sub(options.StartedAt))
+		}
+		if options.OnEvent != nil {
+			if err := options.OnEvent(payload, semanticDelta); err != nil {
+				return false, err
+			}
 		}
 		return false, nil
 	}
