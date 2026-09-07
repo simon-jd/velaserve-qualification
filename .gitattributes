@@ -1,0 +1,3 @@
+# Evidence is byte-addressed, including real terminal CRs and generated plots.
+# Never normalize its line endings or strip trailing bytes to satisfy lint.
+qualification/results/** -text -whitespace
