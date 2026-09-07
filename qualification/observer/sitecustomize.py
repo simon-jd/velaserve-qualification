@@ -39,7 +39,7 @@ if os.environ.get("QUALIFICATION_OBSERVE") == "1":
         before = state(self)
         result = original_free(self, request)
         emit(dict(event="request_freed", request_id=request.request_id, status=request.status.name,
-                  computed_tokens=request.num_computed_tokens, output_tokens=len(request.output_token_ids),
+                  prompt_tokens=request.num_prompt_tokens, computed_tokens=request.num_computed_tokens, output_tokens=len(request.output_token_ids),
                   request_present_after=request.request_id in self.requests, before=before, after=state(self)))
         return result
 

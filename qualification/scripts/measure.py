@@ -178,6 +178,20 @@ def main():
             lock = threading.Lock()
             started = time.monotonic()
             count = manifest["requests_per_cell"]
+            monitor_stop = threading.Event()
+            samples = []
+            state_url = args.endpoint.rsplit("/v1/", 1)[0]+"/debug/state"
+            def monitor():
+                while not monitor_stop.is_set():
+                    try:
+                        state = json.loads(fetch(state_url))
+                        state["monotonic"] = time.monotonic()
+                    except Exception as error:
+                        state = {"monitor_error": str(error), "monotonic": time.monotonic()}
+                    samples.append(state)
+                    monitor_stop.wait(.05)
+            monitor_thread = threading.Thread(target=monitor)
+            monitor_thread.start()
             with (args.output/f"{cell}.jsonl").open("w") as output:
                 def run(i, scheduled=None):
                     item = manifest["requests"][i % len(manifest["requests"])]
@@ -197,6 +211,9 @@ def main():
                     for future in futures:
                         future.result()
             duration = time.monotonic()-started
+            monitor_stop.set()
+            monitor_thread.join()
+            (args.output/f"{cell}-state.json").write_text(json.dumps(samples, indent=2)+"\n")
             after = fetch(args.backend+"/metrics")
             (args.output/f"{cell}-after.prom").write_text(after)
             queries = metric(after, "vllm:prefix_cache_queries_total")-metric(before, "vllm:prefix_cache_queries_total")

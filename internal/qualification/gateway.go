@@ -295,7 +295,12 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			// There is no retry path after (or before) partial output.
 			row.Error = e.Error()
 			if row.OutputWritten {
-				write([]byte("data: {\"error\":{\"type\":\"" + row.Terminal + "\",\"message\":\"upstream stream terminated\"}}\n\n"))
+				// Generation has stopped. A separately bounded notification
+				// grace allows the client to receive the terminal error even
+				// when the generation deadline itself has already expired.
+				controller.SetWriteDeadline(time.Now().Add(g.cfg.WriteTimeout))
+				w.Write([]byte("data: {\"error\":{\"type\":\"" + row.Terminal + "\",\"message\":\"upstream stream terminated\"}}\n\n"))
+				controller.Flush()
 			} else {
 				row.HTTPStatus = 502
 				if row.Terminal == "deadline" {

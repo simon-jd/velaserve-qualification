@@ -201,6 +201,22 @@ func TestPartialFailureDoesNotReplay(t *testing.T) {
 		t.Fatalf("calls=%d body=%s rows=%+v", calls, body, rows.all())
 	}
 }
+
+func TestDeadlineSendsTerminalStreamError(t *testing.T) {
+	_, s, rows := setup(t, func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/event-stream")
+		io.WriteString(w, "data: {\"choices\":[{\"delta\":{\"content\":\"partial\"}}]}\n\n")
+		w.(http.Flusher).Flush()
+		<-r.Context().Done()
+	}, 1, 0, 150*time.Millisecond)
+	r := post(t, s.URL)
+	body, _ := io.ReadAll(r.Body)
+	r.Body.Close()
+	eventually(t, func() bool { return len(rows.all()) == 1 })
+	if !bytes.Contains(body, []byte(`"type":"deadline"`)) || bytes.Contains(body, []byte("[DONE]")) || rows.all()[0].Terminal != "deadline" {
+		t.Fatalf("body=%s rows=%+v", body, rows.all())
+	}
+}
 func TestNonstreamAndBackendError(t *testing.T) {
 	for _, status := range []int{200, 400, 500} {
 		t.Run(http.StatusText(status), func(t *testing.T) {

@@ -80,15 +80,25 @@ def main():
         release = freed(rid)
         retain(dict(case=rid, client=client, gateway=row, engine=release, idle=wait_for(quiescent), passed=True))
 
-    # A long uncached prefill gives the client a defined interval before output.
+    # Native keep-pause admits requests but freezes scheduling. Wait for the
+    # actual backend ID before disconnecting, so this is not an API-only cancel.
     for delay_ms in (2, 5, 10):
         fetch("http://127.0.0.1:18200/reset_prefix_cache", "POST")
         rid = args.run_tag + f"-fault-before-{delay_ms}"
         payload = make_payload(manifest, {"prompt": "Cancellation boundary. "*800, "max_tokens":512})
-        sock = raw_socket(rid, payload)
-        time.sleep(delay_ms/1000)
-        sock.shutdown(socket.SHUT_RDWR)
-        sock.close()
+        fetch("http://127.0.0.1:18200/pause?mode=keep", "POST")
+        sock = None
+        try:
+            sock = raw_socket(rid, payload)
+            wait_for(lambda: ("Added request chatcmpl-"+rid+"-") in subprocess.check_output(
+                ["docker", "logs", "--since", "15s", args.container], stderr=subprocess.STDOUT, text=True))
+            time.sleep(delay_ms/1000)
+            sock.shutdown(socket.SHUT_RDWR)
+            sock.close()
+        finally:
+            if sock is not None:
+                sock.close()
+            fetch("http://127.0.0.1:18200/resume", "POST")
         row = terminal(rid)
         release = freed(rid)
         passed = row["terminal"] == "client_cancelled" and row["ttft_ms"] is None and release["status"] == "FINISHED_ABORTED"
@@ -125,7 +135,7 @@ def main():
     try:
         client = observe(endpoint, make_payload(manifest, manifest["requests"][1], max_tokens=1024), rid, on_semantic=pause_after)
         row = terminal(rid)
-        assert row["terminal"] == "deadline", row
+        assert row["terminal"] == "deadline" and client["terminal"] == "stream_error" and client["error"]["type"] == "deadline", (row, client)
     finally:
         subprocess.run(["docker", "unpause", args.container], check=True, capture_output=True)
     release = freed(rid)
