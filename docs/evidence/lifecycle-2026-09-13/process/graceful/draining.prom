@@ -1,0 +1,60 @@
+# HELP qualgateway_active Requests holding a worker.
+# TYPE qualgateway_active gauge
+qualgateway_active 1
+# HELP qualgateway_draining One when admission is closed.
+# TYPE qualgateway_draining gauge
+qualgateway_draining 1
+# HELP qualgateway_queue_duration_seconds Wait for a worker for admitted requests, including cancellations.
+# TYPE qualgateway_queue_duration_seconds histogram
+qualgateway_queue_duration_seconds_bucket{le="0.005"} 0
+qualgateway_queue_duration_seconds_bucket{le="0.01"} 0
+qualgateway_queue_duration_seconds_bucket{le="0.025"} 0
+qualgateway_queue_duration_seconds_bucket{le="0.05"} 0
+qualgateway_queue_duration_seconds_bucket{le="0.1"} 0
+qualgateway_queue_duration_seconds_bucket{le="0.25"} 0
+qualgateway_queue_duration_seconds_bucket{le="0.5"} 0
+qualgateway_queue_duration_seconds_bucket{le="1"} 0
+qualgateway_queue_duration_seconds_bucket{le="2.5"} 0
+qualgateway_queue_duration_seconds_bucket{le="5"} 0
+qualgateway_queue_duration_seconds_bucket{le="10"} 0
+qualgateway_queue_duration_seconds_bucket{le="+Inf"} 0
+qualgateway_queue_duration_seconds_sum 0
+qualgateway_queue_duration_seconds_count 0
+# HELP qualgateway_queued Admitted requests not holding a worker, including final record persistence.
+# TYPE qualgateway_queued gauge
+qualgateway_queued 1
+# HELP qualgateway_request_duration_seconds Duration of every terminal request.
+# TYPE qualgateway_request_duration_seconds histogram
+qualgateway_request_duration_seconds_bucket{le="0.005"} 1
+qualgateway_request_duration_seconds_bucket{le="0.01"} 1
+qualgateway_request_duration_seconds_bucket{le="0.025"} 1
+qualgateway_request_duration_seconds_bucket{le="0.05"} 1
+qualgateway_request_duration_seconds_bucket{le="0.1"} 1
+qualgateway_request_duration_seconds_bucket{le="0.25"} 1
+qualgateway_request_duration_seconds_bucket{le="0.5"} 1
+qualgateway_request_duration_seconds_bucket{le="1"} 1
+qualgateway_request_duration_seconds_bucket{le="2.5"} 1
+qualgateway_request_duration_seconds_bucket{le="5"} 1
+qualgateway_request_duration_seconds_bucket{le="10"} 1
+qualgateway_request_duration_seconds_bucket{le="+Inf"} 1
+qualgateway_request_duration_seconds_sum 7.664e-06
+qualgateway_request_duration_seconds_count 1
+# HELP qualgateway_requests_total Terminal requests by bounded outcome.
+# TYPE qualgateway_requests_total counter
+qualgateway_requests_total{terminal="draining"} 1
+# HELP qualgateway_ttft_seconds Observed first semantic token latency only, including failed streams.
+# TYPE qualgateway_ttft_seconds histogram
+qualgateway_ttft_seconds_bucket{le="0.005"} 0
+qualgateway_ttft_seconds_bucket{le="0.01"} 0
+qualgateway_ttft_seconds_bucket{le="0.025"} 0
+qualgateway_ttft_seconds_bucket{le="0.05"} 0
+qualgateway_ttft_seconds_bucket{le="0.1"} 0
+qualgateway_ttft_seconds_bucket{le="0.25"} 0
+qualgateway_ttft_seconds_bucket{le="0.5"} 0
+qualgateway_ttft_seconds_bucket{le="1"} 0
+qualgateway_ttft_seconds_bucket{le="2.5"} 0
+qualgateway_ttft_seconds_bucket{le="5"} 0
+qualgateway_ttft_seconds_bucket{le="10"} 0
+qualgateway_ttft_seconds_bucket{le="+Inf"} 0
+qualgateway_ttft_seconds_sum 0
+qualgateway_ttft_seconds_count 0

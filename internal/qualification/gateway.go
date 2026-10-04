@@ -26,6 +26,8 @@ import (
 const MaxRequestBytes = 256 << 10
 const MaxResponseBytes = 8 << 20
 
+var errGatewayShutdown = errors.New("gateway shutdown")
+
 type Config struct {
 	Backend, Model        string
 	Active, Queued        int
@@ -58,6 +60,7 @@ type State struct {
 	Queued    int64 `json:"queued"`
 	Admitted  int64 `json:"admitted"`
 	Completed int64 `json:"terminal_records"`
+	Draining  bool  `json:"draining"`
 }
 type Gateway struct {
 	stateMu                    sync.Mutex
@@ -66,6 +69,11 @@ type Gateway struct {
 	client                     *http.Client
 	inflight, active, terminal atomic.Int64
 	record                     func(Record)
+	draining, drainClosed      bool
+	drainDone                  chan struct{}
+	abortCtx                   context.Context
+	abort                      context.CancelFunc
+	metrics                    *gatewayMetrics
 }
 
 func New(cfg Config, record func(Record)) (*Gateway, error) {
@@ -81,14 +89,17 @@ func New(cfg Config, record func(Record)) (*Gateway, error) {
 	// The per-request context is the single deadline authority. A competing
 	// transport header timer can fire before ctx.Err becomes visible and
 	// misclassify an expired request as backend_unavailable.
-	return &Gateway{cfg: cfg, slots: make(chan struct{}, cfg.Active+cfg.Queued), workers: make(chan struct{}, cfg.Active), client: &http.Client{Transport: transport, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}, record: record}, nil
+	abortCtx, abort := context.WithCancel(context.Background())
+	g := &Gateway{abortCtx: abortCtx, abort: abort, drainDone: make(chan struct{}), cfg: cfg, slots: make(chan struct{}, cfg.Active+cfg.Queued), workers: make(chan struct{}, cfg.Active), client: &http.Client{Transport: transport, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}, record: record}
+	g.metrics = newGatewayMetrics(g)
+	return g, nil
 }
 func (g *Gateway) State() State {
 	g.stateMu.Lock()
 	defer g.stateMu.Unlock()
 	n := g.inflight.Load()
 	a := g.active.Load()
-	return State{Active: a, Queued: n - a, Admitted: n, Completed: g.terminal.Load()}
+	return State{Active: a, Queued: n - a, Admitted: n, Completed: g.terminal.Load(), Draining: g.draining}
 }
 func responseError(w http.ResponseWriter, status int, kind string) {
 	w.Header().Set("Content-Type", "application/json")
@@ -96,6 +107,23 @@ func responseError(w http.ResponseWriter, status int, kind string) {
 	json.NewEncoder(w).Encode(map[string]any{"error": map[string]string{"type": kind, "message": kind}})
 }
 func (g *Gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	if r.Method == http.MethodGet {
+		switch r.URL.Path {
+		case "/livez":
+			w.WriteHeader(http.StatusOK)
+			return
+		case "/readyz":
+			if g.State().Draining {
+				responseError(w, 503, "draining")
+			} else {
+				w.WriteHeader(http.StatusOK)
+			}
+			return
+		case "/metrics":
+			g.metrics.handler.ServeHTTP(w, r)
+			return
+		}
+	}
 	if r.URL.Path == "/debug/state" && r.Method == http.MethodGet {
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(g.State())
@@ -122,31 +150,65 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	row := Record{ID: id, Started: start.UTC(), Model: g.cfg.Model, Terminal: "internal_error"}
 	w.Header().Set("X-Request-ID", id)
+	admitted := false
 	defer func() {
 		row.ElapsedMS = float64(time.Since(start)) / float64(time.Millisecond)
 		if g.record != nil {
 			g.record(row)
 		}
+		g.metrics.observe(row, admitted)
 		g.terminal.Add(1)
+		if admitted {
+			g.stateMu.Lock()
+			g.inflight.Add(-1)
+			<-g.slots
+			g.finishDrainLocked()
+			g.stateMu.Unlock()
+		}
 	}()
+	// Admission and drain share one lock: once readiness drops, no later
+	// request can acquire capacity, including requests on keep-alive connections.
+	g.stateMu.Lock()
+	if g.draining {
+		g.stateMu.Unlock()
+		row.Terminal, row.HTTPStatus = "draining", 503
+		w.Header().Set("Retry-After", "1")
+		responseError(w, 503, row.Terminal)
+		return
+	}
 	select {
 	case g.slots <- struct{}{}:
-		g.stateMu.Lock()
 		g.inflight.Add(1)
+		admitted = true
 		g.stateMu.Unlock()
-		defer func() { g.stateMu.Lock(); g.inflight.Add(-1); g.stateMu.Unlock(); <-g.slots }()
 	default:
+		g.stateMu.Unlock()
 		row.Terminal = "rejected"
 		row.HTTPStatus = 429
 		w.Header().Set("Retry-After", "1")
 		responseError(w, 429, row.Terminal)
 		return
 	}
-	ctx, cancel := context.WithTimeout(r.Context(), g.cfg.Timeout)
+	requestCtx, stopRequest := context.WithCancelCause(r.Context())
+	defer stopRequest(nil)
+	ctx, cancel := context.WithTimeout(requestCtx, g.cfg.Timeout)
 	defer cancel()
+	stopAbort := context.AfterFunc(g.abortCtx, func() { stopRequest(errGatewayShutdown) })
+	defer stopAbort()
 	classify := func(fallback string) string {
+		// Preserve the cause before a read deadline makes net/http cancel its
+		// own request context. A socket cancellation is not always a user action.
+		if errors.Is(context.Cause(ctx), errGatewayShutdown) {
+			return "shutdown"
+		}
+		if errors.Is(ctx.Err(), context.DeadlineExceeded) {
+			return "deadline"
+		}
 		if r.Context().Err() != nil {
 			return "client_cancelled"
+		}
+		if g.abortCtx.Err() != nil {
+			return "shutdown"
 		}
 		if ctx.Err() != nil {
 			return "deadline"
@@ -160,20 +222,51 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		g.stateMu.Unlock()
 		defer func() { g.stateMu.Lock(); g.active.Add(-1); g.stateMu.Unlock(); <-g.workers }()
 	case <-ctx.Done():
+		row.QueueMS = float64(time.Since(start)) / float64(time.Millisecond)
 		row.Terminal = classify("deadline")
 		row.HTTPStatus = 504
-		responseError(w, 504, row.Terminal)
+		if row.Terminal == "shutdown" {
+			row.HTTPStatus = 503
+		}
+		responseError(w, row.HTTPStatus, row.Terminal)
 		return
 	}
 	row.QueueMS = float64(time.Since(start)) / float64(time.Millisecond)
+	// A cancelled context and a free worker may both be selectable. Never send
+	// queued work to the backend after forced shutdown/cancellation wins.
+	if ctx.Err() != nil || g.abortCtx.Err() != nil {
+		row.Terminal, row.HTTPStatus = classify("deadline"), 503
+		if row.Terminal == "deadline" {
+			row.HTTPStatus = 504
+		}
+		responseError(w, row.HTTPStatus, row.Terminal)
+		return
+	}
 	controller := http.NewResponseController(w)
 	deadline, _ := ctx.Deadline()
 	controller.SetReadDeadline(deadline)
+	// Cancelling a context alone does not unblock a slow HTTP request-body Read.
+	readInterrupted := make(chan struct{})
+	stopRead := context.AfterFunc(ctx, func() {
+		defer close(readInterrupted)
+		controller.SetReadDeadline(time.Now())
+	})
+	defer func() {
+		if !stopRead() {
+			<-readInterrupted
+		}
+	}()
 	raw, err := io.ReadAll(http.MaxBytesReader(w, r.Body, MaxRequestBytes))
 	if err != nil {
 		row.Terminal = classify("invalid_request")
 		row.HTTPStatus = 413
-		responseError(w, 413, row.Terminal)
+		if row.Terminal == "shutdown" {
+			row.HTTPStatus = 503
+		}
+		if row.Terminal == "deadline" {
+			row.HTTPStatus = 504
+		}
+		responseError(w, row.HTTPStatus, row.Terminal)
 		return
 	}
 	digest := sha256.Sum256(raw)
@@ -214,6 +307,9 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		row.HTTPStatus = 502
 		if row.Terminal == "deadline" {
 			row.HTTPStatus = 504
+		}
+		if row.Terminal == "shutdown" {
+			row.HTTPStatus = 503
 		}
 		responseError(w, row.HTTPStatus, row.Terminal)
 		return
@@ -307,6 +403,9 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				row.HTTPStatus = 502
 				if row.Terminal == "deadline" {
 					row.HTTPStatus = 504
+				}
+				if row.Terminal == "shutdown" {
+					row.HTTPStatus = 503
 				}
 				responseError(w, row.HTTPStatus, row.Terminal)
 			}

@@ -1,0 +1,4 @@
+2026/09/13 11:52:37 qualification gateway listening on 127.0.0.1:44951
+2026/09/13 11:52:37 draining: readiness disabled; admission closed
+2026/09/13 11:52:38 drain budget expired: cancelling admitted requests
+2026/09/13 11:52:38 shutdown finished: state={Active:0 Queued:0 Admitted:0 Completed:3 Draining:true}

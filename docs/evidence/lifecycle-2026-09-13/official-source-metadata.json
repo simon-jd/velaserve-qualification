@@ -1,0 +1,68 @@
+[
+  {
+    "source": "newsbreak",
+    "url": "https://boards-api.greenhouse.io/v1/boards/newsbreak/jobs/4615879006",
+    "metadata": {
+      "id": 4615879006,
+      "title": "Software Engineer, ML Infra (Junior & New Grad)",
+      "updated_at": "2026-07-31T17:40:12-04:00",
+      "first_published": "2025-11-05T14:29:29-05:00",
+      "absolute_url": "https://job-boards.greenhouse.io/newsbreak/jobs/4615879006"
+    }
+  },
+  {
+    "source": "clear",
+    "url": "https://boards-api.greenhouse.io/v1/boards/clear/jobs/7901600",
+    "metadata": {
+      "id": 7901600,
+      "title": "Software Engineer, Infrastructure ",
+      "updated_at": "2026-08-17T15:16:25-04:00",
+      "first_published": "2026-05-06T16:05:17-04:00",
+      "absolute_url": "https://job-boards.greenhouse.io/clear/jobs/7901600"
+    }
+  },
+  {
+    "source": "aws",
+    "url": "https://www.amazon.jobs/en/jobs/10414316/software-development-engineer-aws-data-services-2026-us",
+    "metadata": {
+      "datePosted": [],
+      "validThrough": []
+    }
+  },
+  {
+    "source": "vllm",
+    "url": "https://api.github.com/repos/vllm-project/vllm/releases/latest",
+    "metadata": {
+      "id": 385359183,
+      "updated_at": "2026-09-10T23:53:36Z",
+      "published_at": "2026-09-09T08:54:49Z",
+      "tag_name": "v0.29.0",
+      "prerelease": false,
+      "html_url": "https://github.com/vllm-project/vllm/releases/tag/v0.29.0"
+    }
+  },
+  {
+    "source": "router",
+    "url": "https://api.github.com/repos/llm-d/llm-d-router/releases/latest",
+    "metadata": {
+      "id": 371943422,
+      "updated_at": "2026-08-17T21:09:13Z",
+      "published_at": "2026-08-17T21:00:49Z",
+      "tag_name": "v0.10.0",
+      "prerelease": false,
+      "html_url": "https://github.com/llm-d/llm-d-router/releases/tag/v0.10.0"
+    }
+  },
+  {
+    "source": "prometheus",
+    "url": "https://api.github.com/repos/prometheus/client_golang/releases/latest",
+    "metadata": {
+      "id": 359190618,
+      "updated_at": "2026-07-24T09:05:48Z",
+      "published_at": "2026-07-24T09:05:48Z",
+      "tag_name": "v1.24.1",
+      "prerelease": false,
+      "html_url": "https://github.com/prometheus/client_golang/releases/tag/v1.24.1"
+    }
+  }
+]

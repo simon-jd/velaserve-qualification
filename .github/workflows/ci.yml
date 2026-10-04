@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  GO_VERSION: 1.26.6
+  GO_VERSION: 1.26.8
 
 jobs:
   go-test:
@@ -30,6 +30,16 @@ jobs:
       - run: test -z "$(gofmt -l $(find . -name '*.go' -not -path './.cache/*' -not -path './.tools/*'))"
       - run: go vet ./...
       - run: go test ./... -count=1
+      - run: python3 qualification/scripts/test_lifecycle.py --output "$RUNNER_TEMP/qualgateway-lifecycle"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qualgateway-lifecycle
+          path: |
+            ${{ runner.temp }}/qualgateway-lifecycle/**/*.json
+            ${{ runner.temp }}/qualgateway-lifecycle/**/*.jsonl
+            ${{ runner.temp }}/qualgateway-lifecycle/**/*.log
+            ${{ runner.temp }}/qualgateway-lifecycle/**/*.prom
 
   race-and-property:
     runs-on: ubuntu-latest

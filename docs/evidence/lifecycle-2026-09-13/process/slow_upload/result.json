@@ -1,0 +1,33 @@
+{
+  "mode": "slow_upload",
+  "status": "passed",
+  "environment": "local_process_simulated_http_backend",
+  "backend_calls": 0,
+  "terminal": {
+    "shutdown": 1,
+    "draining": 1
+  },
+  "elapsed_seconds": 1.015581203973852,
+  "command": [
+    "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/qualgateway",
+    "-listen",
+    "127.0.0.1:36025",
+    "-backend",
+    "http://127.0.0.1:44429",
+    "-model",
+    "test",
+    "-active",
+    "1",
+    "-queued",
+    "1",
+    "-timeout",
+    "10s",
+    "-drain-timeout",
+    "1s",
+    "-cleanup-timeout",
+    "2s",
+    "-trace",
+    "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/slow_upload/gateway.jsonl"
+  ],
+  "physical_gpu_execution": false
+}

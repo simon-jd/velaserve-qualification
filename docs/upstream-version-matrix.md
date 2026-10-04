@@ -8,7 +8,7 @@
 | llm-d | `3243fcf1191348b55c7811267a98117f8b7a6910` | Baseline manifests/reference |
 | llm-d KV Cache | `8cf43067afb7fc9fefafc1b64de063c769f2c90f` | P2P/KV integration reference |
 | vLLM | `b1fbbc2ade51e3826bc92e4733c9c692ee21d42d` | Real model-engine baseline |
-| Go | `1.26.6` | Build and CI toolchain |
+| Go | `1.26.8` | September 13 maintenance build/CI; archived GPU baseline keeps its original identity |
 | Helm | `3.21.4` | Chart lint/render/install |
 | Kind | `0.32.0` | Local Kubernetes harness |
 | Terraform | `1.15.8` | AWS configuration validation/plan |
@@ -27,3 +27,5 @@
 Image tags in the local harness are paired with locally built exact source. A real-GPU run must additionally use ECR `@sha256:` references and record them in preflight/artifacts. The model revision must be a 40-to-64-character immutable content identifier, not a branch or friendly tag.
 
 Updating any row creates a new baseline: update the lock, preregistration version, fetch/render tests, cloud handoff, and evidence version as appropriate. Do not compare a new upstream stack with prior results under the same experiment identity.
+
+The September 13 toolchain patch does not requalify the frozen Z0 or single-GPU results. The real-backend v1 uses vLLM 0.28.0 as recorded in `qualification/workloads/matrix-v1.json`; the vLLM revision above belongs to the separate inherited Z0 experiment. See `maintenance-2026-09-13.md`.

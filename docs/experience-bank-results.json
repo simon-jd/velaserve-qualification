@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "experience_id": "project-jdinseattle-velaserve-qualification",
+  "repository": "JDinSeattle/velaserve-qualification",
+  "provenance": {
+    "kind": "owner_confirmed_separate_cloud_test_results",
+    "source": "experience bank",
+    "local_reproduction": false
+  },
+  "bullets": [
+    "Closed new admission atomically on SIGTERM and failed readiness so new requests got 503 with Retry-After, let admitted streams run to the end of the 2-second grace period, then cancelled what remained and waited for terminal callbacks and trace sync before exit; cancellation causes distinguish user disconnect, deadline and shutdown instead of collapsing into context canceled.",
+    "Exercised four real-subprocess scenarios — no in-flight work, completion within grace, stuck beyond grace, and the client-disconnect/SIGTERM race — with ten real SIGTERMs each (40 total); in the candidate every admitted request reached exactly one terminal state and all 80 streams that could complete within grace did, while the immediate-cancel baseline aborted those same 80.",
+    "Built the terminal-state oracle from the simulated engine's own receive log joined with the client event sequence instead of the gateway's summarized completed field, kept client, gateway and engine request IDs connected, and retained every attempt.",
+    "Measured a 60-second open-arrival cell on the CPU setup: 48 attempts — 40 completed, 4 rejected, 4 timed out — with 38 meeting both TTFT ≤ 300 ms and TPOT ≤ 40 ms, giving SLO goodput 38/60 = 0.633 requests/s and 38/48 = 79.17% attainment over a window that runs from the first scheduled arrival to the last terminal state and includes drain; rejections and failures stay in the denominator, pre-failure token observations are kept, time uses a monotonic clock and failed requests are not zero-filled for TTFT.",
+    "Retained the historical single shared RTX4090 archive — Qwen2.5-0.5B FP16, 128 in/64 out, vLLM 0.28.0 V1/eager — as its own rounds: 36 load cells, 1,728 attempts (36 × 48) and ten backend faults; the 40 CPU lifecycle runs are not added to that GPU denominator.",
+    "Kept local HTTP termination and GPU resource evidence separate: closing the socket proves local HTTP termination, while GPU KV block release requires the engine's own request resource records, and no CPU simulated-engine result is presented as a real GPU fault outcome."
+  ],
+  "limits": [
+    "The 240 + 240 figures are passing events in the ordinary and race suites, subtests included; they are not 480 independent test cases and must not be doubled.",
+    "The current lifecycle work validates the CPU exit contract only, on an 8-core CPU with a controllable HTTP engine; real GPU resource observation is a separate, independently archived track, and this update adds no real GPU integration.",
+    "The 60-second open-arrival cell and its 38/60 = 0.633 requests/s goodput and 38/48 = 79.17% attainment belong to the current CPU setup and that single cell, not to the historical GPU runs.",
+    "Historical GPU evidence stays on its own denominator: one shared RTX4090, Qwen2.5-0.5B FP16, 128 in/64 out, vLLM 0.28.0 V1/eager, 36 load cells, 1,728 attempts and ten backend faults; the 40 CPU lifecycle runs must not be added to it.",
+    "Graceful exit waits for terminal callbacks and trace sync, but SIGKILL and a stuck filesystem can interrupt the process; complete terminal-state records under arbitrary crashes are not promised.",
+    "Readiness failure means only that local admission stopped; it is not a full backend health check, and gateway drain and engine health are different states.",
+    "Closing the socket proves local HTTP termination, not GPU KV block release; GPU block release requires the engine's own request resource records, and the two tests are executed and archived separately so a CPU simulated engine never stands in for a real GPU fault result.",
+    "Failures are not deleted from the denominator and token observations received before a failure are kept; TTFT covers only the actually observed subset and is never zero-filled."
+  ]
+}

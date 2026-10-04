@@ -1,0 +1,1 @@
+Initial read-interruption implementation misclassified server-triggered shutdown/deadline as client_cancelled. The process assertion and full race suite caught it. Final code preserves context cancellation causes. These failures are retained, not passing acceptance evidence.

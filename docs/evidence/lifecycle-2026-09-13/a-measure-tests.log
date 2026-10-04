@@ -1,0 +1,7 @@
+test_http_200_missing_usage_or_slo_failure_cannot_count_good (test_measure.MeasurementContract.test_http_200_missing_usage_or_slo_failure_cannot_count_good) ... ok
+test_rejections_and_drain_remain_in_goodput_denominator (test_measure.MeasurementContract.test_rejections_and_drain_remain_in_goodput_denominator) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

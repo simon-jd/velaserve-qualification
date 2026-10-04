@@ -1,0 +1,147 @@
+{
+  "results": [
+    {
+      "mode": "graceful",
+      "status": "passed",
+      "environment": "local_process_simulated_http_backend",
+      "backend_calls": 2,
+      "terminal": {
+        "draining": 1,
+        "completed": 2
+      },
+      "elapsed_seconds": 0.01805533200968057,
+      "command": [
+        "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/qualgateway",
+        "-listen",
+        "127.0.0.1:44833",
+        "-backend",
+        "http://127.0.0.1:35939",
+        "-model",
+        "test",
+        "-active",
+        "1",
+        "-queued",
+        "1",
+        "-timeout",
+        "10s",
+        "-drain-timeout",
+        "1s",
+        "-cleanup-timeout",
+        "2s",
+        "-trace",
+        "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/graceful/gateway.jsonl"
+      ],
+      "physical_gpu_execution": false
+    },
+    {
+      "mode": "forced_before",
+      "status": "passed",
+      "environment": "local_process_simulated_http_backend",
+      "backend_calls": 1,
+      "terminal": {
+        "shutdown": 2,
+        "draining": 1
+      },
+      "elapsed_seconds": 1.0165187319507822,
+      "command": [
+        "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/qualgateway",
+        "-listen",
+        "127.0.0.1:44951",
+        "-backend",
+        "http://127.0.0.1:38689",
+        "-model",
+        "test",
+        "-active",
+        "1",
+        "-queued",
+        "1",
+        "-timeout",
+        "10s",
+        "-drain-timeout",
+        "1s",
+        "-cleanup-timeout",
+        "2s",
+        "-trace",
+        "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/forced_before/gateway.jsonl"
+      ],
+      "physical_gpu_execution": false
+    },
+    {
+      "mode": "forced_partial",
+      "status": "passed",
+      "environment": "local_process_simulated_http_backend",
+      "backend_calls": 1,
+      "terminal": {
+        "shutdown": 2,
+        "draining": 1
+      },
+      "elapsed_seconds": 1.0159496280830353,
+      "command": [
+        "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/qualgateway",
+        "-listen",
+        "127.0.0.1:60517",
+        "-backend",
+        "http://127.0.0.1:42879",
+        "-model",
+        "test",
+        "-active",
+        "1",
+        "-queued",
+        "1",
+        "-timeout",
+        "10s",
+        "-drain-timeout",
+        "1s",
+        "-cleanup-timeout",
+        "2s",
+        "-trace",
+        "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/forced_partial/gateway.jsonl"
+      ],
+      "physical_gpu_execution": false
+    },
+    {
+      "mode": "slow_upload",
+      "status": "passed",
+      "environment": "local_process_simulated_http_backend",
+      "backend_calls": 0,
+      "terminal": {
+        "shutdown": 1,
+        "draining": 1
+      },
+      "elapsed_seconds": 1.015581203973852,
+      "command": [
+        "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/qualgateway",
+        "-listen",
+        "127.0.0.1:36025",
+        "-backend",
+        "http://127.0.0.1:44429",
+        "-model",
+        "test",
+        "-active",
+        "1",
+        "-queued",
+        "1",
+        "-timeout",
+        "10s",
+        "-drain-timeout",
+        "1s",
+        "-cleanup-timeout",
+        "2s",
+        "-trace",
+        "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/slow_upload/gateway.jsonl"
+      ],
+      "physical_gpu_execution": false
+    }
+  ],
+  "passed": 4,
+  "failed": 0,
+  "measured_at": "2026-09-13T18:52:41Z",
+  "platform": "Linux-7.0.0-29-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "go": "go version go1.26.8 linux/amd64",
+  "binary_sha256": "77865748987167d1db53f6581fe593696e9b779c4cae2a286319c16d53a274e7",
+  "limitations": [
+    "Simulated HTTP engine; no GPU cancellation/release or production rollout claim",
+    "Elapsed times are lifecycle observations, not a speedup benchmark"
+  ]
+}

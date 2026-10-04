@@ -1,0 +1,228 @@
+{
+  "verified_at": "2026-09-13T18:59:10.822011+00:00",
+  "environment": {
+    "mode": "local_cpu_real_http_simulated_engine",
+    "os": "Linux-7.0.0-29-generic-x86_64-with-glibc2.43",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "logical_cpus": 32,
+    "go": "go version go1.26.8 linux/amd64",
+    "python": "3.14.4",
+    "temporary_directory": "/home/postedism/Desktop/inference-systems/.refresh-work/tmp"
+  },
+  "base_commit": "44eeb0cc5dd5e8524a8743684fce459ce28f7180",
+  "source_status": "local_only_uncommitted",
+  "source_sha256": {
+    "internal/qualification/gateway.go": "18d574fc6797d5ae22fac9a868ecb363f433441f7a58c6de09cc9a154e637d3c",
+    "internal/qualification/lifecycle.go": "64c592aab9756616aa5ba0f1fb0032380f077f89b543bb8505203fb9eaf49363",
+    "internal/qualification/metrics.go": "7e5623ba172da559140a88dd667dc897c7df33fc8ec075e5f44f1936b2c0f234",
+    "internal/qualification/lifecycle_test.go": "839c263f6265e096736d9020725abbb5929157b3e087345af4c8bbb97318d658",
+    "cmd/qualgateway/main.go": "b633004538893db00c27f442da38cf7998b0bb458929be98a07989c9510961e6",
+    "qualification/scripts/test_lifecycle.py": "e606ae86f776a6d64144afbca627f604f7dd2661536fc6487a12be2f4613fc5e",
+    "go.mod": "e07633c13c8ad9cf61b20a3a3e359acd726d1f3fdad28cbdb91ab483cc28761a",
+    "go.sum": "e3ef6deb98df4b899f943e4c653601d609dee7f40c1986ca0f954dc2b5a8ff4e",
+    ".github/workflows/ci.yml": "71dd5b43dfbab7b2c07d0b1d183d2e7045bf7ca089ca826d151ed72eb82ce8e9",
+    "Dockerfile": "271f0865fb512dab69e8187cc4e5c4f46e2292c422e4b693cc24a4ebdbe312ee",
+    "versions.lock.yaml": "e5f9fc792140b75925e8267086a6fa4022c7081a162ca7c10ba25b22d59b9627"
+  },
+  "ordinary": {
+    "pass": 240,
+    "fail": 0,
+    "skip": 1
+  },
+  "race": {
+    "pass": 240,
+    "fail": 0,
+    "skip": 1
+  },
+  "lifecycle_race_10_repetitions": {
+    "pass": 60,
+    "fail": 0,
+    "skip": 0
+  },
+  "process": {
+    "results": [
+      {
+        "mode": "graceful",
+        "status": "passed",
+        "environment": "local_process_simulated_http_backend",
+        "backend_calls": 2,
+        "terminal": {
+          "draining": 1,
+          "completed": 2
+        },
+        "elapsed_seconds": 0.01805533200968057,
+        "command": [
+          "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/qualgateway",
+          "-listen",
+          "127.0.0.1:44833",
+          "-backend",
+          "http://127.0.0.1:35939",
+          "-model",
+          "test",
+          "-active",
+          "1",
+          "-queued",
+          "1",
+          "-timeout",
+          "10s",
+          "-drain-timeout",
+          "1s",
+          "-cleanup-timeout",
+          "2s",
+          "-trace",
+          "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/graceful/gateway.jsonl"
+        ],
+        "physical_gpu_execution": false
+      },
+      {
+        "mode": "forced_before",
+        "status": "passed",
+        "environment": "local_process_simulated_http_backend",
+        "backend_calls": 1,
+        "terminal": {
+          "shutdown": 2,
+          "draining": 1
+        },
+        "elapsed_seconds": 1.0165187319507822,
+        "command": [
+          "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/qualgateway",
+          "-listen",
+          "127.0.0.1:44951",
+          "-backend",
+          "http://127.0.0.1:38689",
+          "-model",
+          "test",
+          "-active",
+          "1",
+          "-queued",
+          "1",
+          "-timeout",
+          "10s",
+          "-drain-timeout",
+          "1s",
+          "-cleanup-timeout",
+          "2s",
+          "-trace",
+          "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/forced_before/gateway.jsonl"
+        ],
+        "physical_gpu_execution": false
+      },
+      {
+        "mode": "forced_partial",
+        "status": "passed",
+        "environment": "local_process_simulated_http_backend",
+        "backend_calls": 1,
+        "terminal": {
+          "shutdown": 2,
+          "draining": 1
+        },
+        "elapsed_seconds": 1.0159496280830353,
+        "command": [
+          "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/qualgateway",
+          "-listen",
+          "127.0.0.1:60517",
+          "-backend",
+          "http://127.0.0.1:42879",
+          "-model",
+          "test",
+          "-active",
+          "1",
+          "-queued",
+          "1",
+          "-timeout",
+          "10s",
+          "-drain-timeout",
+          "1s",
+          "-cleanup-timeout",
+          "2s",
+          "-trace",
+          "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/forced_partial/gateway.jsonl"
+        ],
+        "physical_gpu_execution": false
+      },
+      {
+        "mode": "slow_upload",
+        "status": "passed",
+        "environment": "local_process_simulated_http_backend",
+        "backend_calls": 0,
+        "terminal": {
+          "shutdown": 1,
+          "draining": 1
+        },
+        "elapsed_seconds": 1.015581203973852,
+        "command": [
+          "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/qualgateway",
+          "-listen",
+          "127.0.0.1:36025",
+          "-backend",
+          "http://127.0.0.1:44429",
+          "-model",
+          "test",
+          "-active",
+          "1",
+          "-queued",
+          "1",
+          "-timeout",
+          "10s",
+          "-drain-timeout",
+          "1s",
+          "-cleanup-timeout",
+          "2s",
+          "-trace",
+          "/home/postedism/Desktop/inference-systems/.refresh-work/lifecycle-final/slow_upload/gateway.jsonl"
+        ],
+        "physical_gpu_execution": false
+      }
+    ],
+    "passed": 4,
+    "failed": 0,
+    "measured_at": "2026-09-13T18:52:41Z",
+    "platform": "Linux-7.0.0-29-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "go": "go version go1.26.8 linux/amd64",
+    "binary_sha256": "77865748987167d1db53f6581fe593696e9b779c4cae2a286319c16d53a274e7",
+    "limitations": [
+      "Simulated HTTP engine; no GPU cancellation/release or production rollout claim",
+      "Elapsed times are lifecycle observations, not a speedup benchmark"
+    ]
+  },
+  "vet_exit_code": 0,
+  "property_repetitions": 20,
+  "schema": {
+    "accepted_valid": 4,
+    "rejected_invalid": 2
+  },
+  "measurement_contract_tests": 2,
+  "historical_gpu_archive": {
+    "cells": 36,
+    "requests": 1728,
+    "fault_cases": 10
+  },
+  "archive_hash_verification": {
+    "action": "verify",
+    "files": 225,
+    "valid": true
+  },
+  "commands": [
+    "go test -json ./... -count=1",
+    "go test -race -json ./... -count=1",
+    "go test -race -json ./internal/qualification -run 'TestDrain|TestAbort' -count=10",
+    "go vet ./...",
+    "go test ./tests/property -count=20",
+    "go run ./cmd/schema-check",
+    "python3 qualification/scripts/test_lifecycle.py --output <new-directory>",
+    "python3 qualification/scripts/capture.py verify --evidence qualification/results/qualification-v1",
+    "report.verify(Path(\"qualification/results/qualification-v1\"))",
+    "python3 -m unittest discover -s qualification/scripts -p test_measure.py -v"
+  ],
+  "not_run": [
+    "new GPU model invocation",
+    "Docker image build",
+    "Kind rollout",
+    "AWS/cloud/production",
+    "hosted CI",
+    "new performance comparison",
+    "vulnerability scan"
+  ],
+  "failed_attempts_retained": true
+}
