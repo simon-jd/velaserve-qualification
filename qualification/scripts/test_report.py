@@ -8,7 +8,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
+import capture
 from report import ReleaseIndex, verify
 
 
@@ -79,6 +81,21 @@ class ArchiveTests(unittest.TestCase):
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn("bundle changed after sealing", result.stderr)
                     self.assertNotIn('"valid": true', result.stdout)
+
+    def test_runtime_change_does_not_write_end_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "provenance-matrix.json").write_text(json.dumps({"container_id": "old"}))
+            simulated = [{"Id": "new", "Image": "same", "State": {"StartedAt": "later"},
+                          "Config": {"Labels": {"inference.project": "A"}}}]
+            with mock.patch.object(sys, "argv", ["capture.py", "end", "--evidence", tmp]), \
+                 mock.patch.object(capture.subprocess, "check_output",
+                                   return_value=json.dumps(simulated)), \
+                 mock.patch.object(capture.subprocess, "run") as log_call:
+                with self.assertRaisesRegex(ValueError, "identity changed"):
+                    capture.main()
+            log_call.assert_not_called()
+            self.assertFalse((root / "runtime-end.json").exists())
 
     def test_disabled_fault_checks_stop_before_processing_any_arguments(self):
         result = subprocess.run(
