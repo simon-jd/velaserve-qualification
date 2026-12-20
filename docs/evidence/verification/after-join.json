@@ -1,0 +1,569 @@
+{
+  "revision": "40beff5a49d9ec059ebeab51b70fd314c1698e36",
+  "workflow_result": "success",
+  "protocol_job_result": "success",
+  "source_job": "https://github.com/simon-jd/velaserve-qualification/actions/runs/50561771339/job/156013752124",
+  "command": "gh workflow run qualification.yml --ref qualification",
+  "rounds": [
+    {
+      "round": 1,
+      "binary_sha256": "79ed92ae629ac597ad57c0abf9523446c481a50e472a37bbac81c9555a958045",
+      "go": "go version go1.26.8 linux/amd64",
+      "python": "3.14.4",
+      "results": [
+        {
+          "mode": "graceful",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 2,
+          "terminal": {
+            "completed": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 0.010860500999996248,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_before",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "shutdown": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.0170154489999987,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_partial",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "shutdown": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.0089593980000018,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "slow_upload",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 0,
+          "terminal": {
+            "shutdown": 1,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.0043947179999861,
+          "physical_gpu_execution": false
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "binary_sha256": "79ed92ae629ac597ad57c0abf9523446c481a50e472a37bbac81c9555a958045",
+      "go": "go version go1.26.8 linux/amd64",
+      "python": "3.14.4",
+      "results": [
+        {
+          "mode": "graceful",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 2,
+          "terminal": {
+            "draining": 1,
+            "completed": 2
+          },
+          "elapsed_seconds": 0.006921329000007859,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_before",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "shutdown": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.1152394970000046,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_partial",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "shutdown": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.0051154159999953,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "slow_upload",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 0,
+          "terminal": {
+            "shutdown": 1,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.0041014610000047,
+          "physical_gpu_execution": false
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "binary_sha256": "79ed92ae629ac597ad57c0abf9523446c481a50e472a37bbac81c9555a958045",
+      "go": "go version go1.26.8 linux/amd64",
+      "python": "3.14.4",
+      "results": [
+        {
+          "mode": "graceful",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 2,
+          "terminal": {
+            "completed": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 0.006545453000001089,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_before",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "shutdown": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.0027629460000043,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_partial",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "shutdown": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.0328729020000083,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "slow_upload",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 0,
+          "terminal": {
+            "shutdown": 1,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.003753611999997,
+          "physical_gpu_execution": false
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "binary_sha256": "79ed92ae629ac597ad57c0abf9523446c481a50e472a37bbac81c9555a958045",
+      "go": "go version go1.26.8 linux/amd64",
+      "python": "3.14.4",
+      "results": [
+        {
+          "mode": "graceful",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 2,
+          "terminal": {
+            "completed": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 0.006794940999995447,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_before",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "draining": 1,
+            "shutdown": 2
+          },
+          "elapsed_seconds": 1.0024019930000065,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_partial",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "draining": 1,
+            "shutdown": 2
+          },
+          "elapsed_seconds": 1.003327372000001,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "slow_upload",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 0,
+          "terminal": {
+            "draining": 1,
+            "shutdown": 1
+          },
+          "elapsed_seconds": 1.0039641019999976,
+          "physical_gpu_execution": false
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "binary_sha256": "79ed92ae629ac597ad57c0abf9523446c481a50e472a37bbac81c9555a958045",
+      "go": "go version go1.26.8 linux/amd64",
+      "python": "3.14.4",
+      "results": [
+        {
+          "mode": "graceful",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 2,
+          "terminal": {
+            "draining": 1,
+            "completed": 2
+          },
+          "elapsed_seconds": 0.006702834999998686,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_before",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "draining": 1,
+            "shutdown": 2
+          },
+          "elapsed_seconds": 1.0027596119999913,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_partial",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "draining": 1,
+            "shutdown": 2
+          },
+          "elapsed_seconds": 1.002783683000004,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "slow_upload",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 0,
+          "terminal": {
+            "draining": 1,
+            "shutdown": 1
+          },
+          "elapsed_seconds": 1.003815012000004,
+          "physical_gpu_execution": false
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "binary_sha256": "79ed92ae629ac597ad57c0abf9523446c481a50e472a37bbac81c9555a958045",
+      "go": "go version go1.26.8 linux/amd64",
+      "python": "3.14.4",
+      "results": [
+        {
+          "mode": "graceful",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 2,
+          "terminal": {
+            "draining": 1,
+            "completed": 2
+          },
+          "elapsed_seconds": 0.006562498999997501,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_before",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "draining": 1,
+            "shutdown": 2
+          },
+          "elapsed_seconds": 1.0023547199999996,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_partial",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "draining": 1,
+            "shutdown": 2
+          },
+          "elapsed_seconds": 1.0048852219999986,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "slow_upload",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 0,
+          "terminal": {
+            "draining": 1,
+            "shutdown": 1
+          },
+          "elapsed_seconds": 1.0046832280000046,
+          "physical_gpu_execution": false
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "binary_sha256": "79ed92ae629ac597ad57c0abf9523446c481a50e472a37bbac81c9555a958045",
+      "go": "go version go1.26.8 linux/amd64",
+      "python": "3.14.4",
+      "results": [
+        {
+          "mode": "graceful",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 2,
+          "terminal": {
+            "completed": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 0.00660412499999552,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_before",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "draining": 1,
+            "shutdown": 2
+          },
+          "elapsed_seconds": 1.0026919490000097,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_partial",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "draining": 1,
+            "shutdown": 2
+          },
+          "elapsed_seconds": 1.0027699199999915,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "slow_upload",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 0,
+          "terminal": {
+            "draining": 1,
+            "shutdown": 1
+          },
+          "elapsed_seconds": 1.0041508219999997,
+          "physical_gpu_execution": false
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "binary_sha256": "79ed92ae629ac597ad57c0abf9523446c481a50e472a37bbac81c9555a958045",
+      "go": "go version go1.26.8 linux/amd64",
+      "python": "3.14.4",
+      "results": [
+        {
+          "mode": "graceful",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 2,
+          "terminal": {
+            "draining": 1,
+            "completed": 2
+          },
+          "elapsed_seconds": 0.006932100999989643,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_before",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "shutdown": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.0024079539999917,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_partial",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "shutdown": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.0029567190000108,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "slow_upload",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 0,
+          "terminal": {
+            "shutdown": 1,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.0043239120000038,
+          "physical_gpu_execution": false
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "binary_sha256": "79ed92ae629ac597ad57c0abf9523446c481a50e472a37bbac81c9555a958045",
+      "go": "go version go1.26.8 linux/amd64",
+      "python": "3.14.4",
+      "results": [
+        {
+          "mode": "graceful",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 2,
+          "terminal": {
+            "completed": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 0.007182828000011909,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_before",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "shutdown": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.002438607000002,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_partial",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "shutdown": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.0027346870000002,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "slow_upload",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 0,
+          "terminal": {
+            "shutdown": 1,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.0040931930000028,
+          "physical_gpu_execution": false
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "binary_sha256": "79ed92ae629ac597ad57c0abf9523446c481a50e472a37bbac81c9555a958045",
+      "go": "go version go1.26.8 linux/amd64",
+      "python": "3.14.4",
+      "results": [
+        {
+          "mode": "graceful",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 2,
+          "terminal": {
+            "draining": 1,
+            "completed": 2
+          },
+          "elapsed_seconds": 0.006683871000007002,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_before",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "shutdown": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.002699573000001,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "forced_partial",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 1,
+          "terminal": {
+            "shutdown": 2,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.0049585949999766,
+          "physical_gpu_execution": false
+        },
+        {
+          "mode": "slow_upload",
+          "status": "passed",
+          "environment": "local_process_simulated_http_backend",
+          "backend_calls": 0,
+          "terminal": {
+            "shutdown": 1,
+            "draining": 1
+          },
+          "elapsed_seconds": 1.0041165669999828,
+          "physical_gpu_execution": false
+        }
+      ]
+    }
+  ]
+}

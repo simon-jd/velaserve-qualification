@@ -1,0 +1,378 @@
+{
+  "python": "3.11.16 (main, Aug 12 2026, 23:03:19) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "system": "Darwin",
+  "kernel": "27.0.0",
+  "machine": "arm64",
+  "macos": "27.0.1",
+  "revisions": [
+    "ddef61c16750326687cdf4c5f8b4f4e0a6ee7bd7"
+  ],
+  "data_tree": "17a3da47a4b02d186d7f2e6ff8f8a4e04ec98526",
+  "harness_sha256": "52d237ffcc506ab168231d64b62ac9849f5174fdc4a4d1742a0a6d791e148e6c",
+  "profiles": [
+    {
+      "wall_ns": 1267195083,
+      "cpu_ns": 1233299000,
+      "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6",
+      "self_seconds": [
+        [
+          "report.py",
+          38,
+          "<listcomp>",
+          1738,
+          0.460009492,
+          0.649471258
+        ],
+        [
+          "report.py",
+          122,
+          "<genexpr>",
+          1308938,
+          0.297420087,
+          0.38992963
+        ],
+        [
+          "~",
+          0,
+          "<method 'startswith' of 'str' objects>",
+          3817132,
+          0.288671926,
+          0.288671926
+        ],
+        [
+          "decoder.py",
+          343,
+          "raw_decode",
+          5032,
+          0.089095904,
+          0.089095904
+        ],
+        [
+          "~",
+          0,
+          "<built-in method builtins.any>",
+          1392,
+          0.063482539,
+          0.453325615
+        ],
+        [
+          "~",
+          0,
+          "<method 'splitlines' of 'str' objects>",
+          182,
+          0.013876208000000001,
+          0.013876208000000001
+        ],
+        [
+          "measure.py",
+          26,
+          "<genexpr>",
+          288,
+          0.010788543000000001,
+          0.017083628
+        ],
+        [
+          "report.py",
+          17,
+          "verify",
+          1,
+          0.006858763,
+          1.2664439170000001
+        ],
+        [
+          "~",
+          0,
+          "<built-in method io.open>",
+          166,
+          0.006171806,
+          0.006664167
+        ],
+        [
+          "decoder.py",
+          332,
+          "decode",
+          5032,
+          0.004233608000000001,
+          0.09573461200000001
+        ],
+        [
+          "~",
+          0,
+          "<method 'read' of '_io.TextIOWrapper' objects>",
+          152,
+          0.003147579,
+          0.004452116
+        ],
+        [
+          "__init__.py",
+          299,
+          "loads",
+          5032,
+          0.002606742,
+          0.099122862
+        ],
+        [
+          "report.py",
+          91,
+          "<genexpr>",
+          10352,
+          0.0024146090000000003,
+          0.0024146090000000003
+        ],
+        [
+          "report.py",
+          14,
+          "<listcomp>",
+          38,
+          0.0021301970000000003,
+          0.094644293
+        ],
+        [
+          "~",
+          0,
+          "<method 'match' of 're.Pattern' objects>",
+          10064,
+          0.00160508,
+          0.00160508
+        ],
+        [
+          "~",
+          0,
+          "<built-in method _codecs.utf_8_decode>",
+          152,
+          0.001178968,
+          0.001178968
+        ],
+        [
+          "report.py",
+          122,
+          "<listcomp>",
+          1,
+          0.000734831,
+          0.454147
+        ],
+        [
+          "report.py",
+          37,
+          "match",
+          1738,
+          0.0007194920000000001,
+          0.65019075
+        ],
+        [
+          "~",
+          0,
+          "<built-in method builtins.sum>",
+          324,
+          0.000685115,
+          0.018616612
+        ],
+        [
+          "~",
+          0,
+          "<built-in method builtins.all>",
+          181,
+          0.000594711,
+          0.0030288620000000002
+        ],
+        [
+          "~",
+          0,
+          "<built-in method builtins.sorted>",
+          432,
+          0.00056804,
+          0.00056804
+        ],
+        [
+          "~",
+          0,
+          "<method 'end' of 're.Match' objects>",
+          10064,
+          0.00052728,
+          0.00052728
+        ],
+        [
+          "measure.py",
+          127,
+          "<listcomp>",
+          36,
+          0.000512513,
+          0.000686622
+        ],
+        [
+          "~",
+          0,
+          "<built-in method builtins.len>",
+          9104,
+          0.000492837,
+          0.000492837
+        ],
+        [
+          "measure.py",
+          125,
+          "summarize",
+          36,
+          0.0004899300000000001,
+          0.004456959
+        ],
+        [
+          "measure.py",
+          140,
+          "<listcomp>",
+          144,
+          0.000435876,
+          0.000435876
+        ],
+        [
+          "~",
+          0,
+          "<built-in method builtins.max>",
+          559,
+          0.000378399,
+          0.00083995
+        ],
+        [
+          "pathlib.py",
+          56,
+          "parse_parts",
+          180,
+          0.000343012,
+          0.0005039570000000001
+        ],
+        [
+          "pathlib.py",
+          484,
+          "_parse_args",
+          180,
+          0.000334228,
+          0.0009192860000000001
+        ],
+        [
+          "~",
+          0,
+          "<built-in method builtins.isinstance>",
+          5392,
+          0.000311378,
+          0.000311378
+        ]
+      ],
+      "profile_seconds": 1.2661938690000003
+    }
+  ],
+  "batches": [
+    {
+      "pair": 0,
+      "arm": 0,
+      "warmup": {
+        "wall_ns": 642655250,
+        "cpu_ns": 642660000,
+        "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+      },
+      "timed": [
+        {
+          "wall_ns": 668895458,
+          "cpu_ns": 660886000,
+          "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+        },
+        {
+          "wall_ns": 639460750,
+          "cpu_ns": 639464000,
+          "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+        },
+        {
+          "wall_ns": 638306208,
+          "cpu_ns": 638309000,
+          "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+        },
+        {
+          "wall_ns": 632649458,
+          "cpu_ns": 632653000,
+          "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+        },
+        {
+          "wall_ns": 634031208,
+          "cpu_ns": 634034000,
+          "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+        },
+        {
+          "wall_ns": 638653833,
+          "cpu_ns": 638657000,
+          "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+        }
+      ],
+      "cooldown": {
+        "wall_ns": 637281250,
+        "cpu_ns": 637285000,
+        "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+      },
+      "peak_kib": 103952
+    },
+    {
+      "pair": 1,
+      "arm": 0,
+      "warmup": {
+        "wall_ns": 655074084,
+        "cpu_ns": 655076000,
+        "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+      },
+      "timed": [
+        {
+          "wall_ns": 646876583,
+          "cpu_ns": 646880000,
+          "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+        },
+        {
+          "wall_ns": 649865708,
+          "cpu_ns": 649870000,
+          "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+        },
+        {
+          "wall_ns": 647025458,
+          "cpu_ns": 647029000,
+          "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+        },
+        {
+          "wall_ns": 663241458,
+          "cpu_ns": 661650000,
+          "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+        },
+        {
+          "wall_ns": 644916000,
+          "cpu_ns": 644918000,
+          "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+        },
+        {
+          "wall_ns": 668481708,
+          "cpu_ns": 653999000,
+          "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+        }
+      ],
+      "cooldown": {
+        "wall_ns": 644540916,
+        "cpu_ns": 644545000,
+        "sha256": "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6"
+      },
+      "peak_kib": 104512
+    }
+  ],
+  "summary": [
+    {
+      "samples": 12,
+      "p_ms": [
+        644.916,
+        668.895458,
+        668.895458,
+        668.895458
+      ],
+      "attempts_per_second": 2667.900491732427,
+      "mean_cpu_ms": 645.69575,
+      "median_peak_kib": 104232.0,
+      "mean_ms": 647.7003191666666,
+      "batch_sd_ms": 8.062195816828602,
+      "batch_mean_ms": [
+        641.9994858333333,
+        653.4011525
+      ]
+    }
+  ]
+}

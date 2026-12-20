@@ -2,6 +2,8 @@
 
 Implemented two-phase SIGTERM draining for a bounded Go 1.26.8 streaming gateway on an 8-core CPU setup: SIGTERM atomically closes admission and fails readiness, new requests get 503 with Retry-After, admitted streams keep running through the 2-second grace period, and the remainder is cancelled with terminal callbacks and trace sync before exit. Validation used 40 real subprocess SIGTERMs across four scenarios with an independent terminal-state oracle, a 60-second open-arrival cell where 38 of 48 attempts met both TTFT ≤ 300 ms and TPOT ≤ 40 ms (0.633 requests/s, 79.17% attainment), and a separately retained historical single shared RTX4090 archive of 36 load cells, 1,728 attempts and ten backend faults.
 
+The [archive verification benchmark](PERF_REPORT.md) measures the CPU cost of recomputing this evidence and joining all three sets of logs. It also includes report parity checks and the latest simulator regressions.
+
 ## Latest reported results
 
 These results are the owner-confirmed test round from a separate cloud environment, recorded in the experience bank. Hardware, dataset, fault-injection, timing and denominator boundaries below belong to that round. This repository refresh runs local regression checks separately; it does not relabel them as a rerun of the reported experiment.
