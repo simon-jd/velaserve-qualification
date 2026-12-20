@@ -5,7 +5,6 @@ from bisect import bisect_left
 import collections
 import hashlib
 import json
-import math
 import pathlib
 import statistics
 from measure import summarize, quantile, metric

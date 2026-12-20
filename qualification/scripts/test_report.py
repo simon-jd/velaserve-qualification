@@ -1,18 +1,17 @@
 """Contract checks for the release join and the complete sealed archive."""
 import hashlib
 import json
-from pathlib import Path
 import random
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import capture
 from report import ReleaseIndex, verify
-
 
 ROOT = Path(__file__).resolve().parents[2]
 ARCHIVE = ROOT / "qualification/results/qualification-v1"
@@ -62,7 +61,7 @@ class ArchiveTests(unittest.TestCase):
         result = subprocess.run(
             [sys.executable, "-O", "-B", "qualification/scripts/report.py",
              "--evidence", str(ARCHIVE), "--verify-only"],
-            cwd=ROOT, text=True, capture_output=True)
+            cwd=ROOT, check=False, text=True, capture_output=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("assertions", result.stderr)
         self.assertNotIn('"verified": true', result.stdout)
@@ -77,7 +76,7 @@ class ArchiveTests(unittest.TestCase):
                     result = subprocess.run(
                         [sys.executable, "-B", *flags, "qualification/scripts/capture.py",
                          "verify", "--evidence", str(root)],
-                        cwd=ROOT, text=True, capture_output=True)
+                        cwd=ROOT, check=False, text=True, capture_output=True)
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn("bundle changed after sealing", result.stderr)
                     self.assertNotIn('"valid": true', result.stdout)
@@ -88,19 +87,20 @@ class ArchiveTests(unittest.TestCase):
             (root / "provenance-matrix.json").write_text(json.dumps({"container_id": "old"}))
             simulated = [{"Id": "new", "Image": "same", "State": {"StartedAt": "later"},
                           "Config": {"Labels": {"inference.project": "A"}}}]
-            with mock.patch.object(sys, "argv", ["capture.py", "end", "--evidence", tmp]), \
-                 mock.patch.object(capture.subprocess, "check_output",
-                                   return_value=json.dumps(simulated)), \
-                 mock.patch.object(capture.subprocess, "run") as log_call:
-                with self.assertRaisesRegex(ValueError, "identity changed"):
-                    capture.main()
+            with (
+                mock.patch.object(sys, "argv", ["capture.py", "end", "--evidence", tmp]),
+                mock.patch.object(capture.subprocess, "check_output", return_value=json.dumps(simulated)),
+                mock.patch.object(capture.subprocess, "run") as log_call,
+                self.assertRaisesRegex(ValueError, "identity changed"),
+            ):
+                capture.main()
             log_call.assert_not_called()
             self.assertFalse((root / "runtime-end.json").exists())
 
     def test_disabled_fault_checks_stop_before_processing_any_arguments(self):
         result = subprocess.run(
             [sys.executable, "-B", "-O", "qualification/scripts/faults.py", "--help"],
-            cwd=ROOT, text=True, capture_output=True)
+            cwd=ROOT, check=False, text=True, capture_output=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("assertions", result.stderr)
 

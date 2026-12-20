@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Serial, destructive-to-owned-container-only GPU lifecycle qualification."""
 import argparse
-import concurrent.futures
 import json
 import pathlib
 import socket
