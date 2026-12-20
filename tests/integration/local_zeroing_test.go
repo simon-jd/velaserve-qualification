@@ -42,6 +42,8 @@ func TestLocalZeroingProducesVerifiedSimulationOnlyBundle(t *testing.T) {
 	if !completion.Complete || completion.PersistedGroups != 32 {
 		t.Fatalf("completion = %#v", completion)
 	}
+	// Join handlers before reading the deferred access records.
+	server.Close()
 	writeEPPLog(t, filepath.Join(root, "epp.jsonl"), fleet)
 	writeEnvoyLog(t, filepath.Join(root, "envoy.jsonl"), fleet)
 	if _, err := zeroprobe.Ingest(context.Background(), root); err != nil {

@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -100,13 +101,47 @@ func TestOpenAISimulatorExposesDeterministicVLLMRenderEndpoints(t *testing.T) {
 	}
 }
 
+// Hold the final flush after the peer can consume DONE, before the handler
+// can return and record its deferred access log.
+type holdFinalFlush struct {
+	http.ResponseWriter
+	release <-chan struct{}
+	done    bool
+}
+
+func (w *holdFinalFlush) Write(p []byte) (int, error) {
+	w.done = w.done || bytes.Contains(p, []byte("[DONE]"))
+	return w.ResponseWriter.Write(p)
+}
+
+func (w *holdFinalFlush) Flush() {
+	w.ResponseWriter.(http.Flusher).Flush()
+	if w.done {
+		<-w.release
+	}
+}
+
 func TestOpenAISimulatorExposesTargetsOnlyThroughSimulatorContract(t *testing.T) {
+	t.Run("normal", func(t *testing.T) { checkTargetRecords(t, false) })
+	t.Run("delayed_access_log", func(t *testing.T) { checkTargetRecords(t, true) })
+}
+
+func checkTargetRecords(t *testing.T, hold bool) {
 	fleet, err := New(DefaultConfig())
 	if err != nil {
 		t.Fatal(err)
 	}
-	server := httptest.NewServer(fleet)
+	resume := make(chan struct{})
+	release := sync.OnceFunc(func() { close(resume) })
+	var handler http.Handler = fleet
+	if hold {
+		handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			fleet.ServeHTTP(&holdFinalFlush{ResponseWriter: w, release: resume}, r)
+		})
+	}
+	server := httptest.NewServer(handler)
 	defer server.Close()
+	defer release()
 
 	client := bench.Client{
 		Endpoint:      server.URL + "/v1/chat/completions",
@@ -141,6 +176,12 @@ func TestOpenAISimulatorExposesTargetsOnlyThroughSimulatorContract(t *testing.T)
 			t.Fatalf("child %d has no simulator target: %#v", slot, child)
 		}
 	}
+	if hold && len(fleet.EnvoyRecords()) != 0 {
+		t.Fatal("terminal records must still be held at the final flush")
+	}
+	release()
+	// Client completion precedes the deferred Envoy record. Join all handlers.
+	server.Close()
 	if len(fleet.EPPRecords()) != 4 || len(fleet.EnvoyRecords()) != 4 {
 		t.Fatalf("EPP=%d Envoy=%d", len(fleet.EPPRecords()), len(fleet.EnvoyRecords()))
 	}
