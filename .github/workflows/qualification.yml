@@ -18,9 +18,24 @@ jobs:
           go-version-file: go.mod
       - run: go vet ./...
       - run: go test -race -timeout 120s ./...
+      - run: go test ./tests/property -count=20
       - run: python3 qualification/scripts/capture.py verify --evidence qualification/results/qualification-v1
       - run: python3 -m unittest discover -s qualification/scripts -v
-      - run: python3 qualification/scripts/test_lifecycle.py --output "$RUNNER_TEMP/gateway-lifecycle"
+      - name: Run real SIGTERM cases against the local HTTP engine
+        run: |
+          rounds=1
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then rounds=10; fi
+          failures=0
+          for ((i = 1; i <= rounds; i++)); do
+            dest="$RUNNER_TEMP/gateway-lifecycle-$i"
+            if python3 qualification/scripts/test_lifecycle.py --output "$dest"; then
+              jq -c --argjson round "$i" \
+                '{round: $round, binary_sha256, go, python, results: [.results[] | del(.command)]}' "$dest/summary.json"
+            else
+              failures=1
+            fi
+          done
+          exit "$failures"
       - run: go build ./cmd/qualgateway
 
   # Include the original pinned controller, router and Kind smoke on demand.
