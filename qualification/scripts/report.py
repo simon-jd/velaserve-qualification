@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Recompute results and join independent client, gateway and engine evidence."""
 import argparse
+from bisect import bisect_left
 import collections
 import hashlib
 import json
@@ -14,7 +15,42 @@ def read_rows(path):
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
+class ReleaseIndex:
+    """Find every release with the original prefix rule, in engine log order."""
+
+    def __init__(self, records: list[dict]):
+        self._records = records
+        self._matrix_positions: set[int] = set()
+        if any(not isinstance(r["request_id"], str) for r in records):
+            raise ValueError("invalid engine request identifier")
+        self._keys = sorted((r["request_id"], i) for i, r in enumerate(records))
+
+    def match(self, request_id: str, *, matrix: bool = False) -> list[dict]:
+        # Both IDs and backend suffixes can contain hyphens. Lexicographic
+        # prefix ranges preserve ambiguous matches, including duplicates.
+        prefix = "chatcmpl-" + request_id + "-"
+        cursor = bisect_left(self._keys, (prefix, -1))
+        positions = []
+        while cursor < len(self._keys):
+            key, pos = self._keys[cursor]
+            if not key.startswith(prefix):
+                break
+            positions.append(pos)
+            cursor += 1
+        if matrix:
+            self._matrix_positions.update(positions)
+        return [self._records[pos] for pos in sorted(positions)]
+
+    def last_matrix_release(self) -> dict:
+        # Use the first log entry on equal timestamps, exactly as max() did
+        # over the original scan. Exclude fault-only and conditioning IDs.
+        matched = (r for i, r in enumerate(self._records) if i in self._matrix_positions)
+        return max(matched, key=lambda r: r["wall_ns"])
+
+
 def verify(evidence):
+    if not __debug__:
+        raise RuntimeError("archive verification requires assertions enabled")
     matrix = evidence/"matrix"
     manifest = json.loads((matrix/"manifest.json").read_text())
     expected_manifest = pathlib.Path("qualification/workloads/matrix-v1.json").read_bytes()
@@ -34,8 +70,7 @@ def verify(evidence):
     for row in read_rows(evidence/"gateway.jsonl"):
         gateway[row["request_id"]].append(row)
     engine = [r for r in read_rows(evidence/"engine.jsonl") if r["event"] == "request_freed"]
-    def match(rid):
-        return [r for r in engine if r["request_id"].startswith("chatcmpl-"+rid+"-")]
+    releases = ReleaseIndex(engine)
     tag="v4" if (evidence/"final-revalidation.json").exists() else "v3"
     if tag=="v4":
         revalidation=json.loads((evidence/"final-revalidation.json").read_text())
@@ -52,7 +87,7 @@ def verify(evidence):
         assert idle["live_requests"] == idle["deferred_groups"] == 0
         assert idle["free_blocks"] == idle["usable_blocks"]
         if "engine" in case:
-            assert match(case["case"]) == [case["engine"]], "engine record missing or duplicated"
+            assert releases.match(case["case"]) == [case["engine"]], "engine record missing or duplicated"
             assert not case["engine"]["request_present_after"]
             assert case["engine"]["prompt_tokens"] > 0
         suffix = case["case"].removeprefix(tag+"-fault-")
@@ -70,7 +105,7 @@ def verify(evidence):
         if suffix == "kill":
             assert case["gateway"]["terminal"] == "backend_protocol_error"
             assert case["client"]["terminal"] == "stream_error" and case["recovery"]["terminal"] == "completed"
-            restored=match(case["recovery"]["request_id"])
+            restored = releases.match(case["recovery"]["request_id"])
             assert len(restored)==1 and restored[0]["after"]==idle
     summaries = json.loads((matrix/"summary.json").read_text())
     expected_cells = {f"r{r}-{mode}-{p}-{cache}" for r in range(manifest["repetitions"])
@@ -106,7 +141,7 @@ def verify(evidence):
             assert g["http_status"] == row["status"] and g["attempts"] in (0,1)
             if g["attempts"]:
                 assert g["payload_sha256"] == row["payload_sha256"]
-            freed = match(rid)
+            freed = releases.match(rid, matrix=True)
             if row["terminal"] == "completed":
                 assert g["terminal"] == "completed" and g["usage_observed"] and len(freed) == 1
                 assert not freed[0]["request_present_after"]
@@ -119,8 +154,7 @@ def verify(evidence):
                 assert g["terminal"] != "completed", "failed client silently counted as completion"
         all_rows.extend(rows)
     assert len(engine_pids) == 1, "matrix crossed engine process lifetimes"
-    matched = [e for e in engine if any(e["request_id"].startswith("chatcmpl-"+rid+"-") for rid in identifiers)]
-    final = max(matched, key=lambda r:r["wall_ns"])["after"]
+    final = releases.last_matrix_release()["after"]
     assert final["live_requests"] == final["deferred_groups"] == 0 and final["free_blocks"] == final["usable_blocks"]
     return manifest, summaries, all_rows, faults
 

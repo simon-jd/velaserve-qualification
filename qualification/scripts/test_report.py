@@ -1,0 +1,93 @@
+"""Contract checks for the release join and the complete sealed archive."""
+import hashlib
+import json
+from pathlib import Path
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from report import ReleaseIndex, verify
+
+
+ROOT = Path(__file__).resolve().parents[2]
+ARCHIVE = ROOT / "qualification/results/qualification-v1"
+
+
+class JoinTests(unittest.TestCase):
+    def test_index_agrees_with_ordered_exhaustive_join(self):
+        rng = random.Random(2731)
+        requests = ["", "a", "a-", "a-b", "a-b-c", "9", "90", "x-y", "汉字", "unseen"]
+        requests += [f"r{n % 3}-closed-4-warm-{n}" for n in range(1728)]
+        records = [
+            {"request_id": key, "wall_ns": rng.randrange(5)}
+            for rid in requests[:-1]
+            for key in ("chatcmpl-" + rid + "-z", "chatcmpl-" + rid + "-a", "other-" + rid + "-")
+        ]
+        records.extend([{"request_id": "chatcmpl-a-b", "wall_ns": 91},
+                        {"request_id": "chatcmpl-fault-id", "wall_ns": 99},
+                        {"request_id": "chatcmpl-a-b", "wall_ns": 91}])
+        rng.shuffle(records)
+        index = ReleaseIndex(records)
+        self.assertEqual(index.match("fault"), [r for r in records if r["wall_ns"] == 99])
+        with self.assertRaises(ValueError):
+            index.last_matrix_release()
+        for rid in requests:
+            prefix = "chatcmpl-" + rid + "-"
+            expected = [r for r in records if r["request_id"].startswith(prefix)]
+            self.assertEqual(index.match(rid, matrix=True), expected)
+        prefixes = tuple("chatcmpl-" + rid + "-" for rid in requests)
+        last = max((r for r in records if r["request_id"].startswith(prefixes)),
+                   key=lambda r: r["wall_ns"])
+        self.assertIs(index.last_matrix_release(), last)
+        self.assertEqual(index.match("absent"), [])
+
+    def test_reject_malformed_ids(self):
+        for bad in [None, 2, {}, []]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                ReleaseIndex([{"request_id": bad}])
+
+
+class ArchiveTests(unittest.TestCase):
+    def test_full_archive_matches_original_digest(self):
+        data = json.dumps(verify(ARCHIVE), sort_keys=True, allow_nan=False, separators=(",", ":"))
+        self.assertEqual(hashlib.sha256(data.encode()).hexdigest(),
+                         "68abd7a4bf63ad403bf5c9a225a86b0f05dd856c379888bbaee35c104b3ce2f6")
+
+    def test_no_unchecked_success_under_optimized_python(self):
+        result = subprocess.run(
+            [sys.executable, "-O", "-B", "qualification/scripts/report.py",
+             "--evidence", str(ARCHIVE), "--verify-only"],
+            cwd=ROOT, text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("assertions", result.stderr)
+        self.assertNotIn('"verified": true', result.stdout)
+
+    def test_archive_rejects_missing_duplicate_and_unreleased_work(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "archive"
+            shutil.copytree(ARCHIVE, copy)
+            log = copy / "engine.jsonl"
+            lines = log.read_text().splitlines(keepends=True)
+            rows = [json.loads(line) for line in lines]
+            matrix = [i for i, r in enumerate(rows)
+                      if r["event"] == "request_freed" and r["request_id"].startswith(
+                          ("chatcmpl-r0-", "chatcmpl-r1-", "chatcmpl-r2-"))]
+            first = matrix[0]
+            last = max(matrix, key=lambda i: rows[i]["wall_ns"])
+            rows[last]["after"]["live_requests"] = 1
+            for corruption, events in [
+                ("missing", lines[:first] + lines[first+1:]),
+                ("duplicate", lines + [lines[first]]),
+                ("failed release", lines[:last] + [json.dumps(rows[last]) + "\n"] + lines[last+1:]),
+            ]:
+                with self.subTest(corruption=corruption):
+                    log.write_text("".join(events))
+                    with self.assertRaises(AssertionError):
+                        verify(copy)
+
+
+if __name__ == "__main__":
+    unittest.main()
