@@ -16,6 +16,7 @@ jobs:
           go-version-file: go.mod
       - run: go vet ./...
       - run: go test -race -timeout 120s ./...
+      - run: python3 qualification/scripts/capture.py verify --evidence qualification/results/qualification-v1
       - run: python3 -m unittest discover -s qualification/scripts -v
       - run: python3 qualification/scripts/test_lifecycle.py --output "$RUNNER_TEMP/gateway-lifecycle"
       - run: go build ./cmd/qualgateway

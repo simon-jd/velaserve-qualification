@@ -29,14 +29,16 @@ def main():
             if ledger.exists():raise FileExistsError("bundle already sealed; use a new run directory")
             ledger.write_text(json.dumps(hashes,indent=2)+"\n")
         else:
-            assert json.loads(ledger.read_text())==hashes,"bundle changed after sealing (including added or removed files)"
+            if json.loads(ledger.read_text()) != hashes:
+                raise ValueError("bundle changed after sealing (including added or removed files)")
         print(json.dumps({"action":args.action,"files":len(hashes),"valid":True}));return
     s=json.loads(subprocess.check_output(["docker","inspect","inference-a-vllm"]))[0]
     if s["Config"]["Labels"].get("inference.project")!="A":raise RuntimeError("not a project A container")
     runtime={"container_id":s["Id"],"container_started_at":s["State"]["StartedAt"],"container_image_id":s["Image"]}
     if args.action=="end":
         start=json.loads((p/"provenance-matrix.json").read_text())
-        assert all(start[k]==v for k,v in runtime.items()),"model process identity changed during matrix"
+        if not all(start[k] == v for k, v in runtime.items()):
+            raise ValueError("model process identity changed during matrix")
         (p/"runtime-end.json").write_text(json.dumps(runtime,indent=2)+"\n")
         with (p/"vllm.log").open("w") as f:
             subprocess.run(["docker","logs","inference-a-vllm"],stdout=f,stderr=subprocess.STDOUT,check=True)

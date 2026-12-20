@@ -27,6 +27,8 @@ def wait_for(predicate, timeout=15):
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("fault qualification requires assertions enabled")
     parser = argparse.ArgumentParser()
     parser.add_argument("--evidence", type=pathlib.Path, required=True)
     parser.add_argument("--container", default="inference-a-vllm")

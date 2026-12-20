@@ -65,6 +65,28 @@ class ArchiveTests(unittest.TestCase):
         self.assertIn("assertions", result.stderr)
         self.assertNotIn('"verified": true', result.stdout)
 
+    def test_seal_verification_cannot_ignore_added_files_in_optimized_mode(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "SHA256SUMS.json").write_text("{}")
+            (root / "unexpected").write_text("corrupt")
+            for flags in ([], ["-O"]):
+                with self.subTest(flags=flags):
+                    result = subprocess.run(
+                        [sys.executable, "-B", *flags, "qualification/scripts/capture.py",
+                         "verify", "--evidence", str(root)],
+                        cwd=ROOT, text=True, capture_output=True)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("bundle changed after sealing", result.stderr)
+                    self.assertNotIn('"valid": true', result.stdout)
+
+    def test_disabled_fault_checks_stop_before_processing_any_arguments(self):
+        result = subprocess.run(
+            [sys.executable, "-B", "-O", "qualification/scripts/faults.py", "--help"],
+            cwd=ROOT, text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("assertions", result.stderr)
+
     def test_archive_rejects_missing_duplicate_and_unreleased_work(self):
         with tempfile.TemporaryDirectory() as tmp:
             copy = Path(tmp) / "archive"
