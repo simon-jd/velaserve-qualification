@@ -3,6 +3,7 @@ on:
   push:
     branches: [qualification]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -16,6 +17,25 @@ jobs:
       - run: go vet ./...
       - run: go test -race -timeout 120s ./...
       - run: python3 -m unittest discover -s qualification/scripts -v
+      - run: python3 qualification/scripts/test_lifecycle.py --output "$RUNNER_TEMP/gateway-lifecycle"
       - run: go build ./cmd/qualgateway
+
+  # Include the original pinned controller, router and Kind smoke on demand.
+  stage1:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: scripts/test-bootstrap-path.sh
+      - run: bash scripts/verify-stage1.sh
+      - name: Confirm the container suite ran without waivers
+        run: jq -e '.docker_kind == "executed" and .commit == env.GITHUB_SHA' .tools/verification.json
 # Hosted CI proves CPU protocol/logic only. GPU evidence is produced by the
 # explicit hardware suite and is never replaced by this job's green status.

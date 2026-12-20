@@ -70,6 +70,8 @@ if [[ ! -x "${BIN_DIR}/terraform" ]] || [[ "$("${BIN_DIR}/terraform" version -js
   install -m 0755 "${temporary_directory}/terraform/terraform" "${BIN_DIR}/terraform"
 fi
 
-echo "helm=$(${BIN_DIR}/helm version --short)"
-echo "kind=$(${BIN_DIR}/kind version)"
-echo "terraform=$(${BIN_DIR}/terraform version -json | awk -F '"' '/terraform_version/ {print $4}')"
+helm_version="$("${BIN_DIR}/helm" version --short)"
+kind_version="$("${BIN_DIR}/kind" version)"
+terraform_version="$("${BIN_DIR}/terraform" version -json | awk -F '"' '/terraform_version/ {print $4}')"
+printf 'helm=%s\nkind=%s\nterraform=%s\n' \
+  "${helm_version:?missing Helm version}" "${kind_version:?missing Kind version}" "${terraform_version:?missing Terraform version}"
